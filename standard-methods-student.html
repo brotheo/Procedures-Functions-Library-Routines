@@ -157,6 +157,7 @@ header.hero{position:relative}
     <div class="rule"><b>Rule 1:</b> Max/Min start from <code>List[1]</code> — never 0. (What if every value is negative?)</div>
     <div class="rule"><b>Rule 2:</b> Paper 2 arrays start at index <b>1</b>, and comparisons use <code>=</code> not <code>==</code>.</div>
     <div class="rule"><b>Rule 3:</b> Use real division <code>/</code> for an average, not <code>DIV</code>.</div>
+    <div class="rule"><b>Rule 4 (2D arrays):</b> <code>DaysCount[River, 2]</code> means row <code>River</code>, column 2. Keep the column fixed and loop through the rows.</div>
   </div>
   <div class="task"><b>Try it:</b> Run each worked example. Then change one value in the array and predict the new output <i>before</i> you press Run.</div>
   <div class="tabs" id="exTabs"></div>
@@ -228,7 +229,7 @@ OUTPUT Max</pre>
 <section class="card" id="s6" data-title="Exam tasks">
   <div class="sec-head"><div class="num">6</div><h2>Activity D: Exam challenges</h2><span class="time">17 min</span></div>
   <p class="lead">Write Cambridge 0478 pseudocode. The data is already loaded — you write the method. <b>No mark if your code does not run.</b> The checklist shows what an examiner looks for.</p>
-  <div class="task"><b>Aim:</b> Challenges 1–4 in order (4 marks each). Finished early? Try the ⭐ stretch. The model answer unlocks after you've run your own attempt.</div>
+  <div class="task"><b>Aim:</b> Challenges 1–5 in order (4 marks each). Challenge 5 uses a <b>2D array</b>. Finished early? Try the ⭐ stretch. The model answer unlocks after you've run your own attempt.</div>
   <div id="challenges"></div>
 </section>
 
@@ -459,12 +460,52 @@ FOR i ← 1 TO 7
 NEXT i
 OUTPUT Max
 OUTPUT Min
-OUTPUT ROUND(Total / 7, 1)`
+OUTPUT ROUND(Total / 7, 1)`,
+'2D: Max & Total':`DECLARE RiverNames : ARRAY[1:5] OF STRING
+DECLARE DaysCount : ARRAY[1:5, 1:2] OF INTEGER
+DECLARE HighestDays : INTEGER
+DECLARE WorstRiver : STRING
+DECLARE TotalPolluted : INTEGER
+DECLARE River : INTEGER
+// Column 1 = days tested, column 2 = days polluted
+RiverNames[1] ← "Avon"
+DaysCount[1, 1] ← 30
+DaysCount[1, 2] ← 12
+RiverNames[2] ← "Severn"
+DaysCount[2, 1] ← 28
+DaysCount[2, 2] ← 9
+RiverNames[3] ← "Thames"
+DaysCount[3, 1] ← 31
+DaysCount[3, 2] ← 17
+RiverNames[4] ← "Trent"
+DaysCount[4, 1] ← 25
+DaysCount[4, 2] ← 6
+RiverNames[5] ← "Wye"
+DaysCount[5, 1] ← 30
+DaysCount[5, 2] ← 14
+// Assume river 1 is the most polluted to start with
+HighestDays ← DaysCount[1, 2]
+WorstRiver ← RiverNames[1]
+// Compare with the other four rivers
+FOR River ← 2 TO 5
+    IF DaysCount[River, 2] > HighestDays
+        THEN
+            HighestDays ← DaysCount[River, 2]
+            WorstRiver ← RiverNames[River]
+    ENDIF
+NEXT River
+// Total: add column 2 for every river (start the loop at 1!)
+TotalPolluted ← 0
+FOR River ← 1 TO 5
+    TotalPolluted ← TotalPolluted + DaysCount[River, 2]
+NEXT River
+OUTPUT "Most polluted river: ", WorstRiver, " (", HighestDays, " days)"
+OUTPUT "Total polluted days: ", TotalPolluted`
 };
 const exRun=new Set();
 function showEx(name){
   document.querySelectorAll('#exTabs button').forEach(b=>b.classList.toggle('on',b.textContent===name));
-  makeRunner($('#exRunner'),{start:examples[name],onRun:r=>{if(r.ok){exRun.add(name); if(exRun.size===3) markDone('s2');}}});
+  makeRunner($('#exRunner'),{start:examples[name],onRun:r=>{if(r.ok){exRun.add(name); if(exRun.size>=3) markDone('s2');}}});
 }
 $('#exTabs').innerHTML=Object.keys(examples).map(k=>`<button>${k}</button>`).join('');
 document.querySelectorAll('#exTabs button').forEach(b=>b.onclick=()=>showEx(b.textContent));
@@ -653,6 +694,49 @@ WHILE Found = FALSE AND Index <= 5 DO
    ENDIF
 ENDWHILE
 OUTPUT Index`},
+{t:'2D array: cleanest river & total tested',marks:4,brief:'The same river data as the 2D worked example: <code>DaysCount[River, 1]</code> is days tested, <code>DaysCount[River, 2]</code> is days polluted. OUTPUT the name of the <b>least</b> polluted river, then the <b>total</b> number of days tested across all five rivers.',
+  start:`DECLARE RiverNames : ARRAY[1:5] OF STRING
+DECLARE DaysCount : ARRAY[1:5, 1:2] OF INTEGER
+DECLARE LowestDays : INTEGER
+DECLARE BestRiver : STRING
+DECLARE TotalTested : INTEGER
+DECLARE River : INTEGER
+// Column 1 = days tested, column 2 = days polluted
+RiverNames[1] ← "Avon"
+DaysCount[1, 1] ← 30
+DaysCount[1, 2] ← 12
+RiverNames[2] ← "Severn"
+DaysCount[2, 1] ← 28
+DaysCount[2, 2] ← 9
+RiverNames[3] ← "Thames"
+DaysCount[3, 1] ← 31
+DaysCount[3, 2] ← 17
+RiverNames[4] ← "Trent"
+DaysCount[4, 1] ← 25
+DaysCount[4, 2] ← 6
+RiverNames[5] ← "Wye"
+DaysCount[5, 1] ← 30
+DaysCount[5, 2] ← 14
+// Your code below
+`,expect:'Trent\n144',
+  checks:[['Lowest starts from DaysCount[1, 2] and name from RiverNames[1]',c=>/(←|<-)\s*DaysCount\[\s*1\s*,\s*2\s*\]/.test(c)&&/(←|<-)\s*RiverNames\[\s*1\s*\]/.test(c)],
+          ['Name stored together with the lowest value inside the IF',c=>/<\s*\w+[\s\S]*(←|<-)\s*RiverNames\[\s*\w+\s*\]/.test(c.split('// Your code below')[1]||'')],
+          ['Total starts at 0 and adds column 1 for every river',c=>/(\w+)\s*(←|<-)\s*0\s*$/m.test(c)&&/(\w+)\s*(←|<-)\s*\1\s*\+\s*DaysCount\[\s*\w+\s*,\s*1\s*\]/.test(c)]],
+  model:`LowestDays ← DaysCount[1, 2]
+BestRiver ← RiverNames[1]
+FOR River ← 2 TO 5
+    IF DaysCount[River, 2] < LowestDays
+        THEN
+            LowestDays ← DaysCount[River, 2]
+            BestRiver ← RiverNames[River]
+    ENDIF
+NEXT River
+TotalTested ← 0
+FOR River ← 1 TO 5
+    TotalTested ← TotalTested + DaysCount[River, 1]
+NEXT River
+OUTPUT BestRiver
+OUTPUT TotalTested`},
  {t:'⭐ Stretch: above average',marks:0,brief:'Using the same Temps as Challenge 3: OUTPUT the average rounded to 1 decimal place, then OUTPUT how many temperatures are above the average. (Hint: you need two loops — why?)',
   start:`DECLARE Temps : ARRAY[1:7] OF INTEGER
 DECLARE Total : INTEGER
@@ -686,7 +770,7 @@ OUTPUT ROUND(Average, 1)
 OUTPUT Above`}
 ];
 $('#challenges').innerHTML=C.map((c,i)=>`<div class="chal" id="ch${i}">
-  <div class="row" style="margin:0"><h3>${i<4?'Challenge '+(i+1)+': ':''}${c.t}</h3>${c.marks?`<span class="badge">${c.marks} marks</span>`:'<span class="badge">bonus</span>'}</div>
+  <div class="row" style="margin:0"><h3>${i<5?'Challenge '+(i+1)+': ':''}${c.t}</h3>${c.marks?`<span class="badge">${c.marks} marks</span>`:'<span class="badge">bonus</span>'}</div>
   <p style="margin:6px 0 10px">${c.brief}</p>
   <div class="runner"></div>
   <b>Examiner checklist</b>
@@ -739,9 +823,9 @@ document.querySelectorAll('.lights button').forEach(b=>b.onclick=()=>{conf[b.par
 drawLights();
 $('#reflectNote').value=store.get('reflect','');$('#reflectNote').oninput=e=>store.set('reflect',e.target.value);
 $('#copySummary').onclick=()=>{
-  const ch=[0,1,2,3].map(i=>`C${i+1}: ${chalDone[i]||0}/4`).join(', ');
+  const ch=[0,1,2,3,4].map(i=>`C${i+1}: ${chalDone[i]||0}/4`).join(', ');
   const txt=`Standard Methods (0478) – lesson summary
-Challenges: ${ch}${chalDone[4]?' | Stretch: '+chalDone[4]+'/4':''}
+Challenges: ${ch}${chalDone[5]?' | Stretch: '+chalDone[5]+'/4':''}
 Exit ticket: ${store.get('quiz','not done')}/5
 Confidence: ${meths.map(m=>m+'='+(conf[m]||'-')).join(', ')}
 Still tricky: ${$('#reflectNote').value||'-'}`;
