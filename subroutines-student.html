@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procedures &amp; Functions – Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#ffffff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;
+  --brand:#2563eb;--brand-soft:#eaf1ff;--ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;
+  --warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0e7490,#4338ca);color:#fff;padding:28px 16px 22px;position:relative}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.92}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.theme-toggle{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav.steps a{flex:none;text-decoration:none;color:var(--muted);background:var(--chip);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+nav.steps a.done{background:var(--ok-soft);color:var(--ok)}
+nav.steps a.done::before{content:"✓ "}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 22px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.lead{color:var(--muted);margin:4px 0 16px}
+.task{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:12px 0}
+.task b{color:var(--brand)}
+pre.code,textarea.code{font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px;margin:0;overflow:auto;white-space:pre;tab-size:3}
+textarea.code{width:100%;min-height:240px;border:2px solid transparent;resize:vertical;outline:none}
+textarea.code:focus{border-color:var(--brand)}
+textarea.inputs{width:100%;min-height:120px;font:14px/1.6 "JetBrains Mono",monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.rgrid{display:grid;grid-template-columns:1fr 200px;gap:12px}
+@media (max-width:760px){.rgrid{grid-template-columns:1fr}}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.out{font:14px/1.5 "JetBrains Mono",monospace;background:var(--chip);border-radius:10px;padding:12px;min-height:56px;white-space:pre-wrap;margin:0}
+.fb{border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.warn{background:var(--warn-soft);color:var(--warn)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left}
+th{background:var(--chip);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+input.cell{width:100%;min-width:56px;font:15px "JetBrains Mono",monospace;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+input.cell.right{background:var(--ok-soft);border-color:var(--ok)}
+input.cell.wrong{background:var(--bad-soft);border-color:var(--bad)}
+select{font:inherit;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.scen{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+@media (max-width:560px){.scen{grid-template-columns:1fr}}
+.scen.right{border-color:var(--ok);background:var(--ok-soft)}
+.scen.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.rltp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.letter{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer;transition:transform .15s}
+.letter:hover{transform:translateY(-2px)}
+.letter .big{font-size:30px;font-weight:800;color:var(--brand);line-height:1}
+.letter .nm{font-weight:700;margin-top:4px}
+.letter .ex{font-size:13px;color:var(--muted);margin-top:4px;display:none}
+.letter.open .ex{display:block}
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:640px){.vv{grid-template-columns:1fr}}
+.vv div{border-radius:12px;padding:12px 14px}
+.vv .a{background:var(--brand-soft)}.vv .b{background:var(--warn-soft)}
+.vv h4{margin:0 0 6px}
+.vv ul{margin:0;padding-left:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.isbn{display:grid;grid-template-columns:repeat(9,minmax(46px,1fr)) ;gap:6px;overflow-x:auto}
+.chal{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.chal h3{margin:0 0 4px}
+.badge{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--chip);color:var(--muted)}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding:3px 0}
+.checks li::before{content:"○ ";color:var(--muted)}
+.checks li.y::before{content:"✓ ";color:var(--ok);font-weight:800}
+.checks li.n::before{content:"✗ ";color:var(--bad);font-weight:800}
+.model{display:none;margin-top:10px}
+.model.show{display:block}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input{margin-right:8px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lights{display:flex;gap:6px}
+.lights button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;opacity:.35}
+.lights button.on{opacity:1;border-color:var(--ink)}
+.lights .r{background:#ef4444}.lights .a{background:#f59e0b}.lights .g{background:#22c55e}
+textarea.note{width:100%;min-height:70px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+.ms{display:none;margin-top:10px}
+.ms.show{display:block}
+.ms label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.ms input{margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rule{background:var(--warn-soft);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.rule b{color:var(--warn)}
+.grid2>*{min-width:0}
+table.grid2d{width:auto;min-width:100%}
+table.grid2d td{text-align:center;font:600 18px "JetBrains Mono",monospace;min-width:64px;height:52px;position:relative;transition:background .15s}
+table.grid2d th{text-align:center;text-transform:none;letter-spacing:0;font-size:13px}
+table.grid2d td.pick{cursor:pointer}
+table.grid2d td.pick:hover{background:var(--brand-soft)}
+table.grid2d td.hit{background:var(--ok-soft);color:var(--ok)}
+table.grid2d td.miss{background:var(--bad-soft);color:var(--bad)}
+table.grid2d td.seen{background:var(--brand-soft)}
+table.grid2d td.now{background:var(--brand);color:#fff}
+table.grid2d td[data-n]::after{content:attr(data-n);position:absolute;top:3px;right:5px;font:600 10px Inter,sans-serif;opacity:.7}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.card2{font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--brand-soft);color:var(--ink);height:78px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card2 .pos{font-size:11px;color:var(--muted)}
+.card2 .v{font:700 22px "JetBrains Mono",monospace}
+.card2.up{background:var(--card)}
+.card2.hit{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:190px;padding:10px;background:var(--chip);border-radius:12px;margin-bottom:10px}
+.bar{flex:1;background:var(--brand);border-radius:8px 8px 4px 4px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;color:#fff;font:700 15px "JetBrains Mono",monospace;padding-top:4px;position:relative;transition:height .25s}
+.bar small{position:absolute;bottom:-18px;color:var(--muted);font:600 11px Inter,sans-serif}
+.bar.cmp{background:#f59e0b}.bar.swap{background:#ef4444}.bar.final{background:var(--ok)}
+.bars{margin-bottom:26px}
+.bugcode{font:14px/1.5 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.bl{display:flex;color:var(--code-ink);cursor:pointer;padding:1px 12px;white-space:pre}
+.bl:hover{background:rgba(255,255,255,.06)}
+.bl .ln{width:28px;color:#64748b;flex:none}
+.bl.sel{background:rgba(250,204,21,.22)}
+.bl.hit{background:rgba(74,222,128,.25)}
+.bl.miss{background:rgba(251,146,60,.28)}
+.bl.missed{outline:2px dashed #4ade80;outline-offset:-2px}
+@media (max-width:560px){.cards{grid-template-columns:repeat(5,1fr);gap:5px}.card2{height:64px}.card2 .v{font-size:17px}}
+.vv>*{min-width:0}
+.vv pre.code{font-size:12.5px}
+.stepcode{font:14px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.sl{display:flex;color:var(--code-ink);padding:1px 12px;white-space:pre;border-left:4px solid transparent}
+.sl .ln{width:26px;color:#64748b;flex:none}
+.sl.sub{background:rgba(99,102,241,.10)}
+.sl.on{background:rgba(250,204,21,.28);border-left-color:#facc15}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 16px}
+.howto div{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.howto span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:12px;margin-right:6px}
+details.qblock{border:2px solid var(--brand);border-radius:14px;padding:12px 14px;margin:14px 0}
+details.qblock+details.qblock{border-color:var(--warn)}
+details.qblock>summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none}
+details.qblock>summary::-webkit-details-marker{display:none}
+details.qblock>summary::before{content:"▸";font-size:18px;color:var(--muted);transition:transform .15s}
+details.qblock[open]>summary::before{transform:rotate(90deg)}
+.qtitle{font-weight:800;font-size:18px;flex:1;min-width:200px}
+.badge.big{font-size:15px;padding:4px 10px;background:var(--brand);color:#fff}
+table.dt td,table.dt th{padding:6px 8px;font-size:14px}
+.marktable{background:var(--chip);border-radius:12px;padding:10px 12px;margin:12px 0}
+.marktable table{margin-top:6px}
+.marktable td,.marktable th{padding:5px 8px;font-size:14px;background:var(--card)}
+.marktable tr.full td{background:var(--ok-soft)}
+.marktable tr.part td{background:var(--warn-soft)}
+.marktable tfoot td{font-weight:800}
+.parthead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.skill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--brand-soft);color:var(--brand)}
+.skill.w{background:var(--warn-soft);color:var(--warn)}
+.todo1{font-size:14px;color:var(--muted);margin:0}
+.todo1 b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">◐ Theme</button>
+  <div class="wrap">
+    <span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 minutes</span><span class="tag">Beginner–Intermediate</span>
+    <h1>Reusable Code with Procedures &amp; Functions</h1>
+    <p>Story mode: you're building the <b>Harbour Booking System</b>. Every passenger needs a boarding pass, a ticket price and a confirmation, and writing the same code again and again is a mess. Today you'll fix that with subroutines.</p>
+  </div>
+</header>
+
+<nav class="steps"><div class="wrap" id="stepNav"></div></nav>
+
+<main class="wrap">
+
+<!-- 1 STARTER -->
+<section class="card" id="s1" data-title="Why?">
+  <div class="sec-head"><div class="num">1</div><h2>The problem of repeated code</h2><span class="time">5 min</span></div>
+  <p class="lead">Two programs that produce exactly the same output. Compare them, answer the questions, then extend the better one.</p>
+  <div class="grid2">
+    <div><h4 style="margin:0 0 6px">Version 1: copy and paste</h4><pre class="code">OUTPUT "Welcome to Harbour Booking"
+OUTPUT "Passenger: Ali"
+OUTPUT "Boarding Gate: A"
+
+OUTPUT "Welcome to Harbour Booking"
+OUTPUT "Passenger: Sara"
+OUTPUT "Boarding Gate: B"
+
+OUTPUT "Welcome to Harbour Booking"
+OUTPUT "Passenger: John"
+OUTPUT "Boarding Gate: C"</pre></div>
+    <div><h4 style="margin:0 0 6px">Version 2: a procedure</h4><pre class="code">PROCEDURE BoardingPass(Name : STRING, Gate : STRING)
+    OUTPUT "Welcome to Harbour Booking"
+    OUTPUT "Passenger: ", Name
+    OUTPUT "Boarding Gate: ", Gate
+ENDPROCEDURE
+
+CALL BoardingPass("Ali", "A")
+CALL BoardingPass("Sara", "B")
+CALL BoardingPass("John", "C")</pre></div>
+  </div>
+  <div class="q">
+    <p>1. How many times is <code>"Welcome to Harbour Booking"</code> typed in Version 1? <input class="cell" id="st1" style="width:70px"></p>
+    <p>2. The message changes to <code>"Welcome aboard"</code>. How many lines must you edit in Version 1? <input class="cell" id="st2" style="width:70px"> In Version 2? <input class="cell" id="st3" style="width:70px"></p>
+    <div class="row"><button class="btn" id="stCheck">Check</button></div>
+    <div class="fb" id="stFb"></div>
+  </div>
+  <div class="task"><b>Your turn:</b> add a 4th passenger, <b>Mia</b> at gate <b>D</b>, by adding <b>one line</b>. Then change the welcome message to <code>"Welcome aboard"</code>, editing one line only.</div>
+  <div id="runStart"></div>
+  <div class="fb" id="startFb"></div>
+  <div class="rule" style="margin-top:10px"><b>Core idea:</b> a <b>subroutine</b> is a named block of code that performs a particular task and can be used whenever it's needed.</div>
+</section>
+
+<!-- 2 PROC vs FUNC -->
+<section class="card" id="s2" data-title="Proc vs func">
+  <div class="sec-head"><div class="num">2</div><h2>Procedures vs functions</h2><span class="time">12 min</span></div>
+  <div class="vv">
+    <div class="a"><h4>PROCEDURE: does a task</h4>
+<pre class="code" style="margin:6px 0">PROCEDURE Greet(Name : STRING)
+    OUTPUT "Hello ", Name
+ENDPROCEDURE
+
+CALL Greet("Ali")</pre>
+      <ul><li>Run it with <b>CALL</b> on its own line</li><li><b>No</b> RETURNS, <b>no</b> RETURN</li></ul></div>
+    <div class="b"><h4>FUNCTION: gives back a value</h4>
+<pre class="code" style="margin:6px 0">FUNCTION CalculateArea(Length : REAL, Width : REAL) RETURNS REAL
+    RETURN Length * Width
+ENDFUNCTION
+
+Area ← CalculateArea(8.0, 5.0)</pre>
+      <ul><li>Header says <b>RETURNS type</b>; body uses <b>RETURN</b></li><li>Used <b>inside an expression</b>, never with CALL</li></ul></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Feature</th><th>Procedure</th><th>Function</th></tr></thead><tbody>
+    <tr><td>Definition</td><td><code>PROCEDURE</code></td><td><code>FUNCTION … RETURNS type</code></td></tr>
+    <tr><td>Ending</td><td><code>ENDPROCEDURE</code></td><td><code>ENDFUNCTION</code></td></tr>
+    <tr><td>Returns a value</td><td>No</td><td>Yes</td></tr>
+    <tr><td>How it's used</td><td><code>CALL Name(…)</code></td><td><code>X ← Name(…)</code> or <code>OUTPUT Name(…)</code></td></tr>
+    <tr><td>Uses <code>RETURN</code></td><td>No</td><td>Yes</td></tr>
+    <tr><td>Typical purpose</td><td>Display a message / boarding pass</td><td>Calculate a result</td></tr></tbody></table></div>
+  <div class="rule" style="margin:12px 0;font-size:18px;text-align:center"><b>PROCEDURE → CALL</b> &nbsp;·&nbsp; <b>FUNCTION → RETURN</b></div>
+  <div class="task"><b>Run them:</b> the last tab shows what the examiner (and the runner) say when you mix them up. Read each error message.</div>
+  <div class="tabs" id="tabs2"></div>
+  <div id="run2"></div>
+  <h3>Activity A: Procedure or function?</h3>
+  <div id="sortPF"></div>
+  <div class="row"><button class="btn" id="sortPFCheck">Check</button></div>
+  <div class="fb" id="sortPFFb"></div>
+  <h3>Activity B: Correct or incorrect?</h3>
+  <p class="small">Assume <code>ShowMenu()</code> is a procedure and <code>Square(N : INTEGER) RETURNS INTEGER</code> is a function.</p>
+  <div id="sortCI"></div>
+  <div class="row"><button class="btn" id="sortCICheck">Check</button></div>
+  <div class="fb" id="sortCIFb"></div>
+</section>
+
+<!-- 3 PARAMETERS -->
+<section class="card" id="s3" data-title="Parameters">
+  <div class="sec-head"><div class="num">3</div><h2>Parameters, arguments and the flow of control</h2><span class="time">10 min</span></div>
+  <div class="vv">
+    <div class="a"><h4>Parameter</h4>The variable in the subroutine <b>header</b>, with its data type: <code>Name : STRING</code></div>
+    <div class="b"><h4>Argument</h4>The actual <b>value</b> given when it is called: <code>CALL Register("Ali", 15)</code></div>
+  </div>
+  <p>Step through the program. Watch where control <b>jumps</b> at each CALL, how the arguments are copied into the parameters, and where it comes <b>back</b> to.</p>
+  <div class="grid2">
+    <div class="stepcode" id="flowCode"></div>
+    <div>
+      <div class="scroll"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody id="flowVars"></tbody></table></div>
+      <pre class="out" id="flowMsg" style="margin-top:10px">Press Next to start</pre>
+      <b class="small">Output</b><pre class="out" id="flowOut"></pre>
+      <div class="row"><button class="btn ghost" id="flowBack">◀ Back</button><button class="btn" id="flowNext">Next ▶</button><button class="btn ghost" id="flowReset">Reset</button></div>
+    </div>
+  </div>
+  <h3>Activity C: Parameter or argument?</h3>
+  <p class="small">Use the program above.</p>
+  <div id="sortPA"></div>
+  <div class="row"><button class="btn" id="sortPACheck">Check</button></div>
+  <div class="fb" id="sortPAFb"></div>
+  <h3>Guided challenge: fill the gaps</h3>
+  <div class="task"><b>Task:</b> complete the CALL with a price of <b>25.50</b> and a quantity of <b>4</b>. Expected output <code>102</code> (the runner shows the REAL 102.0 as 102).</div>
+  <div id="runGap"></div>
+</section>
+
+<!-- 4 SCOPE -->
+<section class="card" id="s4" data-title="Scope">
+  <div class="sec-head"><div class="num">4</div><h2>Local and global variables</h2><span class="time">8 min</span></div>
+  <div class="vv">
+    <div class="a"><h4>Local</h4><ul><li>Declared <b>inside</b> a subroutine</li><li>Only exists while that subroutine runs</li><li>Can't be used anywhere else</li><li>Preferred where possible</li></ul></div>
+    <div class="b"><h4>Global</h4><ul><li>Declared <b>outside</b> subroutines (usually at the top)</li><li>Available throughout the program</li><li>Can be changed by any part of the program</li><li>Use only when shared access is needed</li></ul></div>
+  </div>
+  <div class="task"><b>Predict, then run:</b> in the first tab the main program tries to <code>OUTPUT Bonus</code>. What will happen? Run it and read the message.</div>
+  <div class="tabs" id="tabs4"></div>
+  <div id="run4"></div>
+  <h3>Activity D: Local, global or parameter?</h3>
+<pre class="code">DECLARE TotalPoints : INTEGER
+TotalPoints ← 0
+FUNCTION AddBonus(Score : INTEGER) RETURNS INTEGER
+    DECLARE Bonus : INTEGER
+    Bonus ← Score + 10
+    RETURN Bonus
+ENDFUNCTION
+NewScore ← AddBonus(10)
+TotalPoints ← TotalPoints + NewScore</pre>
+  <div id="sortLG"></div>
+  <div class="row"><button class="btn" id="sortLGCheck">Check</button></div>
+  <div class="fb" id="sortLGFb"></div>
+  <details><summary><b>Why prefer local variables?</b></summary><ul><li>They can't be changed by accident elsewhere in the program</li><li>Debugging is easier: you only look inside one subroutine</li><li>Subroutines become independent and reusable</li><li>The program is easier to maintain</li></ul></details>
+</section>
+
+<!-- 5 GUIDED -->
+<section class="card" id="s5" data-title="Harbour Qs">
+  <div class="sec-head"><div class="num">5</div><h2>Guided challenge: Harbour Ticket System</h2><span class="time">10 min</span></div>
+  <p class="lead">A harbour wants a program that calculates ticket prices and displays passenger information. Write each answer in 0478 pseudocode. <b>Mark my answer</b> tests your code with the examiner's own CALLs and values. <b>If your code doesn't run, you lose every mark that needs working results</b>, just like an examiner checking your logic.</p>
+  <div id="guided"></div>
+</section>
+
+<!-- 6 EXAM -->
+<section class="card" id="s6" data-title="Exam Qs">
+  <div class="sec-head"><div class="num">6</div><h2>Independent exam practice</h2><span class="time">12 min</span></div>
+  <p class="lead">Exam conditions: on your own, no notes. Attempt each part <b>before</b> revealing the mark scheme. Question 5 is a full-length question for homework.</p>
+  <div id="exam"></div>
+</section>
+
+<!-- 6b 15-MARK -->
+<section class="card" id="s6b" data-title="15-mark Qs">
+  <div class="sec-head"><div class="num">7</div><h2>15-mark structured questions</h2><span class="time">20 min each</span></div>
+  <p class="lead">Two full Paper 2 questions, each worth <b>15 marks</b>. Question 1 is done <b>with your teacher</b>. Question 2 is done <b>on your own</b>, in exam conditions.</p>
+
+  <div class="howto">
+    <div><span>1</span><b>Read</b> the scenario and the data table.</div>
+    <div><span>2</span><b>Answer</b> each part in its own box, in order: (a), (b), (c)…</div>
+    <div><span>3</span><b>Mark</b> it. Code parts: press <b>Mark my answer</b>. Written parts: press <b>Mark it with the mark scheme</b>, then tick only the points you clearly made.</div>
+    <div><span>4</span><b>Check</b> your score in the mark table. Fix any part that lost marks and mark it again.</div>
+  </div>
+
+  <details class="qblock" open>
+    <summary><span class="qtitle">Question 1: Harbour Passenger Booking System</span><span class="badge">teacher-guided</span><span class="badge big" id="totH">0/15</span></summary>
+    <div class="q"><p style="font-weight:400">A harbour uses a computer system to calculate passenger ticket prices and display boarding information. The system must calculate the final ticket price and display a boarding pass.</p>
+      <p style="margin:8px 0 4px">Data for each passenger</p>
+      <div class="scroll"><table class="dt"><thead><tr><th>Item</th><th>Data type</th><th>Example</th></tr></thead><tbody>
+        <tr><td>Passenger name</td><td>STRING</td><td>"Ali"</td></tr><tr><td>Ticket number</td><td>INTEGER</td><td>105</td></tr>
+        <tr><td>Ticket price</td><td>REAL</td><td>500.00</td></tr><tr><td>Discount amount</td><td>REAL</td><td>50.00</td></tr></tbody></table></div></div>
+    <div class="marktable"><b>Your marks</b><table><thead><tr><th>Part</th><th>Task</th><th>Max</th><th>You</th></tr></thead><tbody id="mtH"></tbody></table></div>
+    <div id="hq"></div>
+  </details>
+
+  <details class="qblock" open>
+    <summary><span class="qtitle">Question 2: Sports Club</span><span class="badge">independent</span><span class="badge big" id="totS">0/15</span></summary>
+    <div class="q"><p style="font-weight:400">A sports club stores the scores of its members. Each member receives a bonus of <b>10 points</b> if their original score is <b>at least 50</b>. The program must calculate the new score and display the member's result.</p>
+      <p style="margin:8px 0 4px">Data for each member</p>
+      <div class="scroll"><table class="dt"><thead><tr><th>Item</th><th>Data type</th><th>Example</th></tr></thead><tbody>
+        <tr><td>Member name</td><td>STRING</td><td>"Mali"</td></tr><tr><td>Original score</td><td>INTEGER</td><td>65</td></tr>
+        <tr><td>Bonus rule</td><td colspan="2">score ≥ 50 → +10 · otherwise no change (65 → 75, 50 → 60, 49 → 49)</td></tr></tbody></table></div></div>
+    <div class="marktable"><b>Your marks</b><table><thead><tr><th>Part</th><th>Task</th><th>Max</th><th>You</th></tr></thead><tbody id="mtS"></tbody></table></div>
+    <div id="sq"></div>
+  </details>
+</section>
+
+<!-- 7 EXIT -->
+<section class="card" id="s7" data-title="Exit ticket">
+  <div class="sec-head"><div class="num">8</div><h2>Review &amp; exit ticket</h2><span class="time">3 min</span></div>
+  <p class="lead">Answer without looking at your notes.</p>
+  <div id="quiz"></div>
+  <div class="row"><button class="btn" id="quizSubmit">Check my answers</button></div>
+  <div class="fb" id="quizFb"></div>
+  <h3>Can I…? <span class="small" id="clCount"></span></h3>
+  <div id="checklist"></div>
+  <p style="margin-top:12px"><b>One thing I still find tricky:</b></p>
+  <textarea class="note" id="reflectNote" placeholder="e.g. when to use CALL…"></textarea>
+  <div class="row"><button class="btn" id="copySummary">Copy my lesson summary for my teacher</button></div>
+  <div class="fb" id="sumFb"></div>
+</section>
+</main>
+
+<script>
+/* ================= Cambridge 0478 pseudocode interpreter (with subroutines + test inputs) ================= */
+const BUILTINS = {
+  ROUND:(x,n)=>{n=n||0;const f=Math.pow(10,n);return Math.round(x*f)/f;},
+  LENGTH:s=>String(s).length, UCASE:s=>String(s).toUpperCase(), LCASE:s=>String(s).toLowerCase(),
+  SUBSTRING:(s,a,l)=>String(s).substr(a-1,l), INT:x=>Math.trunc(x), RANDOM:()=>Math.random(),
+  DIV:(a,b)=>Math.trunc(a/b), MOD:(a,b)=>a%b
+};
+function transpile(src){
+  const vars=new Set(), types={}, body=[], warnings=[], localsOf={};
+  const lines=src.replace(/\r/g,'').split('\n');
+  // pre-scan for subroutine names
+  const procs=new Set(), funcs=new Set();
+  lines.forEach(l=>{const t=l.replace(/\/\/.*$/,'').trim();let m;
+    if(m=t.match(/^PROCEDURE\s+(\w+)/i)) procs.add(m[1]);
+    if(m=t.match(/^FUNCTION\s+(\w+)/i)) funcs.add(m[1]);});
+  let cur=null;   // current subroutine {name,kind,local:Set,line}
+  const isLocal=v=>cur&&cur.local.has(v);
+  const addVar=v=>{ if(!isLocal(v)) vars.add(v); };
+  lines.forEach((raw,n)=>{
+    const strs=[];
+    let line=raw.replace(/"[^"]*"|'[^']*'/g,m=>{strs.push(m);return '§'+(strs.length-1)+'§';});
+    line=line.replace(/\/\/.*$/,'').trim();
+    if(!line) return;
+    const L='Line '+(n+1)+': ';
+    if(/^(try|except)\b/.test(line)) throw new Error(L+'try/except is Python. In 0478, check each character with SUBSTRING instead.');
+    if(/\.\s*(strip|isdigit|isnumeric|isalpha|upper|lower|append)\s*\(/.test(line)) throw new Error(L+'that is a Python method. Use 0478 functions: LENGTH, SUBSTRING, UCASE, LCASE.');
+    if(/^def\s+\w+/.test(line)) throw new Error(L+'"def" is Python. In 0478 write PROCEDURE Name(...) … ENDPROCEDURE, or FUNCTION Name(...) RETURNS type … ENDFUNCTION.');
+    if(/^(for|if|while|elif|else)\b.*:\s*$/.test(line) || /^print\s*\(/.test(line))
+      throw new Error(L+'this looks like Python. Write it in 0478 pseudocode (e.g. FOR … NEXT, IF … THEN … ENDIF, OUTPUT).');
+    if(/==/.test(line)) warnings.push(L+'Paper 2 uses = for comparison, not ==.');
+    const restore=s=>s.replace(/§(\d+)§/g,(_,i)=>strs[+i]);
+    const idx=s=>s.replace(/\[([^\[\]]+?),([^\[\]]+?)\]/g,'[$1][$2]');
+    const E=e=>{
+      procs.forEach(p=>{ if(new RegExp('\\b'+p+'\\b').test(e)) throw new Error(L+p+' is a PROCEDURE, so it does not return a value. Run it on its own line with CALL '+p+'(…). Only a FUNCTION can be used in an expression.'); });
+      if(/\bCALL\b/i.test(e)) throw new Error(L+'CALL can only start a line, to run a procedure. To use a function\'s value write e.g. Result ← Name(…).');
+      e=idx(e);
+      e=e.replace(/&/g,' +""+ ');
+      e=e.replace(/<>/g,' != ').replace(/([^<>!=])=(?!=)/g,'$1 == ');
+      e=e.replace(/\bAND\b/g,' && ').replace(/\bOR\b/g,' || ').replace(/\bNOT\b/g,' !')
+         .replace(/\bTRUE\b/g,'true').replace(/\bFALSE\b/g,'false');
+      const term='([\\w.]+(?:\\[[^\\]]*\\])*|\\([^()]*\\))';
+      e=e.replace(new RegExp(term+'\\s+DIV\\s+'+term,'g'),'DIV($1,$2)')
+         .replace(new RegExp(term+'\\s+MOD\\s+'+term,'g'),'MOD($1,$2)');
+      return e;
+    };
+    const params=(ps,kind,name)=>{
+      ps=(ps||'').trim(); if(!ps) return [];
+      return ps.split(',').map(p=>{p=p.trim().replace(/^(BYVAL|BYREF)\s+/i,'');
+        const mm=p.match(/^(\w+)\s*:\s*(\w+)$/);
+        if(!mm){ if(/^\w+$/.test(p)){ warnings.push(L+'parameter "'+p+'" has no data type. Cambridge expects e.g. '+p+' : STRING.'); return [p,'']; }
+          throw new Error(L+'I can\'t read the parameter "'+p+'". Write it as Name : TYPE, e.g. Age : INTEGER.'); }
+        return [mm[1],mm[2].toUpperCase()];});
+    };
+    let m, js;
+    if(m=line.match(/^PROCEDURE\s+(\w+)\s*(?:\((.*)\))?\s*(.*)$/i)){
+      if(cur) throw new Error(L+'a new PROCEDURE starts before '+cur.kind+' '+cur.name+' has ended. Close it with END'+cur.kind+' first.');
+      if(/RETURNS/i.test(m[3])) throw new Error(L+'a PROCEDURE does not return a value, so it has no RETURNS. Use FUNCTION '+m[1]+'(…) RETURNS type if it must give back a value.');
+      const ps=params(m[2],'PROCEDURE',m[1]);
+      cur={name:m[1],kind:'PROCEDURE',local:new Set(ps.map(p=>p[0])),line:n+1}; localsOf[m[1]]=cur.local;
+      ps.forEach(p=>types[m[1]+'.'+p[0]]=p[1]);
+      js=`function ${m[1]}(${ps.map(p=>p[0]).join(',')}){if(arguments.length!==${ps.length})throw new Error('CALL ${m[1]} must give ${ps.length} argument${ps.length===1?'':'s'} (the procedure has ${ps.length} parameter${ps.length===1?'':'s'}) but it was given '+arguments.length+'.');`;
+    }
+    else if(m=line.match(/^FUNCTION\s+(\w+)\s*(?:\((.*)\))?\s*(.*)$/i)){
+      if(cur) throw new Error(L+'a new FUNCTION starts before '+cur.kind+' '+cur.name+' has ended. Close it with END'+cur.kind+' first.');
+      const rt=(m[3].match(/^RETURNS\s+(\w+)$/i)||[])[1];
+      if(!rt) throw new Error(L+'a FUNCTION header must state the type it returns, e.g. FUNCTION '+m[1]+'(…) RETURNS INTEGER.');
+      const ps=params(m[2],'FUNCTION',m[1]);
+      cur={name:m[1],kind:'FUNCTION',local:new Set(ps.map(p=>p[0])),line:n+1,rt:rt.toUpperCase()}; localsOf[m[1]]=cur.local;
+      js=`function ${m[1]}(${ps.map(p=>p[0]).join(',')}){if(arguments.length!==${ps.length})throw new Error('${m[1]} must be given ${ps.length} argument${ps.length===1?'':'s'} (the function has ${ps.length} parameter${ps.length===1?'':'s'}) but it was given '+arguments.length+'.');`;
+    }
+    else if(/^ENDPROCEDURE$/i.test(line)){ if(!cur||cur.kind!=='PROCEDURE') throw new Error(L+'ENDPROCEDURE without a matching PROCEDURE'+(cur?' (you are inside FUNCTION '+cur.name+': use ENDFUNCTION)':'')+'.'); cur=null; js='}'; }
+    else if(/^ENDFUNCTION$/i.test(line)){ if(!cur||cur.kind!=='FUNCTION') throw new Error(L+'ENDFUNCTION without a matching FUNCTION'+(cur?' (you are inside PROCEDURE '+cur.name+': use ENDPROCEDURE)':'')+'.');
+      js=`throw new Error('FUNCTION ${cur.name} reached ENDFUNCTION without a RETURN. A function must RETURN a value.');}`; cur=null; }
+    else if(m=line.match(/^RETURN\b\s*(.*)$/i)){
+      if(!cur) throw new Error(L+'RETURN can only be used inside a FUNCTION.');
+      if(cur.kind==='PROCEDURE') throw new Error(L+'RETURN is used inside PROCEDURE '+cur.name+'. Procedures don\'t return values. Use OUTPUT, or make it a FUNCTION … RETURNS type.');
+      if(!m[1]) throw new Error(L+'RETURN needs a value, e.g. RETURN Total.');
+      js='return ('+E(m[1])+');';
+    }
+    else if(m=line.match(/^CALL\s+(\w+)\s*(?:\((.*)\))?\s*$/i)){
+      if(funcs.has(m[1])) throw new Error(L+m[1]+' is a FUNCTION, so don\'t use CALL. Use its value: Result ← '+m[1]+'(…), or OUTPUT '+m[1]+'(…).');
+      if(!procs.has(m[1])) throw new Error(L+'there is no PROCEDURE called '+m[1]+' (check the spelling and capital letters).');
+      js=m[1]+'('+(m[2]?E(m[2]):'')+');';
+    }
+    else if(m=line.match(/^DECLARE\s+(.+?)\s*:\s*(.+)$/i)){
+      const isArr=/^ARRAY/i.test(m[2]); const dims=(m[2].match(/\[(.*?)\]/)||['',''])[1];
+      const ty=(m[2].match(/(INTEGER|REAL|STRING|CHAR|BOOLEAN|DATE)\s*$/i)||['',''])[1].toUpperCase();
+      const bnds=isArr?dims.split(',').map(d=>d.split(':').map(x=>'('+E(x.trim())+')')):null;
+      js=m[1].split(',').map(s=>s.trim()).map(nm=>{types[nm]=ty;
+        const init=isArr?'__arr("'+nm+'",['+bnds[0].join(',')+']'+(bnds[1]?',['+bnds[1].join(',')+']':'')+')':'undefined';
+        if(cur){cur.local.add(nm);return 'var '+nm+'='+init+';';}
+        vars.add(nm);return nm+'='+init+';';}).join('');
+    } else if(m=line.match(/^CONSTANT\s+(\w+)\s*(?:←|<-|=)\s*(.+)$/i)){ addVar(m[1]); js=m[1]+'='+E(m[2])+';'; }
+    else if(m=line.match(/^FOR\s+(\w+)\s*(?:←|<-)\s*(.+?)\s+TO\s+(.+?)(?:\s+STEP\s+(.+))?$/i)){
+      const v=m[1]; addVar(v); vars.add('__s'+n); vars.add('__e'+n);
+      js=`for(${v}=(${E(m[2])}),__s${n}=(${m[4]?E(m[4]):1}),__e${n}=(${E(m[3])});__s${n}>0?${v}<=__e${n}:${v}>=__e${n};${v}+=__s${n}){__g();`;
+    }
+    else if(/^NEXT\b/i.test(line)) js='}';
+    else if(m=line.match(/^IF\s+(.+?)(?:\s+THEN)?$/i)) js='if('+E(m[1])+'){';
+    else if(/^THEN$/i.test(line)) js='';
+    else if(/^ELSE$/i.test(line)) js='}else{';
+    else if(/^ENDIF$/i.test(line)) js='}';
+    else if(m=line.match(/^WHILE\s+(.+?)(?:\s+DO)?$/i)) js='while('+E(m[1])+'){__g();';
+    else if(/^ENDWHILE$/i.test(line)) js='}';
+    else if(/^REPEAT$/i.test(line)) js='do{__g();';
+    else if(m=line.match(/^UNTIL\s+(.+)$/i)) js='}while(!('+E(m[1])+'));';
+    else if(m=line.match(/^(?:OUTPUT|PRINT)\s+(.+)$/i)) js='__out('+E(m[1])+');';
+    else if(m=line.match(/^INPUT\s+(.+)$/i)){ const t=idx(m[1].trim()); const base=t.split('[')[0]; if(/^\w+$/.test(t)) addVar(t);
+      js=t+'=__in("'+t+'","'+(types[base]||'')+'");'; }
+    else if(m=line.match(/^(.+?)\s*(?:←|<-)\s*(.+)$/)){ const t=idx(m[1].trim()); let pre='';
+      if(procs.has(t)||funcs.has(t)) throw new Error(L+t+' is a subroutine name, so it can\'t be assigned a value'+(funcs.has(t)?'. Inside a function use RETURN to give back a value.':'.'));
+      if(/^\w+$/.test(t)) addVar(t);
+      else { const b=(t.match(/^(\w+)\[/)||[])[1]; if(b&&!vars.has(b)&&!isLocal(b)){ vars.add(b); pre='if(typeof '+b+'!=="object"||'+b+'===null)'+b+'={};'; } }
+      js=pre+t+'='+E(m[2])+';'; }
+    else if(m=line.match(/^(\w+)\s*\(.*\)$/)){
+      const shown=restore(line);
+      if(procs.has(m[1])) throw new Error(L+'to run the procedure '+m[1]+' write CALL '+shown+'.');
+      if(funcs.has(m[1])) throw new Error(L+m[1]+' is a FUNCTION. Its returned value must be used, e.g. Result ← '+shown+' or OUTPUT '+shown+'.');
+      throw new Error(L+'I don\'t understand "'+raw.trim()+'"');
+    }
+    else throw new Error(L+'I don\'t understand "'+raw.trim()+'"');
+    body.push(restore(js));
+  });
+  if(cur) throw new Error(cur.kind+' '+cur.name+' (line '+cur.line+') has no END'+cur.kind+'.');
+  return {code:(vars.size?'var '+[...vars].join(',')+';':'')+body.join('\n'), warnings, localsOf, procs, funcs};
+}
+function runPseudo(src, inputs){
+  const out=[], queue=(inputs||[]).slice(); let t;
+  try{ t=transpile(src); }catch(e){ return {ok:false,out:'',err:e.message,warnings:[],left:queue.length}; }
+  const fmt=v=>v===true?'TRUE':v===false?'FALSE':v===undefined?'(no value)':String(v);
+  const __out=(...a)=>out.push(a.map(fmt).join(''));
+  const __in=(name,type)=>{
+    if(!queue.length) throw new Error('INPUT '+name+' ran but there are no more test inputs — add another line to the Test inputs box.');
+    const v=queue.shift(); out.push('> '+(v===''?'(blank)':v));
+    if(type==='INTEGER'){ if(!/^\s*-?\d+\s*$/.test(v)) throw new Error('Type error: "'+v+'" is not an INTEGER.'); return parseInt(v,10); }
+    if(type==='REAL'){ if(v.trim()===''||isNaN(v)) throw new Error('Type error: "'+v+'" is not a REAL number.'); return Number(v); }
+    if(type==='STRING'||type==='CHAR') return v;
+    return (v.trim()!==''&&!isNaN(v))?Number(v):v;
+  };
+  const __arr=(name,b1,b2)=>{
+    const chk=(k,b,label)=>{if(typeof k==='string'&&/^-?\d+(\.\d+)?$/.test(k)){const n=+k;if(n<b[0]||n>b[1]||n%1!==0)throw new Error('Index '+n+' is outside the bounds of '+label+' ['+b[0]+':'+b[1]+'].');}};
+    const mk=(b,inner,label)=>new Proxy({},{get(o,k){chk(k,b,label);if(inner&&typeof k==='string'&&!(k in o)&&/^-?\d/.test(k))o[k]=inner(+k);return o[k];},set(o,k,v){chk(k,b,label);o[k]=v;return true;}});
+    return b2?mk(b1,r=>mk(b2,null,name+'['+r+', …]'),name):mk(b1,null,name);};
+  const __arr2=()=>new Proxy({},{get:(o,k)=>(k in o)?o[k]:(o[k]={})});
+  let c=0; const __g=()=>{ if(++c>200000) throw new Error('Your loop ran more than 200,000 times — check the loop condition.'); };
+  try{
+    const names=Object.keys(BUILTINS);
+    new Function('__out','__in','__arr2','__arr','__g',...names,t.code)(__out,__in,__arr2,__arr,__g,...names.map(k=>BUILTINS[k]));
+  }catch(e){
+    let msg=e.message;
+    if(e instanceof SyntaxError) msg='Structure error — check every FOR has a NEXT, every IF has an ENDIF, every REPEAT has an UNTIL, every WHILE has an ENDWHILE, and every PROCEDURE/FUNCTION has its END.';
+    else if(e instanceof RangeError) msg='The program called a subroutine over and over without stopping. Does a subroutine CALL itself?';
+    else if(e instanceof TypeError&&/undefined|null/.test(msg)) msg='An array was used before it was declared, or an index is outside its bounds.';
+    else if(e instanceof ReferenceError){ const v=e.message.replace(' is not defined','');
+      const owner=Object.keys(t.localsOf).find(k=>t.localsOf[k].has(v));
+      msg=owner?`${v} is a LOCAL variable of ${owner}: it only exists inside that subroutine, so it can't be used here. Return it from a FUNCTION, or make it a global variable.`
+               :'A variable or function is used before it exists: '+v+' (check spelling and capital letters).'; }
+    return {ok:false,out:out.join('\n'),err:msg,warnings:t.warnings,left:queue.length};
+  }
+  const o=out.join('\n');
+  if(/NaN|\(no value\)/.test(o)) t.warnings.push('A variable was used before it was given a value — did you forget to initialise it?');
+  return {ok:true,out:o,err:null,warnings:t.warnings,left:queue.length};
+}
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function fb(el,type,html){el.className='fb show '+type; el.innerHTML=html;}
+const store={get(k,d){try{const v=localStorage.getItem('sub0478_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('sub0478_'+k,JSON.stringify(v));}catch(e){}}};
+const norm=s=>String(s).trim().split('\n').map(x=>x.trim()).join('\n');
+function tabKey(e){
+  if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;
+    t.value=t.value.slice(0,s)+'   '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+3;}
+}
+function makeRunner(host,{start,expect,onRun,key,inputs}){
+  const hasIn=inputs!==undefined;
+  host.innerHTML=`<div class="${hasIn?'rgrid':''}"><textarea class="code" spellcheck="false"></textarea>
+    ${hasIn?'<div><div class="small" style="margin-bottom:4px"><b>Test inputs</b> (one per line)</div><textarea class="inputs" spellcheck="false"></textarea></div>':''}</div>
+    <div class="row"><button class="btn run">▶ Run</button><button class="btn ghost reset">Reset</button>
+    ${expect!==undefined?`<span class="small">Expected output: <code>${esc(expect).replace(/\n/g,' ↵ ')}</code></span>`:''}</div>
+    <pre class="out">Output appears here</pre><div class="fb"></div>`;
+  const ta=host.querySelector('textarea.code'), it=host.querySelector('textarea.inputs'), out=host.querySelector('.out'), f=host.querySelector('.fb');
+  ta.value=key?store.get('code_'+key,start):start;
+  if(it) it.value=inputs;
+  ta.addEventListener('keydown',tabKey);
+  ta.addEventListener('input',()=>key&&store.set('code_'+key,ta.value));
+  host.querySelector('.reset').onclick=()=>{ta.value=start;if(it)it.value=inputs;key&&store.set('code_'+key,start);out.textContent='Output appears here';f.className='fb';};
+  host.querySelector('.run').onclick=()=>{
+    const ins=it&&it.value.length?it.value.replace(/\r/g,'').split('\n'):[];
+    const r=runPseudo(ta.value,ins);
+    out.textContent=((r.out||'')+(r.err?'\n⚠ '+r.err:'')).trim() || '(no output — did you forget OUTPUT?)';
+    const correct=r.ok && expect!==undefined && norm(r.out)===norm(expect);
+    const w=r.warnings.length?'<br>'+r.warnings.map(esc).join('<br>'):'';
+    if(!r.ok) fb(f,'bad','✗ Your code did not run, so it would score 0. '+esc(r.err)+w);
+    else if(expect===undefined) w?fb(f,'warn',w.slice(4)):(f.className='fb');
+    else if(correct) fb(f,'ok','✓ Runs and gives the correct output.'+w);
+    else fb(f,'warn','Runs, but the output doesn\'t match the expected output yet.'+w);
+    onRun&&onRun(r,correct,ta.value,ins);
+  };
+}
+
+
+
+
+
+
+
+/* ================= Progress nav ================= */
+const sections=[...document.querySelectorAll('section.card')];
+const done=store.get('done',{});
+function drawNav(){$('#stepNav').innerHTML=sections.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${s.dataset.title}</a>`).join('');}
+function markDone(id){done[id]=true;store.set('done',done);drawNav();}
+drawNav();
+
+/* ---- shared widgets ---- */
+function tabbed(tabsSel,hostSel,examples,onAll){
+  const ran=new Set();
+  const show=name=>{document.querySelectorAll(tabsSel+' button').forEach(b=>b.classList.toggle('on',b.textContent===name));
+    makeRunner($(hostSel),{start:examples[name].code,inputs:examples[name].inputs,onRun:()=>{ran.add(name);if(ran.size>=Object.keys(examples).length&&onAll)onAll();}});};
+  $(tabsSel).innerHTML=Object.keys(examples).map(k=>`<button>${k}</button>`).join('');
+  document.querySelectorAll(tabsSel+' button').forEach(b=>b.onclick=()=>show(b.textContent));
+  show(Object.keys(examples)[0]);
+}
+const sortDone={};
+function sorter(host,btn,fbSel,items,opts,key,okMsg,hint,onDone){
+  $(host).innerHTML=items.map((s,i)=>`<div class="scen" data-i="${i}"><span>${s[0]}</span><select>${['—',...opts].map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('');
+  $(btn).onclick=()=>{let sc=0;
+    document.querySelectorAll(host+' .scen').forEach(el=>{const s=items[el.dataset.i],ok=el.querySelector('select').value===s[1];sc+=ok;el.className='scen '+(ok?'right':'wrong');});
+    fb($(fbSel),sc===items.length?'ok':'warn',`${sc}/${items.length} correct. `+(sc===items.length?okMsg:hint));
+    sortDone[key]=sc===items.length; if(sortDone[key]&&onDone) onDone();};
+}
+function written(host,{id,q,marks,minWords,points,note}){
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="w${id}">
+    <div class="row" style="margin:0"><h3>${q.title}</h3><span class="badge">${marks} mark${marks>1?'s':''}</span></div>
+    <div class="q" style="border-color:var(--brand)">${q.text}</div>
+    <textarea class="note" style="min-height:110px" placeholder="Write your answer as you would on paper…"></textarea>
+    <div class="row"><button class="btn reveal" disabled>Mark it with the mark scheme</button><span class="small wc"></span></div>
+    <div class="ms"><p><b>Tick each point your answer earns</b> (max ${marks}):</p>${points.map(p=>`<label><input type="checkbox"> ${p}</label>`).join('')}${note?`<p class="small">${note}</p>`:''}<div class="fb"></div></div></div>`);
+  const box=document.getElementById('w'+id), ta=box.querySelector('textarea'), rv=box.querySelector('.reveal'), wc=box.querySelector('.wc'), ms=box.querySelector('.ms');
+  ta.value=store.get('w_'+id,'');
+  const upd=()=>{const n=(ta.value.match(/\S+/g)||[]).length;wc.textContent=n<minWords?`${n} words — write at least ${minWords} first`:`${n} words`;rv.disabled=n<minWords;};
+  ta.oninput=()=>{store.set('w_'+id,ta.value);upd();};upd();
+  rv.onclick=()=>ms.classList.add('show');
+  ms.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const n=Math.min(marks,[...ms.querySelectorAll('input')].filter(x=>x.checked).length);
+    chScore['w'+id]=n;store.set('ch',chScore);fb(ms.querySelector('.fb'),n===marks?'ok':'warn',`You award yourself ${n}/${marks}.`+(n<marks?' Add the missing point to your answer now.':''));});
+}
+
+/* ================= 1 Starter ================= */
+$('#stCheck').onclick=()=>{const a=[['#st1','3'],['#st2','3'],['#st3','1']];let ok=0;
+  a.forEach(([s,v])=>{const r=$(s).value.trim()===v;ok+=r;$(s).className='cell '+(r?'right':'wrong');});
+  fb($('#stFb'),ok===3?'ok':'warn',ok===3?'✓ Version 1 needs 3 edits (and you might miss one). Version 2 needs just 1. That\'s what makes code <b>maintainable</b>.':'Look again: count every copy of the welcome line in Version 1. Version 2 has it only inside the procedure.');};
+makeRunner($('#runStart'),{key:'start',start:`PROCEDURE BoardingPass(Name : STRING, Gate : STRING)
+    OUTPUT "Welcome to Harbour Booking"
+    OUTPUT "Passenger: ", Name
+    OUTPUT "Boarding Gate: ", Gate
+ENDPROCEDURE
+
+CALL BoardingPass("Ali", "A")
+CALL BoardingPass("Sara", "B")
+CALL BoardingPass("John", "C")`,onRun:(r,_,code)=>{
+  if(!r.ok) return;
+  const L=r.out.split('\n'), mia=L.includes('Passenger: Mia')&&L.includes('Boarding Gate: D'), wel=L.filter(l=>l==='Welcome aboard').length===4&&L.length===12;
+  const welLines=(code.match(/"Welcome[^"]*"/g)||[]).length, calls=(code.match(/^\s*CALL\b/gim)||[]).length;
+  if(mia&&wel&&welLines===1&&calls===4){fb($('#startFb'),'ok','✓ One extra CALL, one edited line, and all four boarding passes changed. That\'s reuse.');markDone('s1');}
+  else fb($('#startFb'),'warn',(mia?'✓ Mia added. ':'Add Mia with one CALL line. ')+(wel?'✓ All four say "Welcome aboard".':'Now change the welcome message: edit only the line inside the procedure.'));
+}});
+
+/* ================= 2 Proc vs func ================= */
+tabbed('#tabs2','#run2',{
+'Procedure: Greet':{code:`PROCEDURE Greet(Name : STRING)
+    OUTPUT "Hello ", Name
+ENDPROCEDURE
+
+CALL Greet("Ali")
+CALL Greet("Sara")
+OUTPUT "Back in the main program"`},
+'Function: CalculateArea':{code:`FUNCTION CalculateArea(Length : REAL, Width : REAL) RETURNS REAL
+    RETURN Length * Width
+ENDFUNCTION
+
+Area ← CalculateArea(8.0, 5.0)
+OUTPUT "Area = ", Area
+// A function can be used straight inside an expression
+OUTPUT "Two berths = ", CalculateArea(8.0, 5.0) * 2`},
+'Both together':{code:`FUNCTION Fare(Adults : INTEGER, Children : INTEGER) RETURNS REAL
+    RETURN Adults * 12.5 + Children * 6
+ENDFUNCTION
+
+PROCEDURE Receipt(Name : STRING, Amount : REAL)
+    OUTPUT "Receipt for ", Name
+    OUTPUT "Amount due: ", Amount
+ENDPROCEDURE
+
+CALL Receipt("Ali", Fare(2, 1))
+CALL Receipt("Sara", Fare(1, 3))`},
+'Mixing them up (errors!)':{code:`FUNCTION Square(N : INTEGER) RETURNS INTEGER
+    RETURN N * N
+ENDFUNCTION
+
+// Wrong: a function is not run with CALL
+CALL Square(5)
+// Try instead:  Result ← Square(5)
+//               OUTPUT Result`}
+},()=>{if(sortDone.pf&&sortDone.ci)markDone('s2');});
+sorter('#sortPF','#sortPFCheck','#sortPFFb',[
+  ['Displays a menu on the screen','Procedure'],['Calculates the tax on a price','Function'],['Has RETURNS in its header','Function'],
+  ['Is run with CALL','Procedure'],['Ends with ENDPROCEDURE','Procedure'],['Can be used in an expression, e.g. Total ← Tax(Price)','Function'],
+  ['Checks a password and gives back TRUE or FALSE','Function'],['Prints a boarding pass','Procedure']],
+ ['Procedure','Function'],'pf','A procedure <b>does</b> something; a function <b>gives back</b> a value.','Ask: does it give a value back to the program? Then it\'s a function.',()=>{if(sortDone.ci)markDone('s2');});
+sorter('#sortCI','#sortCICheck','#sortCIFb',[
+  ['<code>CALL ShowMenu()</code>','Correct'],['<code>CALL Square(5)</code>','Incorrect'],['<code>Result ← Square(5)</code>','Correct'],
+  ['<code>X ← ShowMenu()</code>','Incorrect'],['<code>OUTPUT Square(4)</code>','Correct'],['<code>Square(5)</code> on its own line','Incorrect']],
+ ['Correct','Incorrect'],'ci','PROCEDURE → CALL. FUNCTION → use its value.','A function\'s value must be stored or used. A procedure gives nothing back, so it can only be CALLed.',()=>{if(sortDone.pf)markDone('s2');});
+
+/* ================= 3 Flow of control ================= */
+const FLOW=['PROCEDURE Register(Name : STRING, Age : INTEGER)','    OUTPUT "Name: ", Name','    OUTPUT "Age: ", Age','ENDPROCEDURE','','OUTPUT "Start"','CALL Register("Ali", 15)','CALL Register("Sara", 16)','OUTPUT "Done"'];
+const FS=[
+ [1,{},'','The PROCEDURE is only defined here. Nothing runs yet. The program starts at the first main-program line.'],
+ [6,{},'Start','Main program: OUTPUT "Start"'],
+ [7,{},'','CALL Register("Ali", 15): control JUMPS to the procedure. The arguments are copied into the parameters.'],
+ [1,{Name:'"Ali"',Age:15},'','Name ← "Ali", Age ← 15'],
+ [2,{Name:'"Ali"',Age:15},'Name: Ali','The procedure uses its parameters'],
+ [3,{Name:'"Ali"',Age:15},'Age: 15',''],
+ [4,{Name:'"Ali"',Age:15},'','ENDPROCEDURE: control RETURNS to the line after the CALL'],
+ [8,{},'','CALL Register("Sara", 16): same code, new arguments'],
+ [1,{Name:'"Sara"',Age:16},'','Name ← "Sara", Age ← 16'],
+ [2,{Name:'"Sara"',Age:16},'Name: Sara',''],
+ [3,{Name:'"Sara"',Age:16},'Age: 16',''],
+ [4,{Name:'"Sara"',Age:16},'','ENDPROCEDURE: back to the main program. The parameters no longer exist.'],
+ [9,{},'Done','The program ends. The procedure\'s 3 lines ran twice but were written once.']];
+let fi=-1;
+function flowDraw(){
+  const st=fi>=0?FS[fi]:[0,{},'','Press Next to start'];
+  $('#flowCode').innerHTML=FLOW.map((l,i)=>`<div class="sl ${st[0]===i+1?'on':''} ${i<4?'sub':''}"><span class="ln">${i+1}</span>${esc(l)||'&nbsp;'}</div>`).join('');
+  $('#flowVars').innerHTML=Object.keys(st[1]).length?Object.entries(st[1]).map(([k,v])=>`<tr><td><code>${k}</code></td><td><code>${v}</code></td></tr>`).join(''):'<tr><td colspan="2" class="small">no parameters exist right now</td></tr>';
+  $('#flowMsg').textContent=fi>=0?`Step ${fi+1}/${FS.length} · line ${st[0]}\n${st[3]}`:st[3];
+  $('#flowOut').textContent=FS.slice(0,fi+1).map(s=>s[2]).filter(Boolean).join('\n');
+  if(fi===FS.length-1) markDone('s3');
+}
+$('#flowNext').onclick=()=>{if(fi<FS.length-1){fi++;flowDraw();}};
+$('#flowBack').onclick=()=>{if(fi>-1){fi--;flowDraw();}};
+$('#flowReset').onclick=()=>{fi=-1;flowDraw();};
+flowDraw();
+sorter('#sortPA','#sortPACheck','#sortPAFb',[
+  ['<code>Name</code> in the PROCEDURE header','Parameter'],['<code>"Ali"</code> in the first CALL','Argument'],['<code>Age : INTEGER</code>','Parameter'],
+  ['<code>16</code> in the second CALL','Argument'],['The value supplied when the subroutine is called','Argument'],['The variable that receives the value inside the subroutine','Parameter']],
+ ['Parameter','Argument'],'pa','The parameter is the "box"; the argument is what goes in it.','Parameters live in the header (with a type); arguments are in the CALL.');
+makeRunner($('#runGap'),{key:'gap',expect:'102',start:`PROCEDURE CalculateTotal(Price : REAL, Quantity : INTEGER)
+    DECLARE Total : REAL
+    Total ← Price * Quantity
+    OUTPUT Total
+ENDPROCEDURE
+
+CALL CalculateTotal(______, ______)`});
+
+/* ================= 4 Scope ================= */
+tabbed('#tabs4','#run4',{
+'Local: try to use it outside':{code:`PROCEDURE CalculateBonus(Score : INTEGER)
+    DECLARE Bonus : INTEGER
+    Bonus ← Score + 10
+    OUTPUT "Inside the procedure, Bonus = ", Bonus
+ENDPROCEDURE
+
+CALL CalculateBonus(5)
+// The main program tries to use the local variable:
+OUTPUT "Outside, Bonus = ", Bonus`},
+'Local: the fix (a function)':{code:`FUNCTION CalculateBonus(Score : INTEGER) RETURNS INTEGER
+    DECLARE Bonus : INTEGER
+    Bonus ← Score + 10
+    RETURN Bonus
+ENDFUNCTION
+
+// The value comes back out through RETURN
+MyBonus ← CalculateBonus(5)
+OUTPUT "Outside, MyBonus = ", MyBonus`},
+'Global: shared by everything':{code:`DECLARE TotalPoints : INTEGER
+TotalPoints ← 0
+
+PROCEDURE AddPoints(Points : INTEGER)
+    // TotalPoints is global, so the procedure can change it
+    TotalPoints ← TotalPoints + Points
+ENDPROCEDURE
+
+CALL AddPoints(5)
+CALL AddPoints(7)
+OUTPUT "TotalPoints = ", TotalPoints`}
+},()=>{if(sortDone.lg)markDone('s4');});
+sorter('#sortLG','#sortLGCheck','#sortLGFb',[
+  ['<code>TotalPoints</code>','Global'],['<code>Bonus</code>','Local'],['<code>Score</code>','Parameter'],['<code>NewScore</code>','Global']],
+ ['Global','Local','Parameter'],'lg','A parameter behaves like a local variable: it only exists inside AddBonus.','Where is each one declared or first used: inside the FUNCTION, in its header, or in the main program?',()=>markDone('s4'));
+
+/* ================= Exam-question engine ================= */
+const after=c=>c.split('// Your code below')[1]??c;
+const TL=r=>r.out.split('\n').filter(l=>l.startsWith('#T|')).map(l=>l.slice(3));
+const ML=r=>r.out.split('\n').filter(l=>!l.startsWith('#T|')&&!l.startsWith('> ')&&l.trim());
+const hasNum=(l,n)=>new RegExp('(^|[^\\d.])'+String(n).replace('.','\\.')+'(?![\\d])').test(l);
+const chScore=store.get('ch',{});
+function examQ(host,c){
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="ch${c.id}">
+  <div class="row" style="margin:0"><h3>${c.title}</h3><span class="badge">${c.marks?c.marks+' mark'+(c.marks>1?'s':''):'bonus'}</span></div>
+  <div class="q" style="border-color:var(--brand)">${c.q}</div>
+  <div class="${c.inputs!==undefined?'rgrid':''}"><textarea class="code" spellcheck="false" style="min-height:${c.h||200}px"></textarea>
+   ${c.inputs!==undefined?'<div><div class="small" style="margin-bottom:4px"><b>Test inputs</b> (one per line)</div><textarea class="inputs" spellcheck="false"></textarea></div>':''}</div>
+  <div class="row"><button class="btn ghost run">▶ Run</button><button class="btn mark">✓ Mark my answer</button><button class="btn ghost reset">Reset</button></div>
+  <pre class="out">Output appears here</pre><div class="fb"></div>
+  <b>Examiner tests</b><ul class="checks tests">${c.tests.map((t,j)=>`<li data-t="${j}">${t.d}</li>`).join('')}</ul>
+  <b>Mark points</b><ul class="checks pts">${c.points.map((p,j)=>`<li data-k="${j}">${p[0]}</li>`).join('')}</ul>
+  <div class="row"><button class="btn ghost showModel" disabled>Show model answer</button><span class="small">unlocks after you mark your answer</span></div>
+  <div class="model"><pre class="code">${esc(c.model)}</pre>${c.tip?`<div class="task">${c.tip}</div>`:''}</div></div>`);
+  const box=document.getElementById('ch'+c.id), ta=box.querySelector('textarea.code'), it=box.querySelector('textarea.inputs'),
+        out=box.querySelector('.out'), f=box.querySelector('.fb'), btn=box.querySelector('.showModel');
+  ta.value=store.get('code_'+c.id,c.start); if(it) it.value=c.inputs;
+  ta.addEventListener('keydown',tabKey); ta.addEventListener('input',()=>store.set('code_'+c.id,ta.value));
+  box.querySelector('.reset').onclick=()=>{ta.value=c.start;if(it)it.value=c.inputs;store.set('code_'+c.id,c.start);out.textContent='Output appears here';f.className='fb';box.querySelectorAll('.checks li').forEach(l=>l.className='');};
+  box.querySelector('.run').onclick=()=>{const r=runPseudo(ta.value,it&&it.value.length?it.value.replace(/\r/g,'').split('\n'):[]);
+    out.textContent=((r.out||'')+(r.err?'\n⚠ '+r.err:'')).trim()||'(no output: a subroutine only runs when it is CALLed or used)';
+    if(!r.ok) fb(f,'bad','✗ Your code did not run. '+esc(r.err)); else if(r.warnings.length) fb(f,'warn',r.warnings.map(esc).join('<br>')); else f.className='fb';};
+  box.querySelector('.mark').onclick=()=>{
+    btn.disabled=false;
+    const res=c.tests.map(t=>{const r=runPseudo(ta.value+(t.h?'\n'+t.h:''),t.in||[]);return {r,ok:r.ok&&t.ok(r)};});
+    const R=res.map(x=>x.ok);
+    res.forEach((x,j)=>box.querySelector(`[data-t="${j}"]`).className=x.ok?'y':'n');
+    const broken=res.find(x=>!x.r.ok);
+    if(broken){const ptsB=c.points.map(p=>{try{return !!p[1](ta.value,R.map(()=>false),res);}catch(e){return false;}});
+      ptsB.forEach((y,j)=>box.querySelector(`[data-k="${j}"]`).className=y?'y':'n');
+      const scB=Math.min(c.marks||ptsB.length,ptsB.filter(Boolean).length);chScore[c.id]=scB;store.set('ch',chScore);
+      return fb(f,'bad',`✗ ${scB}/${c.marks||ptsB.length}. Your code did not run with the examiner's test, so every mark that needs working results is lost. `+esc(broken.r.err));}
+    const pts=c.points.map(p=>!!p[1](ta.value,R,res));
+    pts.forEach((y,j)=>box.querySelector(`[data-k="${j}"]`).className=y?'y':'n');
+    const max=c.marks||pts.length, sc=Math.min(max,pts.filter(Boolean).length); chScore[c.id]=sc; store.set('ch',chScore);
+    const w=[...new Set(res.flatMap(x=>x.r.warnings))];
+    fb(f,sc===max?'ok':'warn',`${c.marks?'Score':'Bonus'}: ${sc}/${max}. Tests passed: ${R.filter(Boolean).length}/${R.length}.`+(w.length?'<br>'+w.map(esc).join('<br>'):''));
+    c.after&&c.after();
+  };
+  btn.onclick=()=>box.querySelector('.model').classList.toggle('show');
+}
+const hdr=(kind,name,types,ret)=>new RegExp('^\\s*'+kind+'\\s+'+name+'\\s*\\(\\s*'+types.map(t=>'\\w+\\s*:\\s*'+t).join('\\s*,\\s*')+'\\s*\\)'+(ret?'\\s*RETURNS\\s+'+ret:''),'im');
+
+/* ================= 5 Guided: Harbour ================= */
+const guidedDone=()=>{if(['A','B','C'].every(k=>(chScore[k]||0)>=2))markDone('s5');};
+examQ('#guided',{id:'A',title:'Challenge A: Create a procedure',marks:3,
+  q:`<p>Write a procedure called <code>DisplayPassenger</code> that:</p><ul><li>receives a passenger's name as a STRING</li><li>receives a ticket number as an INTEGER</li><li>displays both values.</li></ul>`,
+  start:'// Write the procedure DisplayPassenger below\n',
+  tests:[{h:'CALL DisplayPassenger("Ali", 1042)',ok:r=>ML(r).some(l=>l.includes('Ali'))&&ML(r).some(l=>hasNum(l,1042)),d:'CALL DisplayPassenger("Ali", 1042) displays Ali and 1042'},
+         {h:'CALL DisplayPassenger("Sara", 77)',ok:r=>ML(r).some(l=>l.includes('Sara'))&&ML(r).some(l=>hasNum(l,77)),d:'CALL DisplayPassenger("Sara", 77) works too (no fixed values)'}],
+  points:[['PROCEDURE DisplayPassenger( … : STRING, … : INTEGER) header with typed parameters',c=>hdr('PROCEDURE','DisplayPassenger',['STRING','INTEGER']).test(c)],
+    ['Outputs both parameter values',(c,R)=>R[0]&&R[1]],
+    ['ENDPROCEDURE, and no RETURN in the procedure',c=>/^\s*ENDPROCEDURE\b/im.test(c)&&!/^\s*RETURN\b/im.test(c)]],
+  model:`PROCEDURE DisplayPassenger(Name : STRING, TicketNo : INTEGER)
+    OUTPUT "Passenger: ", Name
+    OUTPUT "Ticket: ", TicketNo
+ENDPROCEDURE`,after:guidedDone});
+examQ('#guided',{id:'B',title:'Challenge B: Create a function',marks:4,
+  q:`<p>Write a function called <code>CalculateTicketPrice</code> that:</p><ul><li>receives <code>BasePrice</code> as REAL</li><li>receives <code>Discount</code> as REAL</li><li>returns the final ticket price, where FinalPrice = BasePrice − Discount.</li></ul>`,
+  start:'// Write the function CalculateTicketPrice below\n',
+  tests:[{h:'OUTPUT "#T|", CalculateTicketPrice(500.0, 50.0)',ok:r=>TL(r)[0]==='450',d:'CalculateTicketPrice(500.0, 50.0) returns 450'},
+         {h:'OUTPUT "#T|", CalculateTicketPrice(120.5, 20.0)',ok:r=>TL(r)[0]==='100.5',d:'CalculateTicketPrice(120.5, 20.0) returns 100.5'}],
+  points:[['FUNCTION CalculateTicketPrice(BasePrice : REAL, Discount : REAL)',c=>/^\s*FUNCTION\s+CalculateTicketPrice\s*\(\s*BasePrice\s*:\s*REAL\s*,\s*Discount\s*:\s*REAL\s*\)/im.test(c)],
+    ['RETURNS REAL in the header',c=>/FUNCTION\s+CalculateTicketPrice[^\n]*RETURNS\s+REAL/i.test(c)],
+    ['RETURN BasePrice − Discount (correct value returned)',(c,R)=>R[0]&&R[1]&&/^\s*RETURN\b/im.test(c)],
+    ['ENDFUNCTION',c=>/^\s*ENDFUNCTION\b/im.test(c)]],
+  model:`FUNCTION CalculateTicketPrice(BasePrice : REAL, Discount : REAL) RETURNS REAL
+    RETURN BasePrice - Discount
+ENDFUNCTION`,tip:'<b>Common error:</b> <code>OUTPUT BasePrice - Discount</code> instead of <code>RETURN</code>. A function must give the value back.',after:guidedDone});
+examQ('#guided',{id:'C',title:'Challenge C: Use the function',marks:2,
+  q:`<p>Write the statement that stores the result for a base price of <b>500</b> and a discount of <b>50</b> in the variable <code>TicketCost</code>.</p>`,
+  start:`FUNCTION CalculateTicketPrice(BasePrice : REAL, Discount : REAL) RETURNS REAL
+    RETURN BasePrice - Discount
+ENDFUNCTION
+// Your code below
+`,h:120,
+  tests:[{h:'OUTPUT "#T|", TicketCost',ok:r=>TL(r)[0]==='450',d:'TicketCost holds 450'}],
+  points:[['TicketCost ← CalculateTicketPrice(…) (assignment, no CALL)',c=>/^\s*TicketCost\s*(←|<-)\s*CalculateTicketPrice\s*\(/im.test(after(c))&&!/\bCALL\b/i.test(after(c))],
+    ['Arguments 500 and 50 in the right order',(c,R)=>R[0]&&/CalculateTicketPrice\s*\(\s*500(\.0*)?\s*,\s*50(\.0*)?\s*\)/.test(after(c))]],
+  model:`TicketCost ← CalculateTicketPrice(500.0, 50.0)`,after:guidedDone});
+written('#guided',{id:'D',marks:2,minWords:12,q:{title:'Challenge D: Scope',text:'<p>Explain the difference between local and global variables. [2]</p>'},
+  points:['<b>Local</b>: declared inside a subroutine and can only be accessed within that subroutine (1)','<b>Global</b>: declared outside subroutines / in the main program and can be accessed throughout the whole program (1)']});
+
+/* ================= 6 Exam practice ================= */
+examQ('#exam',{id:'Q1',title:'Question 1: Odd or even function',marks:4,
+  q:`<p>Write a complete function <code>Parity(X : INTEGER) RETURNS STRING</code>.</p><p>The function returns <code>"Odd"</code> if X is odd and <code>"Even"</code> if X is even.</p><p>Then write the statement that stores the result for <code>OrderNum</code> in <code>Label</code>.</p>`,
+  start:`DECLARE OrderNum : INTEGER
+DECLARE Label : STRING
+OrderNum ← 13
+// Your code below
+`,
+  tests:[{h:'OUTPUT "#T|", Parity(7)',ok:r=>TL(r)[0]==='Odd',d:'Parity(7) returns "Odd"'},{h:'OUTPUT "#T|", Parity(10)',ok:r=>TL(r)[0]==='Even',d:'Parity(10) returns "Even"'},
+         {h:'OUTPUT "#T|", Parity(0)',ok:r=>TL(r)[0]==='Even',d:'Parity(0) returns "Even"'},{h:'OUTPUT "#T|", Label',ok:r=>TL(r)[0]==='Odd',d:'Label holds "Odd" (OrderNum is 13)'}],
+  points:[['FUNCTION Parity(X : INTEGER) RETURNS STRING header … ENDFUNCTION',c=>hdr('FUNCTION','Parity',['INTEGER'],'STRING').test(c)&&/^\s*ENDFUNCTION\b/im.test(c)],
+    ['Tests for odd/even with MOD (or DIV)',c=>/\bMOD\b|\bDIV\b/i.test(c)],
+    ['RETURNs "Odd" and "Even" correctly',(c,R)=>R[0]&&R[1]&&R[2]],
+    ['Label ← Parity(OrderNum)',(c,R)=>R[3]&&/Label\s*(←|<-)\s*Parity\s*\(\s*OrderNum\s*\)/.test(after(c))]],
+  model:`FUNCTION Parity(X : INTEGER) RETURNS STRING
+    IF X MOD 2 = 0
+        THEN
+            RETURN "Even"
+        ELSE
+            RETURN "Odd"
+    ENDIF
+ENDFUNCTION
+
+Label ← Parity(OrderNum)`,tip:'<code>MOD(X, 2) = 0</code> is also accepted. Don\'t write <code>CALL Parity(OrderNum)</code>: Parity is a function.'});
+written('#exam',{id:'Q2a',marks:2,minWords:15,q:{title:'Question 2 (a): Library system',text:'<p>Explain the difference between a procedure and a function. [2]</p>'},
+  points:['A <b>procedure</b> performs a task / does not return a value / is run using CALL (1)','A <b>function</b> returns a value (to the calling statement) / is used in an expression or assignment (1)']});
+examQ('#exam',{id:'Q2b',title:'Question 2 (b): Library system',marks:3,
+  q:`<p>Write a procedure <code>StampDue(BookID : STRING)</code> that outputs a due-date message including the BookID. Show how the procedure is called.</p>`,
+  start:'// Write the procedure, then show how it is called\n',
+  tests:[{h:'CALL StampDue("B-2041")',ok:r=>ML(r).some(l=>l.includes('B-2041')),d:'CALL StampDue("B-2041") outputs a message containing B-2041'},
+         {h:'CALL StampDue("L77")',ok:r=>ML(r).some(l=>l.includes('L77')),d:'…and works for any BookID (uses the parameter)'}],
+  points:[['PROCEDURE StampDue(BookID : STRING) … ENDPROCEDURE',c=>hdr('PROCEDURE','StampDue',['STRING']).test(c)&&/^\s*ENDPROCEDURE\b/im.test(c)],
+    ['Outputs a due-date message that includes BookID',(c,R)=>R[0]&&R[1]&&/due/i.test(c)],
+    ['Shows the call: CALL StampDue(…)',c=>/^\s*CALL\s+StampDue\s*\(/im.test(c)]],
+  model:`PROCEDURE StampDue(BookID : STRING)
+    OUTPUT "Book ", BookID, " is due back in 14 days"
+ENDPROCEDURE
+
+CALL StampDue("B-2041")`});
+$('#exam').insertAdjacentHTML('beforeend',`<div class="chal" id="q3a"><div class="row" style="margin:0"><h3>Question 3 (a): Sports club</h3><span class="badge">2 marks</span></div>
+  <div class="q" style="border-color:var(--brand)"><p>A Sports Club program declares <code>TotalPoints</code> at the top. Inside <code>FUNCTION AddBonus(Score : INTEGER) RETURNS INTEGER</code>, it declares <code>Bonus</code>.</p><p>State which variable is local and which is global. [2]</p></div>
+  <div id="sortQ3"></div><div class="row"><button class="btn" id="sortQ3Check">Check</button></div><div class="fb" id="sortQ3Fb"></div></div>`);
+sorter('#sortQ3','#sortQ3Check','#sortQ3Fb',[['<code>TotalPoints</code>','Global'],['<code>Bonus</code>','Local']],['Global','Local'],'q3','Declared at the top → global. Declared inside the function → local.','Where is each one declared?',()=>{chScore.Q3a=2;store.set('ch',chScore);});
+written('#exam',{id:'Q3b',marks:1,minWords:8,q:{title:'Question 3 (b): Sports club',text:'<p>Give one reason to prefer a local variable. [1]</p>'},
+  points:['Any one: cannot be changed accidentally by other parts of the program / makes debugging easier / makes the subroutine independent and reusable / avoids name clashes / memory is freed when the subroutine ends (1)']});
+examQ('#exam',{id:'Q3c',title:'Question 3 (c): Sports club',marks:1,
+  q:`<p>Write the statement that stores <code>AddBonus(10)</code> in <code>NewScore</code>.</p>`,
+  start:`DECLARE TotalPoints : INTEGER
+TotalPoints ← 0
+FUNCTION AddBonus(Score : INTEGER) RETURNS INTEGER
+    DECLARE Bonus : INTEGER
+    Bonus ← Score + 10
+    RETURN Bonus
+ENDFUNCTION
+// Your code below
+`,h:170,
+  tests:[{h:'OUTPUT "#T|", NewScore',ok:r=>TL(r)[0]==='20',d:'NewScore holds 20'}],
+  points:[['NewScore ← AddBonus(10)',(c,R)=>R[0]&&/NewScore\s*(←|<-)\s*AddBonus\s*\(\s*10\s*\)/.test(after(c))]],
+  model:`NewScore ← AddBonus(10)`});
+written('#exam',{id:'Q4',marks:3,minWords:20,q:{title:'Question 4: Harbour Booking System',text:'<p>The Harbour Booking System repeats the same boarding-pass instructions in three different places. Give <b>three</b> benefits of writing these instructions as one procedure and calling it where required. [3]</p>'},
+  points:['The code is written once, so the program is shorter / less repetition (1)','Changes only need to be made in one place, so it is easier to maintain / update (1)','Fewer chances of errors; it is easier to test and debug, as only one copy needs testing (1)','The procedure can be reused in other parts of the program or in other programs (1)','The program is easier to read and understand / more structured (1)','Different programmers can work on different subroutines (1)'],
+  note:'Award 1 mark for each different benefit, max 3.'});
+const C5IN=['Ali','8','Sara','35','John','67'];
+const c5main=r=>{const m=ML(r);const has=(n,f)=>m.some(l=>l.includes(n)&&hasNum(l,f))||m.some((l,i)=>l.includes(n)&&m[i+1]&&hasNum(m[i+1],f));return has('Ali',4.5)&&has('Sara',9)&&has('John',6);};
+examQ('#exam',{id:'Q5',title:'⭐ Question 5: Harbour fares (homework)',marks:6,h:300,
+  q:`<p>The harbour charges fares by age: under 12 pay <b>4.50</b>, aged 60 or over pay <b>6.00</b>, everyone else pays <b>9.00</b>.</p>
+   <p>Write pseudocode for:</p><ul>
+   <li>a function <code>CalculateFare(Age : INTEGER) RETURNS REAL</code> that returns the fare for the given age</li>
+   <li>a procedure <code>PrintTicket(Name : STRING, Fare : REAL)</code> that outputs the passenger's name and fare</li>
+   <li>a main program that inputs the name and age of <b>3</b> passengers, uses the function and the procedure for each one, and finally outputs the total of all the fares.</li></ul>
+   <p class="small">Use suitable prompts and messages.</p>`,
+  start:'// Write the function, the procedure and the main program\n',inputs:C5IN.join('\n'),
+  tests:[{in:C5IN,ok:c5main,d:'Ali 8 → 4.5, Sara 35 → 9, John 67 → 6 printed with each name'},
+         {in:C5IN,ok:r=>{const m=ML(r);return hasNum(m[m.length-1]||'',19.5);},d:'Total of all fares 19.5 output last'},
+         {in:C5IN,h:'OUTPUT "#T|", CalculateFare(11)\nOUTPUT "#T|", CalculateFare(12)\nOUTPUT "#T|", CalculateFare(59)\nOUTPUT "#T|", CalculateFare(60)',ok:r=>TL(r).join(',')==='4.5,9,9,6',d:'Boundaries: CalculateFare(11)=4.5, (12)=9, (59)=9, (60)=6'}],
+  points:[['FUNCTION CalculateFare(Age : INTEGER) RETURNS REAL … ENDFUNCTION',c=>hdr('FUNCTION','CalculateFare',['INTEGER'],'REAL').test(c)&&/^\s*ENDFUNCTION\b/im.test(c)],
+    ['Selection returns the correct fare, including the boundaries',(c,R)=>R[2]],
+    ['PROCEDURE PrintTicket(Name : STRING, Fare : REAL) outputs both values',(c,R)=>hdr('PROCEDURE','PrintTicket',['STRING','REAL']).test(c)&&R[0]],
+    ['Loop inputs name and age for 3 passengers, with prompts',c=>/FOR\s+\w+\s*(←|<-)\s*1\s+TO\s+3\b/i.test(c)&&(c.match(/^\s*INPUT\b/gim)||[]).length>=2],
+    ['Main program uses the function and CALLs the procedure',c=>/^\s*CALL\s+PrintTicket\s*\(/im.test(c)&&(c.match(/CalculateFare\s*\(/g)||[]).length>=2],
+    ['Totals the fares and outputs the total (19.5)',(c,R)=>R[1]]],
+  model:`FUNCTION CalculateFare(Age : INTEGER) RETURNS REAL
+    IF Age < 12
+        THEN
+            RETURN 4.50
+        ELSE
+            IF Age >= 60
+                THEN
+                    RETURN 6.00
+                ELSE
+                    RETURN 9.00
+            ENDIF
+    ENDIF
+ENDFUNCTION
+
+PROCEDURE PrintTicket(Name : STRING, Fare : REAL)
+    OUTPUT "Ticket for ", Name
+    OUTPUT "Fare: ", Fare
+ENDPROCEDURE
+
+// Main program
+Total ← 0
+FOR Count ← 1 TO 3
+    OUTPUT "Enter passenger name"
+    INPUT Name
+    OUTPUT "Enter passenger age"
+    INPUT Age
+    Fare ← CalculateFare(Age)
+    CALL PrintTicket(Name, Fare)
+    Total ← Total + Fare
+NEXT Count
+OUTPUT "Total of all fares: ", Total`,tip:'Each part is worth marks on its own, so write the function and procedure headers first, even if you run out of time.'});
+const examDone=()=>{if(['Q1','Q2b','Q3c'].every(k=>chScore[k]!==undefined))markDone('s6');};
+document.querySelectorAll('#exam .mark').forEach(b=>b.addEventListener('click',examDone));
+
+/* ================= 6b 15-mark structured questions ================= */
+const MODEL_CP=`FUNCTION CalculatePrice(Price : REAL, Discount : REAL) RETURNS REAL
+    DECLARE FinalPrice : REAL
+    FinalPrice ← Price - Discount
+    RETURN FinalPrice
+ENDFUNCTION`;
+const MODEL_DBP=`PROCEDURE DisplayBoardingPass(PassengerName : STRING, TicketNumber : INTEGER, FinalPrice : REAL)
+    OUTPUT "Passenger: ", PassengerName
+    OUTPUT "Ticket Number: ", TicketNumber
+    OUTPUT "Ticket Price: ", FinalPrice
+ENDPROCEDURE`;
+const MODEL_AB=`FUNCTION AddBonus(Score : INTEGER) RETURNS INTEGER
+    IF Score >= 50
+        THEN
+            Score ← Score + 10
+    ENDIF
+    RETURN Score
+ENDFUNCTION`;
+const MODEL_DR=`PROCEDURE DisplayResult(Name : STRING, Score : INTEGER)
+    OUTPUT "Member: ", Name
+    OUTPUT "Updated score: ", Score
+ENDPROCEDURE`;
+const shows=(r,vals)=>vals.every(v=>ML(r).some(l=>typeof v==='number'?hasNum(l,v):l.includes(v)));
+const H={ai:['wH_ai',2],aii:['wH_aii',2],b:['H_b',4],c:['H_c',3],d:['H_d',2],ei:['H_ei',1],eii:['wH_eii',1]};
+const SQ={a:['wS_a',2],b:['S_b',5],c:['S_c',3],d:['S_d',3],e:['wS_e',2]};
+const tot=o=>Object.values(o).reduce((s,[k])=>s+(chScore[k]||0),0);
+const PARTS={
+ H_ai:['(a)(i)','Two differences: procedure vs function','Explain','Write two sentences: one about a procedure, one about a function. Then open the mark scheme and tick.'],
+ H_aii:['(a)(ii)','Why a function suits the price calculation','Explain','Say what a function does with the price, and what the program can then do with it.'],
+ H_b:['(b)','Write the function CalculatePrice','Write a function','Type the whole function: header, calculation, RETURN, ENDFUNCTION. Then press Mark my answer.'],
+ H_c:['(c)','Write the procedure DisplayBoardingPass','Write a procedure','Type the whole procedure with all three typed parameters. Then press Mark my answer.'],
+ H_d:['(d)','Statements that call both subroutines','Call subroutines','The function and procedure are already written above the line "// Your code below". Write just the 2 statements under it.'],
+ H_ei:['(e)(i)','Which variable is global and which is local','Identify','Choose Global or Local for each variable, then press Check. Both must be right for the mark.'],
+ H_eii:['(e)(ii)','One advantage of local variables','Explain','One clear sentence with a reason.'],
+ S_a:['(a)','Purpose of a subroutine','Explain','Say what a subroutine is, and why programmers use one.'],
+ S_b:['(b)','Write the function AddBonus','Write a function','Include the IF for "at least 50". Test it in your head with 65, 50 and 49 before marking.'],
+ S_c:['(c)','Write the procedure DisplayResult','Write a procedure','Header with both typed parameters, OUTPUT lines with messages, ENDPROCEDURE.'],
+ S_d:['(d)','Statements for member "Mali" with score 65','Call subroutines','AddBonus and DisplayResult are already written above. Write the statements under "// Your code below".'],
+ S_e:['(e)','One difference: local vs global','Explain','Describe both sides: what a local variable is AND what a global variable is.']};
+const keyOf=k=>k.replace(/^w/,'');
+function drawMT(sel,obj){
+  const rows=Object.values(obj).map(([k,max])=>{const id=keyOf(k),v=chScore[k],P=PARTS[id];
+    return `<tr class="${v===undefined?'':v>=max?'full':'part'}"><td><a href="#${document.getElementById('ch'+id)?'ch'+id:document.getElementById('w'+id)?'w'+id:'sortHE'}">${P[0]}</a></td><td>${P[1]}</td><td>${max}</td><td>${v===undefined?'–':v}</td></tr>`;}).join('');
+  $(sel).innerHTML=rows;
+  const tb=$(sel).closest('table');let tf=tb.querySelector('tfoot');if(!tf){tf=document.createElement('tfoot');tb.appendChild(tf);}
+  tf.innerHTML=`<tr><td colspan="2">Total</td><td>15</td><td>${tot(obj)}</td></tr>`;
+}
+function refreshTotals(){$('#totH').textContent=tot(H)+'/15';$('#totS').textContent=tot(SQ)+'/15';drawMT('#mtH',H);drawMT('#mtS',SQ);
+  if(Object.values(SQ).every(([k])=>chScore[k]!==undefined))markDone('s6b');}
+function partHeads(){Object.entries(PARTS).forEach(([id,P])=>{
+  const box=document.getElementById('ch'+id)||document.getElementById('w'+id)||(id==='H_ei'?document.getElementById('sortHE').closest('.chal'):null);
+  if(!box||box.querySelector('.parthead'))return;
+  const row=box.querySelector('.row');
+  row.insertAdjacentHTML('afterend',`<div class="parthead"><span class="skill ${P[2]==='Explain'||P[2]==='Identify'?'w':''}">${P[2]}</span><p class="todo1"><b>What to do:</b> ${P[3]}</p></div>`);
+  const h=row.querySelector('h3'); if(h&&!/^Part/.test(h.textContent)) h.textContent='Part '+P[0]+': '+P[1];});}
+document.addEventListener('click',()=>setTimeout(refreshTotals,0));document.addEventListener('change',()=>setTimeout(refreshTotals,0));
+
+/* --- Question 1: Harbour --- */
+written('#hq',{id:'H_ai',marks:2,minWords:12,q:{title:'(a)(i) Procedures and functions',text:'<p>State <b>two</b> differences between a procedure and a function. [2]</p>'},
+  points:['A procedure performs a task but does <b>not</b> return a value (is run with CALL) (1)','A function <b>returns</b> a value (used in an expression / assignment) (1)']});
+written('#hq',{id:'H_aii',marks:2,minWords:15,q:{title:'(a)(ii)',text:'<p>Explain why a function is more suitable than a procedure for calculating a passenger\'s final ticket price. [2]</p>'},
+  points:['A function can <b>return</b> the calculated price to the calling program (1)','The returned value can be <b>stored</b> in a variable or <b>used in an expression</b> (e.g. passed to another subroutine) (1)']});
+examQ('#hq',{id:'H_b',title:'(b) Writing a function',marks:4,
+  q:`<p>Write a function called <code>CalculatePrice</code> that:</p><ul><li>accepts <code>Price</code> and <code>Discount</code> as REAL parameters</li><li>calculates the final ticket price, using FinalPrice = Price − Discount</li><li>returns the calculated value.</li></ul>`,
+  start:'// (b) Write the function CalculatePrice here\n',
+  tests:[{h:'OUTPUT "#T|", CalculatePrice(500.00, 50.00)',ok:r=>TL(r)[0]==='450',d:'CalculatePrice(500.00, 50.00) returns 450'},
+         {h:'OUTPUT "#T|", CalculatePrice(99.5, 10.0)',ok:r=>TL(r)[0]==='89.5',d:'CalculatePrice(99.5, 10.0) returns 89.5'}],
+  points:[['Correct function header and typed parameters: FUNCTION CalculatePrice(Price : REAL, Discount : REAL)',c=>/^\s*FUNCTION\s+CalculatePrice\s*\(\s*Price\s*:\s*REAL\s*,\s*Discount\s*:\s*REAL\s*\)/im.test(c)],
+    ['Correct return type: RETURNS REAL',c=>/FUNCTION\s+CalculatePrice[^\n]*RETURNS\s+REAL/i.test(c)],
+    ['Correct calculation: Price − Discount',(c,R)=>R[0]&&R[1]],
+    ['Correct RETURN and ENDFUNCTION',c=>/^\s*RETURN\b/im.test(c)&&/^\s*ENDFUNCTION\b/im.test(c)]],
+  model:MODEL_CP});
+examQ('#hq',{id:'H_c',title:'(c) Writing a procedure',marks:3,
+  q:`<p>Write a procedure called <code>DisplayBoardingPass</code> that:</p><ul><li>accepts <code>PassengerName</code> as STRING</li><li>accepts <code>TicketNumber</code> as INTEGER</li><li>accepts <code>FinalPrice</code> as REAL</li><li>displays all three values with suitable messages.</li></ul><p>Show the correct procedure header and ending.</p>`,
+  start:'// (c) Write the procedure DisplayBoardingPass here\n',
+  tests:[{h:'CALL DisplayBoardingPass("Ali", 105, 450.0)',ok:r=>shows(r,['Ali',105,450]),d:'CALL DisplayBoardingPass("Ali", 105, 450.0) shows Ali, 105 and 450'},
+         {h:'CALL DisplayBoardingPass("Mia", 7, 89.5)',ok:r=>shows(r,['Mia',7,89.5]),d:'…and ("Mia", 7, 89.5): uses the parameters, no fixed values'}],
+  points:[['Correct procedure header and typed parameters (STRING, INTEGER, REAL)',c=>hdr('PROCEDURE','DisplayBoardingPass',['STRING','INTEGER','REAL']).test(c)],
+    ['Displays all three values correctly, with messages',(c,R)=>R[0]&&R[1]&&(c.match(/OUTPUT\s+"[^"]+"\s*,/gi)||[]).length>=1],
+    ['Correct ENDPROCEDURE (and no RETURN)',c=>/^\s*ENDPROCEDURE\b/im.test(c)&&!/^\s*RETURN\b/im.test(c)]],
+  model:MODEL_DBP});
+examQ('#hq',{id:'H_d',title:'(d) Calling subroutines',marks:2,h:260,
+  q:`<p>Write the program statements to:</p><ol><li>calculate the final price for a ticket costing <b>500.00</b> with a discount of <b>50.00</b></li><li>store the returned value in <code>TicketCost</code></li><li>call <code>DisplayBoardingPass</code> using the passenger name <code>"Ali"</code>, ticket number <code>105</code> and the calculated ticket price.</li></ol>`,
+  start:'// Already written for you:\n'+MODEL_CP+'\n\n'+MODEL_DBP+'\n\n// (d) Write your 2 statements under this line\n// Your code below\n',
+  tests:[{h:'OUTPUT "#T|", TicketCost',ok:r=>TL(r)[0]==='450',d:'TicketCost holds 450'},
+         {ok:r=>shows(r,['Ali',105,450]),d:'The boarding pass for Ali, 105, 450 is displayed'}],
+  points:[['Correct function call and assignment: TicketCost ← CalculatePrice(500.00, 50.00)',(c,R)=>R[0]&&/TicketCost\s*(←|<-)\s*CalculatePrice\s*\(/.test(after(c))],
+    ['Correct procedure call with arguments: CALL DisplayBoardingPass("Ali", 105, TicketCost), using the calculated price, not 450 typed in',(c,R)=>R[1]&&/^\s*CALL\s+DisplayBoardingPass\s*\(\s*"Ali"\s*,\s*105\s*,\s*(TicketCost|CalculatePrice\s*\([^)]*\))\s*\)/im.test(after(c))]],
+  model:`TicketCost ← CalculatePrice(500.00, 50.00)
+CALL DisplayBoardingPass("Ali", 105, TicketCost)`});
+$('#hq').insertAdjacentHTML('beforeend',`<div class="chal"><div class="row" style="margin:0"><h3>(e)(i) Local and global variables</h3><span class="badge">1 mark</span></div>
+  <div class="q" style="border-color:var(--brand)"><p>The program declares <code>TotalPassengers</code> at the beginning of the program. Inside the function <code>CalculatePrice</code>, a variable called <code>FinalPrice</code> is declared. Identify which variable is global and which is local. [1]</p></div>
+  <div id="sortHE"></div><div class="row"><button class="btn" id="sortHECheck">Check</button></div><div class="fb" id="sortHEFb"></div></div>`);
+sorter('#sortHE','#sortHECheck','#sortHEFb',[['<code>TotalPassengers</code>','Global'],['<code>FinalPrice</code>','Local']],['Global','Local'],'he','1/1. Both are needed for the mark.','Declared at the beginning → global. Declared inside the function → local. You need both right for the mark.');
+$('#sortHECheck').addEventListener('click',()=>{chScore.H_ei=sortDone.he?1:0;store.set('ch',chScore);});
+written('#hq',{id:'H_eii',marks:1,minWords:8,q:{title:'(e)(ii)',text:'<p>Give one advantage of using local variables. [1]</p>'},
+  points:['Prevents unintended changes from other subroutines / makes debugging easier / makes the subroutine independent and reusable (1)']});
+
+/* --- Question 2: Sports Club --- */
+written('#sq',{id:'S_a',marks:2,minWords:12,q:{title:'(a)',text:'<p>Explain the purpose of a subroutine. [2]</p>'},
+  points:['A named block of code that performs a specific task (1)','It can be called / reused whenever needed, so code is not repeated / the program is easier to maintain (1)']});
+examQ('#sq',{id:'S_b',title:'(b) Writing the function',marks:5,
+  q:`<p>Write a function <code>AddBonus(Score : INTEGER) RETURNS INTEGER</code> that:</p><ul><li>checks whether the score is at least 50</li><li>adds 10 if the condition is true</li><li>returns the updated score.</li></ul>`,
+  start:'// (b) Write the function AddBonus here\n',
+  tests:[{h:'OUTPUT "#T|", AddBonus(65)',ok:r=>TL(r)[0]==='75',d:'AddBonus(65) returns 75'},{h:'OUTPUT "#T|", AddBonus(50)',ok:r=>TL(r)[0]==='60',d:'AddBonus(50) returns 60 (boundary: "at least 50")'},
+         {h:'OUTPUT "#T|", AddBonus(49)',ok:r=>TL(r)[0]==='49',d:'AddBonus(49) returns 49 (no bonus)'},{h:'OUTPUT "#T|", AddBonus(0)',ok:r=>TL(r)[0]==='0',d:'AddBonus(0) returns 0'}],
+  points:[['Header FUNCTION AddBonus(Score : INTEGER) RETURNS INTEGER',c=>hdr('FUNCTION','AddBonus',['INTEGER'],'INTEGER').test(c)],
+    ['Selection checks the score is at least 50 (>= 50)',c=>/IF\s+[^\n]*(Score\s*(>=\s*50|>\s*49|<\s*50)|(50\s*<=|49\s*<|50\s*>)\s*Score)/i.test(c)],
+    ['Adds 10 when the condition is true',(c,R)=>R[0]],
+    ['Score unchanged when the condition is false',(c,R)=>R[2]&&R[3]],
+    ['RETURNs the updated score … ENDFUNCTION',c=>/^\s*RETURN\b/im.test(c)&&/^\s*ENDFUNCTION\b/im.test(c)]],
+  model:MODEL_AB,tip:'<code>&gt; 50</code> loses the boundary mark: a member on exactly 50 must get the bonus.'});
+examQ('#sq',{id:'S_c',title:'(c) Writing the procedure',marks:3,
+  q:`<p>Write a procedure <code>DisplayResult(Name : STRING, Score : INTEGER)</code> that displays the member's name and updated score.</p>`,
+  start:'// (c) Write the procedure DisplayResult here\n',
+  tests:[{h:'CALL DisplayResult("Mali", 75)',ok:r=>shows(r,['Mali',75]),d:'CALL DisplayResult("Mali", 75) displays Mali and 75'},
+         {h:'CALL DisplayResult("Tom", 42)',ok:r=>shows(r,['Tom',42]),d:'…and ("Tom", 42): uses the parameters'}],
+  points:[['Header PROCEDURE DisplayResult(Name : STRING, Score : INTEGER)',c=>hdr('PROCEDURE','DisplayResult',['STRING','INTEGER']).test(c)],
+    ['Displays the name and the score',(c,R)=>R[0]&&R[1]],
+    ['ENDPROCEDURE (and no RETURN)',c=>/^\s*ENDPROCEDURE\b/im.test(c)&&!/^\s*RETURN\b/im.test(c)]],
+  model:MODEL_DR});
+examQ('#sq',{id:'S_d',title:'(d) Calling the subroutines',marks:3,h:260,
+  q:`<p>Write statements to:</p><ul><li>calculate the updated score for a member called <code>"Mali"</code> with an original score of <b>65</b></li><li>store the returned value in <code>NewScore</code></li><li>display the result using the procedure.</li></ul>`,
+  start:'// Already written for you:\n'+MODEL_AB+'\n\n'+MODEL_DR+'\n\n// (d) Write your statements under this line\n// Your code below\n',
+  tests:[{h:'OUTPUT "#T|", NewScore',ok:r=>TL(r)[0]==='75',d:'NewScore holds 75'},{ok:r=>shows(r,['Mali',75]),d:'Mali\'s result (75) is displayed'}],
+  points:[['Function used with the argument 65',c=>/AddBonus\s*\(\s*65\s*\)/.test(after(c))],
+    ['Returned value stored: NewScore ← AddBonus(65)',(c,R)=>R[0]&&/NewScore\s*(←|<-)\s*AddBonus\s*\(/.test(after(c))],
+    ['Procedure called: CALL DisplayResult("Mali", NewScore)',(c,R)=>R[1]&&/^\s*CALL\s+DisplayResult\s*\(\s*"Mali"\s*,\s*(NewScore|AddBonus\s*\([^)]*\))\s*\)/im.test(after(c))]],
+  model:`NewScore ← AddBonus(65)
+CALL DisplayResult("Mali", NewScore)`});
+written('#sq',{id:'S_e',marks:2,minWords:12,q:{title:'(e)',text:'<p>State one difference between a local and a global variable. [2]</p>'},
+  points:['A local variable is declared inside a subroutine and can only be used within it (1)','A global variable is declared outside subroutines / in the main program and can be used anywhere in the program (1)'],
+  note:'Both sides of the difference are needed for 2 marks.'});
+partHeads();refreshTotals();
+
+/* ================= 7 Exit ================= */
+const Q=[
+ ['Which keyword executes a procedure?',['RETURN','CALL','OUTPUT'],1],
+ ['Which subroutine returns a value?',['PROCEDURE','FUNCTION','Both'],1],
+ ['Where is a local variable declared?',['Inside a subroutine','At the top of the program','Anywhere in the program'],0],
+ ['How do you store the result of a function?',['CALL Square(5)','Square ← RETURN(5)','Result ← Square(5)'],2]
+];
+$('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join('')}</div>`).join('');
+$('#quizSubmit').onclick=()=>{let s=0,a=0;
+  Q.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);if(c)a++;
+    document.querySelectorAll(`input[name=q${i}]`).forEach(r=>{r.parentElement.className='opt'+(+r.value===q[2]?' right':(r.checked?' wrong':''));});
+    if(c&&+c.value===q[2])s++;});
+  if(a<Q.length) return fb($('#quizFb'),'warn',`${a}/4 answered. Answer all four first.`);
+  store.set('quiz',s);fb($('#quizFb'),s===4?'ok':'warn',`${s}/4. `+(s===4?'Excellent.':'Re-read the comparison table in section 2.'));markDone('s7');};
+const CL=['Define a procedure','Define a function','Explain the difference between CALL and RETURN','Write a procedure with up to three typed parameters','Write a function with a specified return type','Pass arguments into a subroutine','Identify local and global variables','Explain two benefits of reusable code'];
+const cl=store.get('cl',{});
+$('#checklist').innerHTML=CL.map((t,i)=>`<label class="opt"><input type="checkbox" data-i="${i}" ${cl[i]?'checked':''}>I can ${t.charAt(0).toLowerCase()+t.slice(1)}.</label>`).join('');
+const clDraw=()=>$('#clCount').textContent=CL.filter((_,i)=>cl[i]).length+'/8';
+document.querySelectorAll('#checklist input').forEach(cb=>cb.onchange=()=>{cl[cb.dataset.i]=cb.checked;store.set('cl',cl);clDraw();});clDraw();
+$('#reflectNote').value=store.get('reflect','');$('#reflectNote').oninput=e=>store.set('reflect',e.target.value);
+$('#copySummary').onclick=()=>{
+  const parts=[['A',3],['B',4],['C',2],['wD',2],['Q1',4],['wQ2a',2],['Q2b',3],['Q3a',2],['wQ3b',1],['Q3c',1],['wQ4',3]];
+  const lab=k=>k.replace(/^w/,'');
+  const got=parts.reduce((s,[k])=>s+(chScore[k]||0),0), max=parts.reduce((s,[,m])=>s+m,0);
+  const txt=`Procedures & Functions (0478) – lesson summary
+Harbour challenges: ${['A','B','C','wD'].map(k=>lab(k)+' '+(chScore[k]??'-')+'/'+parts.find(p=>p[0]===k)[1]).join(', ')}
+Exam practice: ${['Q1','wQ2a','Q2b','Q3a','wQ3b','Q3c','wQ4'].map(k=>lab(k)+' '+(chScore[k]??'-')+'/'+parts.find(p=>p[0]===k)[1]).join(', ')}
+Lesson total: ${got}/${max}${chScore.Q5!==undefined?' | Q5 homework: '+chScore.Q5+'/6':''}
+15-mark Qs: Harbour ${tot(H)}/15, Sports Club ${tot(SQ)}/15
+Exit ticket: ${store.get('quiz','not done')}/4 · Checklist: ${CL.filter((_,i)=>cl[i]).length}/8
+Still tricky: ${$('#reflectNote').value||'-'}`;
+  const ok=()=>fb($('#sumFb'),'ok','Copied — paste it where your teacher asks.');
+  (navigator.clipboard?navigator.clipboard.writeText(txt).then(ok):Promise.reject()).catch(()=>fb($('#sumFb'),'warn','<pre style="white-space:pre-wrap;margin:0">'+esc(txt)+'</pre>'));
+};
+$('#themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+</script>
+</body>
+</html>

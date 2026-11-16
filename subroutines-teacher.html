@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procedures &amp; Functions – Teacher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;--brand:#0f766e;--brand-soft:#e6f5f3;
+  --ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;--warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;padding:26px 16px 20px;position:relative}
+.hero h1{margin:6px 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.lock{background:#fde68a;color:#713f12}
+.hbtns{position:absolute;top:14px;right:16px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.timerbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.timerbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
+.clock{font:700 26px "JetBrains Mono",monospace;min-width:92px}
+.phase-now{font-weight:700}
+.phase-left{color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:8px 13px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.track{display:flex;width:100%;height:10px;border-radius:99px;overflow:hidden;background:var(--chip)}
+.track div{height:100%;border-right:2px solid var(--card);cursor:pointer;opacity:.35}
+.track div.past{opacity:.7}.track div.now{opacity:1}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}
+section.card.now{border:2px solid var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+h3{margin:18px 0 6px;font-size:16px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{margin:0}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid2 table{display:block;overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:12px 14px;background:var(--chip)}
+.box h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.box ul{margin:0;padding-left:18px}
+.say{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:10px 0}
+.say::before{content:"💬 Say: ";font-weight:700;color:var(--brand)}
+.watch{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0}
+.watch::before{content:"👀 Watch for: ";font-weight:700;color:var(--warn)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:780px){.diff{grid-template-columns:1fr}}
+.diff div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.diff b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre.code{font:13.5px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;margin:6px 0;overflow:auto;white-space:pre}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.alert{background:var(--bad-soft);border:1px solid var(--bad);color:var(--ink);border-radius:10px;padding:12px 14px;margin:12px 0}
+.alert b{color:var(--bad)}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.ans{color:var(--ok);font-weight:700}
+@media print{
+  .timerbar,.hbtns{display:none}
+  body{background:#fff;color:#000}
+  section.card{break-inside:avoid;border:1px solid #ccc}
+  details{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hbtns"><button id="printBtn">🖨 Print</button><button id="themeBtn">◐ Theme</button></div>
+  <div class="wrap" style="padding-bottom:0">
+    <span class="tag lock">🔒 Teacher only</span><span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 min</span><span class="tag">Beginner–Intermediate</span>
+    <h1>Teacher Guide: Reusable Code with Procedures &amp; Functions</h1>
+    <p>Harbour Booking System story · PROCEDURE → CALL, FUNCTION → RETURN · parameters · scope · exam questions auto-marked with the examiner's own test calls.</p>
+  </div>
+</header>
+
+<div class="timerbar"><div class="wrap">
+  <span class="clock" id="clock">60:00</span>
+  <div style="flex:1;min-width:200px">
+    <div><span class="phase-now" id="phaseNow">Ready</span> <span class="phase-left" id="phaseLeft"></span></div>
+    <div class="track" id="track" style="margin-top:6px"></div>
+  </div>
+  <button class="btn" id="startBtn">▶ Start</button>
+  <button class="btn ghost" id="resetBtn">↺ Reset</button>
+</div></div>
+
+<main class="wrap">
+
+<section class="card" id="overview">
+  <h2>Lesson overview</h2>
+  <div class="grid3">
+    <div class="box"><h4>Learning objectives</h4><ol style="margin:0;padding-left:18px">
+      <li>Explain the difference between procedures and functions</li>
+      <li>Define and call procedures using <code>CALL</code></li>
+      <li>Define functions using <code>RETURNS</code> and <code>RETURN</code></li>
+      <li>Use typed parameters and arguments (max three parameters)</li>
+      <li>Identify local and global variables</li>
+      <li>Answer 0478 exam questions on subroutines</li></ol></div>
+    <div class="box"><h4>Success criteria</h4><ul>
+      <li>PROCEDURE → CALL; FUNCTION → RETURN, every time</li>
+      <li>Every parameter has a type: <code>Name : STRING</code></li>
+      <li>Every function header has <code>RETURNS type</code></li>
+      <li>I can say which variables are local, global or parameters</li>
+      <li>My subroutines pass the examiner's test calls</li></ul></div>
+    <div class="box"><h4>Story mode</h4>Harbour Booking System: boarding passes, ticket prices, fares.
+      <h4 style="margin-top:10px">Keywords</h4>subroutine, procedure, function, CALL, RETURN, RETURNS, parameter, argument, local, global, scope
+      <h4 style="margin-top:10px">Not taught</h4>BYVAL / BYREF, recursion, call trees (the runner ignores BYVAL/BYREF)</div>
+  </div>
+  <h3>Lesson flow at a glance</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Time</th><th>Phase</th><th>Activity type</th><th>Grouping</th></tr></thead>
+    <tbody id="flowTable"></tbody>
+  </table></div>
+  <div class="alert"><b>Notes on the source content</b> (the student page already handles these):
+    <ul>
+      <li><b>The <code>Line(Size : INTEGER)</code> example</b> never uses <code>Size</code>, so it's a poor model of a parameter. The student page uses <code>CalculateTotal</code> and <code>Register</code> instead, and a corrected <code>Line</code> is given below for your board work.</li>
+      <li><b>Expected output "102.0":</b> 25.50 × 4 is a REAL, but the runner (like most languages) displays it as <code>102</code>. Students are told this on the page. Both are acceptable on paper.</li>
+      <li><b>Exam-style marking:</b> each code question is tested by appending the examiner's own CALLs or function calls to the student's code. If the code doesn't run, only the marks that need working results are lost. Header, typed parameters and END lines still score, as an examiner would award them.</li>
+      <li><b>Added:</b> Question 5 (6 marks, homework) combines a function, a procedure and a main program, the shape of a real Paper 2 subroutine question.</li>
+    </ul></div>
+  <h3>What the runner catches (use the messages as teaching points)</h3>
+  <div class="scroll"><table><thead><tr><th>Student writes</th><th>Runner says</th></tr></thead><tbody>
+    <tr><td><code>CALL Square(5)</code> (a function)</td><td>"Square is a FUNCTION, so don't use CALL. Use its value: Result ← Square(…)"</td></tr>
+    <tr><td><code>X ← Greet("Ali")</code> (a procedure)</td><td>"Greet is a PROCEDURE, so it does not return a value. Run it with CALL"</td></tr>
+    <tr><td><code>Greet("Ali")</code> on its own line</td><td>"to run the procedure Greet write CALL Greet("Ali")"</td></tr>
+    <tr><td><code>RETURN</code> inside a procedure</td><td>"Procedures don't return values. Use OUTPUT, or make it a FUNCTION"</td></tr>
+    <tr><td>FUNCTION header without <code>RETURNS</code></td><td>"a FUNCTION header must state the type it returns"</td></tr>
+    <tr><td><code>OUTPUT N * N</code> instead of <code>RETURN</code></td><td>"FUNCTION … reached ENDFUNCTION without a RETURN"</td></tr>
+    <tr><td>Untyped parameter <code>Greet(Name)</code></td><td>Warning: "parameter has no data type. Cambridge expects Name : STRING"</td></tr>
+    <tr><td>Wrong number of arguments</td><td>"CALL Register must give 2 arguments … but it was given 1"</td></tr>
+    <tr><td>Using a local variable in the main program</td><td>"Bonus is a LOCAL variable of CalculateBonus: it only exists inside that subroutine"</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="card phase" id="p1">
+  <div class="sec-head"><div class="num">1</div><h2>The problem of repeated code</h2><span class="time">0–5 min</span></div>
+  <p>Students compare the copy-and-paste version with the procedure version, answer two quick questions, then extend the procedure version.</p>
+  <p><b>Answers:</b> the welcome line is typed <span class="ans">3</span> times; changing the message needs <span class="ans">3</span> edits in Version 1 and <span class="ans">1</span> in Version 2.</p>
+  <p><b>Task check:</b> the runner ticks it only when there are exactly 4 CALLs (Mia, gate D added with one line), the welcome text appears once in the code, and all 4 passes print "Welcome aboard".</p>
+  <div class="say">What happens if you forget to change one of the three copies? (One passenger gets the old message: a bug.) With a procedure, that bug can't happen.</div>
+</section>
+
+<section class="card phase" id="p2">
+  <div class="sec-head"><div class="num">2</div><h2>Procedures vs functions</h2><span class="time">5–17 min</span></div>
+  <p>This is the most important part of the lesson, so give it the most time. Present the two cards, the comparison table and the rule <b>PROCEDURE → CALL · FUNCTION → RETURN</b>. Then students run the 4 tabs. The last tab deliberately errors (<code>CALL Square(5)</code>); have them fix it to <code>Result ← Square(5)</code>.</p>
+  <div class="say">Walk through <code>CALL Greet("Ali")</code>: (1) the program reaches CALL; (2) "Ali" is passed into Name; (3) the procedure outputs Hello Ali; (4) control returns to the next statement.</div>
+  <div class="grid2">
+    <div><h3>Activity A: Procedure or function?</h3><table><tbody>
+      <tr><td>Displays a menu</td><td class="ans">Procedure</td></tr><tr><td>Calculates tax</td><td class="ans">Function</td></tr>
+      <tr><td>Has RETURNS</td><td class="ans">Function</td></tr><tr><td>Run with CALL</td><td class="ans">Procedure</td></tr>
+      <tr><td>Ends ENDPROCEDURE</td><td class="ans">Procedure</td></tr><tr><td>Used in an expression</td><td class="ans">Function</td></tr>
+      <tr><td>Checks a password, gives TRUE/FALSE</td><td class="ans">Function</td></tr><tr><td>Prints a boarding pass</td><td class="ans">Procedure</td></tr></tbody></table></div>
+    <div><h3>Activity B: Correct or incorrect?</h3><table><tbody>
+      <tr><td><code>CALL ShowMenu()</code></td><td class="ans">Correct</td></tr><tr><td><code>CALL Square(5)</code></td><td class="ans">Incorrect</td></tr>
+      <tr><td><code>Result ← Square(5)</code></td><td class="ans">Correct</td></tr><tr><td><code>X ← ShowMenu()</code></td><td class="ans">Incorrect</td></tr>
+      <tr><td><code>OUTPUT Square(4)</code></td><td class="ans">Correct</td></tr><tr><td><code>Square(5)</code> alone</td><td class="ans">Incorrect</td></tr></tbody></table></div>
+  </div>
+  <div class="watch">"Checks a password and gives back TRUE/FALSE" sorted as a procedure because it "checks". The clue is <i>gives back</i>.</div>
+</section>
+
+<section class="card phase" id="p3">
+  <div class="sec-head"><div class="num">3</div><h2>Parameters, arguments and the flow of control</h2><span class="time">17–27 min</span></div>
+  <p>The step-through runs <code>Register("Ali", 15)</code> then <code>Register("Sara", 16)</code> in 13 steps. It highlights each line, shows the parameter values while the procedure runs, and builds the output. Step 1 makes the point that the definition doesn't run until it's CALLed.</p>
+  <div class="grid2">
+    <div><h3>Activity C answers</h3><table><tbody>
+      <tr><td><code>Name</code> in header</td><td class="ans">Parameter</td></tr><tr><td><code>"Ali"</code> in CALL</td><td class="ans">Argument</td></tr>
+      <tr><td><code>Age : INTEGER</code></td><td class="ans">Parameter</td></tr><tr><td><code>16</code> in CALL</td><td class="ans">Argument</td></tr>
+      <tr><td>Value supplied when called</td><td class="ans">Argument</td></tr><tr><td>Variable that receives the value</td><td class="ans">Parameter</td></tr></tbody></table></div>
+    <div><h3>Guided challenge</h3><p><code>CALL CalculateTotal(25.50, 4)</code> → <span class="ans">102</span> (102.0)</p>
+      <h3>Corrected <code>Line</code> example (board work)</h3>
+<pre class="code">PROCEDURE Line(Size : INTEGER)
+    DECLARE Dashes : STRING
+    DECLARE Count : INTEGER
+    Dashes ← ""
+    FOR Count ← 1 TO Size
+        Dashes ← Dashes & "-"
+    NEXT Count
+    OUTPUT Dashes
+ENDPROCEDURE
+
+CALL Line(20)</pre>
+      <p class="phase-left">Ask: what does <code>CALL Line(5)</code> output? It works because the parameter is actually used.</p></div>
+  </div>
+  <div class="say">A subroutine can have zero, one, two or three parameters. Zero parameters still needs brackets in the header: <code>PROCEDURE ShowMenu()</code>.</div>
+</section>
+
+<section class="card phase" id="p4">
+  <div class="sec-head"><div class="num">4</div><h2>Local and global variables</h2><span class="time">27–35 min</span></div>
+  <p>Keep this short and conceptual. Three tabs:</p>
+  <ul><li><b>Local: try to use it outside</b>: outputs 15 inside, then errors with "Bonus is a LOCAL variable of CalculateBonus".</li>
+      <li><b>Local: the fix</b>: the same idea as a FUNCTION; the value comes out through RETURN (MyBonus = 15).</li>
+      <li><b>Global: shared</b>: two CALLs add to TotalPoints → <span class="ans">12</span>.</li></ul>
+  <p><b>Activity D answers:</b> TotalPoints <span class="ans">Global</span> · Bonus <span class="ans">Local</span> · Score <span class="ans">Parameter</span> (behaves like a local) · NewScore <span class="ans">Global</span>.</p>
+  <div class="say">Why prefer local? It can't be changed by accident elsewhere, debugging stays inside one subroutine, and the subroutine is independent and reusable.</div>
+</section>
+
+<section class="card phase" id="p5">
+  <div class="sec-head"><div class="num">5</div><h2>Guided challenge: Harbour Ticket System (11 marks)</h2><span class="time">35–45 min</span></div>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>Examiner tests</th><th>Mark points</th><th>Model answer</th></tr></thead><tbody>
+    <tr><td><b>A</b> [3]</td><td><code>CALL DisplayPassenger("Ali", 1042)</code>, then <code>("Sara", 77)</code></td><td>• Header with STRING and INTEGER parameters<br>• Outputs both parameter values<br>• ENDPROCEDURE, no RETURN</td>
+      <td><pre class="code">PROCEDURE DisplayPassenger(Name : STRING, TicketNo : INTEGER)
+    OUTPUT "Passenger: ", Name
+    OUTPUT "Ticket: ", TicketNo
+ENDPROCEDURE</pre></td></tr>
+    <tr><td><b>B</b> [4]</td><td><code>CalculateTicketPrice(500.0, 50.0)</code> = 450<br><code>(120.5, 20.0)</code> = 100.5</td><td>• Header with BasePrice : REAL, Discount : REAL<br>• RETURNS REAL<br>• RETURN BasePrice − Discount<br>• ENDFUNCTION</td>
+      <td><pre class="code">FUNCTION CalculateTicketPrice(BasePrice : REAL, Discount : REAL) RETURNS REAL
+    RETURN BasePrice - Discount
+ENDFUNCTION</pre></td></tr>
+    <tr><td><b>C</b> [2]</td><td>TicketCost = 450</td><td>• Assignment to TicketCost, no CALL<br>• Arguments 500, 50 in the right order</td><td><pre class="code">TicketCost ← CalculateTicketPrice(500.0, 50.0)</pre></td></tr>
+    <tr><td><b>D</b> [2]</td><td>Written, self-marked</td><td>• Local: declared inside a subroutine, only accessible there<br>• Global: declared outside / in the main program, accessible throughout</td><td></td></tr>
+  </tbody></table></div>
+  <p class="phase-left">How the runner scores common errors: hard-coded output in A → 2/3 · untyped parameters in A → 2/3 (with a warning) · OUTPUT instead of RETURN in B → 3/4 · missing RETURNS in B → 2/4 · <code>CALL CalculateTicketPrice(500, 50)</code> in C → 0/2 · arguments swapped in C → 1/2.</p>
+</section>
+
+<section class="card phase" id="p6">
+  <div class="sec-head"><div class="num">6</div><h2>Independent exam practice (16 marks + 6 homework)</h2><span class="time">45–57 min</span></div>
+  <p>Exam conditions. Written parts unlock their mark scheme after a minimum number of words; students tick the points they earned.</p>
+  <h3>Question 1: Parity [4]</h3>
+  <div class="grid2"><div>
+    <p><b>Tests:</b> Parity(7) = "Odd" · Parity(10) = "Even" · Parity(0) = "Even" · Label = "Odd" (OrderNum = 13)</p>
+    <ol><li>FUNCTION Parity(X : INTEGER) RETURNS STRING … ENDFUNCTION</li><li>Tests odd/even with MOD (or DIV)</li><li>RETURNs "Odd" and "Even" correctly</li><li><code>Label ← Parity(OrderNum)</code></li></ol>
+    <p class="phase-left">Swapped "Odd"/"Even" → 2/4. <code>CALL Parity(OrderNum)</code> → 2/4 (the program fails at that line).</p></div>
+  <div><pre class="code">FUNCTION Parity(X : INTEGER) RETURNS STRING
+    IF X MOD 2 = 0
+        THEN
+            RETURN "Even"
+        ELSE
+            RETURN "Odd"
+    ENDIF
+ENDFUNCTION
+
+Label ← Parity(OrderNum)</pre></div></div>
+
+  <h3>Question 2: Library system [5]</h3>
+  <div class="grid2"><div>
+    <p><b>(a) [2]</b> Procedure: performs a task / doesn't return a value / run with CALL (1). Function: returns a value / used in an expression or assignment (1).</p>
+    <p><b>(b) [3]</b> Tests: <code>CALL StampDue("B-2041")</code> and <code>("L77")</code> output a message containing the ID.</p>
+    <ol><li>PROCEDURE StampDue(BookID : STRING) … ENDPROCEDURE</li><li>Outputs a due-date message including BookID</li><li>Shows the call: <code>CALL StampDue(…)</code></li></ol></div>
+  <div><pre class="code">PROCEDURE StampDue(BookID : STRING)
+    OUTPUT "Book ", BookID, " is due back in 14 days"
+ENDPROCEDURE
+
+CALL StampDue("B-2041")</pre></div></div>
+
+  <h3>Question 3: Sports club [4]</h3>
+  <p><b>(a) [2]</b> TotalPoints: <span class="ans">global</span>; Bonus: <span class="ans">local</span> (auto-marked). <b>(b) [1]</b> Any one: can't be changed accidentally elsewhere / easier debugging / subroutine is independent and reusable / avoids name clashes / memory freed when the subroutine ends. <b>(c) [1]</b> <code>NewScore ← AddBonus(10)</code> → 20.</p>
+
+  <h3>Question 4: Harbour Booking benefits [3]</h3>
+  <p>Any three, 1 each: code written once, so less repetition · changes made in one place, so easier maintenance · easier to test and debug / fewer errors · reusable elsewhere · easier to read / more structured · teams can work on separate subroutines.</p>
+
+  <h3>⭐ Question 5: Harbour fares [6] (homework)</h3>
+  <div class="grid2"><div>
+    <p>Fares: under 12 → 4.50; 60 or over → 6.00; otherwise 9.00.</p>
+    <p><b>Tests:</b> inputs Ali 8, Sara 35, John 67 → 4.5, 9, 6 printed with each name; total <span class="ans">19.5</span> output last; boundaries CalculateFare(11) = 4.5, (12) = 9, (59) = 9, (60) = 6.</p>
+    <ol><li>FUNCTION CalculateFare(Age : INTEGER) RETURNS REAL … ENDFUNCTION</li><li>Selection returns the correct fare, including boundaries</li>
+      <li>PROCEDURE PrintTicket(Name : STRING, Fare : REAL) outputs both values</li><li>Loop inputs name and age for 3 passengers, with prompts</li>
+      <li>Main program uses the function and CALLs the procedure</li><li>Totals and outputs the total</li></ol>
+    <p class="phase-left"><code>Age &lt;= 12</code> → 5/6 (boundary). Outputting directly instead of CALLing PrintTicket → 5/6.</p></div>
+  <div><details><summary>Model answer</summary><pre class="code">FUNCTION CalculateFare(Age : INTEGER) RETURNS REAL
+    IF Age < 12
+        THEN
+            RETURN 4.50
+        ELSE
+            IF Age >= 60
+                THEN
+                    RETURN 6.00
+                ELSE
+                    RETURN 9.00
+            ENDIF
+    ENDIF
+ENDFUNCTION
+
+PROCEDURE PrintTicket(Name : STRING, Fare : REAL)
+    OUTPUT "Ticket for ", Name
+    OUTPUT "Fare: ", Fare
+ENDPROCEDURE
+
+Total ← 0
+FOR Count ← 1 TO 3
+    OUTPUT "Enter passenger name"
+    INPUT Name
+    OUTPUT "Enter passenger age"
+    INPUT Age
+    Fare ← CalculateFare(Age)
+    CALL PrintTicket(Name, Fare)
+    Total ← Total + Fare
+NEXT Count
+OUTPUT "Total of all fares: ", Total</pre></details></div></div>
+  <div class="diff"><div><b>Support</b>Allow the comparison table from section 2 to stay open. Target: Q1, Q2(b) and Q3.</div>
+    <div><b>Stretch</b>Q5 extension: add a function that returns TRUE if a passenger's age is valid (0–120), and use it before calculating the fare.</div></div>
+</section>
+
+<section class="card phase" id="p7">
+  <div class="sec-head"><div class="num">7</div><h2>Review &amp; exit ticket</h2><span class="time">57–60 min</span></div>
+  <table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>
+    <tr><td>1</td><td>Which keyword executes a procedure?</td><td class="ans">CALL</td></tr>
+    <tr><td>2</td><td>Which subroutine returns a value?</td><td class="ans">FUNCTION</td></tr>
+    <tr><td>3</td><td>Where is a local variable declared?</td><td class="ans">Inside a subroutine</td></tr>
+    <tr><td>4</td><td>How do you store the result of a function?</td><td class="ans">Result ← Square(5)</td></tr></tbody></table>
+  <p>Students then tick the 8-point "I can…" checklist and copy their summary to you. The summary includes every part's mark (lesson total out of 27), the exit ticket, checklist count and their tricky point.</p>
+</section>
+
+<section class="card" id="q15">
+  <div class="sec-head"><div class="num">8</div><h2>15-mark structured questions</h2><span class="time">20 min each · outside the 60</span></div>
+  <p>Use the <b>Harbour</b> question as a teacher-guided 15-mark question (model each part on the board, then let students write it) and the <b>Sports Club</b> question as independent assessment. On the student page each part is marked on its own: code parts are run against examiner tests, written parts are self-marked against the scheme, and a running total out of 15 is shown for each question. Both totals are included in the student's copied summary.</p>
+  <div class="grid2">
+    <div><h3>Question 1 (guided): 20-minute plan</h3>
+      <table><thead><tr><th>Min</th><th>Part</th><th>You do</th><th>Students do</th></tr></thead><tbody>
+        <tr><td>0–2</td><td>Scenario</td><td>Read it aloud; point at the data table (types!)</td><td>Underline the 4 data items</td></tr>
+        <tr><td>2–5</td><td>(a)(i)(ii)</td><td>Cold-call: "Which one gives a value back?"</td><td>Write, then self-mark</td></tr>
+        <tr><td>5–10</td><td>(b)</td><td>Model the header only, on the board</td><td>Finish the body, then Mark</td></tr>
+        <tr><td>10–14</td><td>(c)</td><td>Ask: how many parameters? which types?</td><td>Write it, then Mark</td></tr>
+        <tr><td>14–17</td><td>(d)</td><td>"Function → store it. Procedure → CALL it."</td><td>2 statements, then Mark</td></tr>
+        <tr><td>17–20</td><td>(e)</td><td>Link to FinalPrice being local in (b)</td><td>Dropdowns + one sentence</td></tr></tbody></table></div>
+    <div><h3>Question 2 (independent)</h3>
+      <ul><li>20 minutes, silent, no notes. Students work through (a) → (e) in order.</li>
+        <li>Each part shows a <b>"What to do"</b> line and a skill tag (Explain / Write a function / Call subroutines). The "Your marks" table at the top fills in as they mark each part.</li>
+        <li>Collect the scores from the copied summary. Below 10/15: re-teach the part with the lowest mark.</li></ul>
+      <div class="watch">Students who skip ahead to the code parts. The written parts (a) and (e) are 4 of the 15 marks: quick wins.</div></div>
+  </div>
+
+  <h3>Question 1: Harbour Passenger Booking System [15]</h3>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>Mark scheme</th><th>Runner tests</th></tr></thead><tbody>
+    <tr><td><b>(a)(i)</b> [2]</td><td>• Procedure performs a task but does not return a value (1)<br>• Function returns a value (1)</td><td>Written, self-marked</td></tr>
+    <tr><td><b>(a)(ii)</b> [2]</td><td>• A function can return the calculated price (1)<br>• The returned value can be stored or used in an expression (1)</td><td>Written, self-marked</td></tr>
+    <tr><td><b>(b)</b> [4]</td><td>• Correct function header and typed parameters (1)<br>• Correct return type (1)<br>• Correct calculation (1)<br>• Correct RETURN and ENDFUNCTION (1)</td><td>CalculatePrice(500.00, 50.00) = 450 · (99.5, 10.0) = 89.5</td></tr>
+    <tr><td><b>(c)</b> [3]</td><td>• Correct procedure header and typed parameters (1)<br>• Displays all three values correctly (1)<br>• Correct ENDPROCEDURE (1)</td><td>CALL with ("Ali", 105, 450.0) and ("Mia", 7, 89.5)</td></tr>
+    <tr><td><b>(d)</b> [2]</td><td>• Correct function call and assignment (1)<br>• Correct procedure call with arguments (1)</td><td>TicketCost = 450; boarding pass for Ali shown. Typing <code>450</code> instead of TicketCost loses the second mark.</td></tr>
+    <tr><td><b>(e)(i)</b> [1]</td><td>TotalPassengers is global; FinalPrice is local (both for 1)</td><td>Auto-checked dropdowns</td></tr>
+    <tr><td><b>(e)(ii)</b> [1]</td><td>Local variables prevent unintended changes from other subroutines / make debugging easier</td><td>Written, self-marked</td></tr>
+  </tbody></table></div>
+  <div class="grid2"><div><h3>Model answers (b)–(d)</h3><pre class="code">FUNCTION CalculatePrice(Price : REAL, Discount : REAL) RETURNS REAL
+    DECLARE FinalPrice : REAL
+    FinalPrice ← Price - Discount
+    RETURN FinalPrice
+ENDFUNCTION
+
+PROCEDURE DisplayBoardingPass(PassengerName : STRING, TicketNumber : INTEGER, FinalPrice : REAL)
+    OUTPUT "Passenger: ", PassengerName
+    OUTPUT "Ticket Number: ", TicketNumber
+    OUTPUT "Ticket Price: ", FinalPrice
+ENDPROCEDURE
+
+TicketCost ← CalculatePrice(500.00, 50.00)
+CALL DisplayBoardingPass("Ali", 105, TicketCost)</pre></div>
+  <div><h3>Guided teaching points</h3>
+    <div class="say">(b) and (c) both use a parameter called FinalPrice in different subroutines. They don't clash, because each one is local to its own subroutine. That's the link to part (e).</div>
+    <div class="watch">In (c), a header with only two parameters → 1/3 (the examiner's 3-argument CALL fails). In (d), <code>CALL CalculatePrice(…)</code> → 0 for that line.</div></div></div>
+
+  <h3>Question 2: Sports Club [15] (independent)</h3>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>Mark scheme</th><th>Runner tests</th></tr></thead><tbody>
+    <tr><td><b>(a)</b> [2]</td><td>• A named block of code that performs a specific task (1)<br>• Can be called / reused when needed, avoiding repetition (1)</td><td>Written, self-marked</td></tr>
+    <tr><td><b>(b)</b> [5]</td><td>• Header <code>FUNCTION AddBonus(Score : INTEGER) RETURNS INTEGER</code> (1)<br>• Selection: score at least 50 (<code>&gt;= 50</code>) (1)<br>• Adds 10 when true (1)<br>• Score unchanged when false (1)<br>• RETURN updated score … ENDFUNCTION (1)</td><td>AddBonus(65) = 75 · (50) = 60 · (49) = 49 · (0) = 0</td></tr>
+    <tr><td><b>(c)</b> [3]</td><td>• Header <code>PROCEDURE DisplayResult(Name : STRING, Score : INTEGER)</code> (1)<br>• Displays name and score (1)<br>• ENDPROCEDURE (1)</td><td>CALL with ("Mali", 75) and ("Tom", 42)</td></tr>
+    <tr><td><b>(d)</b> [3]</td><td>• Function used with 65 (1)<br>• Returned value stored in NewScore (1)<br>• <code>CALL DisplayResult("Mali", NewScore)</code> (1)</td><td>NewScore = 75; Mali's result shown</td></tr>
+    <tr><td><b>(e)</b> [2]</td><td>• Local: declared inside a subroutine, only usable there (1)<br>• Global: declared outside / main program, usable anywhere (1)</td><td>Written, self-marked</td></tr>
+  </tbody></table></div>
+  <div class="grid2"><div><h3>Model answers (b)–(d)</h3><pre class="code">FUNCTION AddBonus(Score : INTEGER) RETURNS INTEGER
+    IF Score >= 50
+        THEN
+            Score ← Score + 10
+    ENDIF
+    RETURN Score
+ENDFUNCTION
+
+PROCEDURE DisplayResult(Name : STRING, Score : INTEGER)
+    OUTPUT "Member: ", Name
+    OUTPUT "Updated score: ", Score
+ENDPROCEDURE
+
+NewScore ← AddBonus(65)
+CALL DisplayResult("Mali", NewScore)</pre></div>
+  <div><h3>What the runner gives for common errors</h3><table><thead><tr><th>Error</th><th>Mark</th></tr></thead><tbody>
+    <tr><td>(b) <code>&gt; 50</code> instead of <code>&gt;= 50</code></td><td>4/5 (selection mark lost; 50 gets no bonus)</td></tr>
+    <tr><td>(b) <code>OUTPUT Score + 10</code>, no RETURN</td><td>2/5 (header + selection only)</td></tr>
+    <tr><td>(d) <code>CALL AddBonus(65)</code></td><td>1/3</td></tr>
+    <tr><td>(d) <code>CALL DisplayResult("Mali", 75)</code> (typed, not NewScore)</td><td>loses the call mark</td></tr></tbody></table>
+    <p class="phase-left">(e) asks for "one difference" but is worth 2 marks: both sides (local and global) must be described.</p></div></div>
+</section>
+
+<section class="card" id="extra">
+  <h2>Common examination mistakes</h2>
+  <div class="scroll"><table><thead><tr><th>Incorrect</th><th>Correct</th></tr></thead><tbody>
+    <tr><td><code>CALL Square(5)</code> for a function</td><td><code>Result ← Square(5)</code></td></tr>
+    <tr><td><code>X ← Greet("Ali")</code> for a procedure</td><td><code>CALL Greet("Ali")</code></td></tr>
+    <tr><td>Missing <code>RETURNS INTEGER</code></td><td>Include the return type</td></tr>
+    <tr><td><code>OUTPUT N * N</code> instead of returning the result</td><td><code>RETURN N * N</code></td></tr>
+    <tr><td>Untyped parameters</td><td><code>Name : STRING</code></td></tr>
+    <tr><td>Using <code>RETURN</code> in a procedure</td><td>Use <code>RETURN</code> in a function</td></tr></tbody></table></div>
+  <h2 style="margin-top:22px">Teacher's final checklist</h2>
+  <p>By the end of the 60 minutes, students should be able to:</p>
+  <ul><li>Define a procedure</li><li>Define a function</li><li>Explain the difference between CALL and RETURN</li><li>Write a procedure with up to three typed parameters</li>
+    <li>Write a function with a specified return type</li><li>Pass arguments into a subroutine</li><li>Identify local and global variables</li><li>Explain two benefits of reusable code</li></ul>
+  <div class="say">Spend most of your attention on procedure vs function, then on parameter passing. These are the foundations for the larger Paper 2 programming questions. Keep scope short and assess all three areas together in the exam practice.</div>
+</section>
+</main>
+
+<script>
+const phases=[
+ {id:'p1',name:'Why subroutines?',m:5,type:'Compare + extend',grp:'Individual',c:'#0ea5e9'},
+ {id:'p2',name:'Procedures vs functions',m:12,type:'Instruction, run, 2 sorts',grp:'Whole class → pairs',c:'#6366f1'},
+ {id:'p3',name:'Parameters & flow of control',m:10,type:'Step-through + sort + fill gaps',grp:'Pairs',c:'#8b5cf6'},
+ {id:'p4',name:'Local & global',m:8,type:'Predict-run + classify',grp:'Pairs',c:'#a855f7'},
+ {id:'p5',name:'Harbour challenges A–D',m:10,type:'Guided exam practice (auto-marked)',grp:'Individual',c:'#ec4899'},
+ {id:'p6',name:'Independent exam practice',m:12,type:'Exam questions Q1–Q4',grp:'Individual, exam conditions',c:'#f97316'},
+ {id:'p7',name:'Review & exit ticket',m:3,type:'Assessment + checklist',grp:'Individual',c:'#22c55e'}
+];
+const TOTAL=60*60;
+let starts=[],acc=0;phases.forEach(p=>{starts.push(acc);acc+=p.m*60;});
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+document.getElementById('flowTable').innerHTML=phases.map((p,i)=>`<tr><td>${starts[i]/60}–${(starts[i]+p.m*60)/60} min</td><td><a href="#${p.id}">${p.name}</a></td><td>${p.type}</td><td>${p.grp}</td></tr>`).join('');
+const track=document.getElementById('track');
+track.innerHTML=phases.map((p,i)=>`<div title="${p.name} (${p.m} min)" style="width:${p.m/60*100}%;background:${p.c}" data-i="${i}"></div>`).join('');
+let elapsed=0,running=false,timer=null,last=null,lastPhase=-1;
+try{const s=JSON.parse(localStorage.getItem('sub0478_teacher_timer')||'null');if(s)elapsed=s.e;}catch(e){}
+function save(){try{localStorage.setItem('sub0478_teacher_timer',JSON.stringify({e:elapsed}));}catch(e){}}
+function current(){for(let i=phases.length-1;i>=0;i--) if(elapsed>=starts[i]) return i; return 0;}
+function render(){
+  document.getElementById('clock').textContent=fmt(TOTAL-elapsed);
+  const i=current(),p=phases[i];
+  if(elapsed>=TOTAL){document.getElementById('phaseNow').textContent='Lesson complete';document.getElementById('phaseLeft').textContent='';}
+  else{document.getElementById('phaseNow').textContent=(i+1)+'. '+p.name;
+    document.getElementById('phaseLeft').textContent='· '+fmt(starts[i]+p.m*60-elapsed)+' left in this phase';}
+  [...track.children].forEach((d,k)=>d.className=k<i?'past':k===i&&elapsed>0?'now':'');
+  document.querySelectorAll('section.phase').forEach(s=>s.classList.toggle('now',elapsed>0&&s.id===p.id&&elapsed<TOTAL));
+}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.25);}catch(e){}}
+function tick(){const now=Date.now();elapsed+=(now-last)/1000;last=now;
+  if(elapsed>=TOTAL){elapsed=TOTAL;stop();}
+  const i=current(); if(i!==lastPhase&&running){lastPhase=i;beep();}
+  render();save();}
+function start(){running=true;last=Date.now();lastPhase=current();timer=setInterval(tick,250);document.getElementById('startBtn').textContent='⏸ Pause';}
+function stop(){running=false;clearInterval(timer);document.getElementById('startBtn').textContent='▶ Start';}
+document.getElementById('startBtn').onclick=()=>running?stop():start();
+document.getElementById('resetBtn').onclick=()=>{stop();elapsed=0;save();render();};
+track.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;elapsed=starts[+i];lastPhase=+i;save();render();
+  document.getElementById(phases[+i].id).scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('printBtn').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);print();};
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+render();
+</script>
+</body>
+</html>
