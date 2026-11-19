@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core 1 Review Test – Teacher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;--brand:#0f766e;--brand-soft:#e6f5f3;
+  --ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;--warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;padding:26px 16px 20px;position:relative}
+.hero h1{margin:6px 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.lock{background:#fde68a;color:#713f12}
+.hbtns{position:absolute;top:14px;right:16px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.timerbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.timerbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
+.clock{font:700 26px "JetBrains Mono",monospace;min-width:92px}
+.phase-now{font-weight:700}
+.phase-left{color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:8px 13px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.track{display:flex;width:100%;height:10px;border-radius:99px;overflow:hidden;background:var(--chip)}
+.track div{height:100%;border-right:2px solid var(--card);cursor:pointer;opacity:.35}
+.track div.past{opacity:.7}.track div.now{opacity:1}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}
+section.card.now{border:2px solid var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+h3{margin:18px 0 6px;font-size:16px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{margin:0}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid2 table{display:block;overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:12px 14px;background:var(--chip)}
+.box h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.box ul{margin:0;padding-left:18px}
+.say{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:10px 0}
+.say::before{content:"💬 Say: ";font-weight:700;color:var(--brand)}
+.watch{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0}
+.watch::before{content:"👀 Watch for: ";font-weight:700;color:var(--warn)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:780px){.diff{grid-template-columns:1fr}}
+.diff div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.diff b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre.code{font:13.5px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;margin:6px 0;overflow:auto;white-space:pre}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.alert{background:var(--bad-soft);border:1px solid var(--bad);color:var(--ink);border-radius:10px;padding:12px 14px;margin:12px 0}
+.alert b{color:var(--bad)}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.ans{color:var(--ok);font-weight:700}
+@media print{
+  .timerbar,.hbtns{display:none}
+  body{background:#fff;color:#000}
+  section.card{break-inside:avoid;border:1px solid #ccc}
+  details{border:0;padding:0}
+}
+table.res td,table.res th{padding:6px 8px;font-size:13.5px;white-space:nowrap}
+td.hi{background:var(--ok-soft)}td.mid{background:var(--warn-soft)}td.lo{background:var(--bad-soft)}
+tr.avg td{font-weight:800;border-top:2px solid var(--ink)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.qgrid div{border-radius:8px;padding:6px;text-align:center;font-size:13px}
+.qgrid div b{display:block}
+.qgrid .hi{background:var(--ok-soft)}.qgrid .mid{background:var(--warn-soft)}.qgrid .lo{background:var(--bad-soft)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hbtns"><button id="printBtn">🖨 Print</button><button id="themeBtn">◐ Theme</button></div>
+  <div class="wrap" style="padding-bottom:0">
+    <span class="tag lock">🔒 Teacher only</span><span class="tag">IGCSE 0478</span><span class="tag">100 min · 100 marks</span><span class="tag">Core 1 review test</span>
+    <h1>Teacher Guide: Core 1 Review Test</h1>
+    <p>Answer key, mark scheme, pacing timer and a class results tool. Paste the students' result codes and see who needs help, and on which topic.</p>
+  </div>
+</header>
+
+<div class="timerbar"><div class="wrap">
+  <span class="clock" id="clock">60:00</span>
+  <div style="flex:1;min-width:200px">
+    <div><span class="phase-now" id="phaseNow">Ready</span> <span class="phase-left" id="phaseLeft"></span></div>
+    <div class="track" id="track" style="margin-top:6px"></div>
+  </div>
+  <button class="btn" id="startBtn">▶ Start</button>
+  <button class="btn ghost" id="resetBtn">↺ Reset</button>
+</div></div>
+
+<main class="wrap">
+
+<section class="card" id="overview">
+  <h2>Test overview</h2>
+  <div class="grid3">
+    <div class="box"><h4>Purpose</h4>Check understanding of everything in Core 1 so far, find weak topics, and decide what to re-teach.</div>
+    <div class="box"><h4>Format</h4><ul><li>100 minutes, 100 marks</li><li>A: 17 MCQ · B: tracing (21)</li><li>C: errors &amp; debugging (8)</li><li>D: 6 coding questions (29)</li><li>E: 3 challenge problems (25)</li></ul></div>
+    <div class="box"><h4>How it's marked</h4><ul><li>Nothing is marked until the student submits</li><li>Code is run against hidden examiner tests, and mark points are ticked</li><li>Auto-submits when the time runs out</li><li>Answers are locked after submitting</li></ul></div>
+  </div>
+  <h3>Pacing (100 minutes)</h3>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Phase</th><th>Activity</th><th>Grouping</th></tr></thead><tbody id="flowTable"></tbody></table></div>
+  <p class="phase-left">Press Start on the timer bar when the class starts. It beeps as each suggested section time ends. Each student's own timer runs on their device.</p>
+  <div class="say"><b>Shorter lesson?</b> Add <code>?time=60</code> (or <code>?time=90</code>) to the end of the student page link to set the length in minutes (any value from 10 to 180). With 60 minutes, students do A–D and attempt E if they have time. Marks are always out of 100.</div>
+  <h3>Marks by topic</h3>
+  <p class="phase-left">The Section E problems also use subroutines, arrays and validation. Each is counted under its main topic.</p>
+  <div class="scroll"><table><thead><tr><th>Topic</th><th>Questions</th><th>Marks</th><th>Lesson to re-teach</th></tr></thead><tbody>
+    <tr><td>Selection with CASE</td><td>A16, B10, D6</td><td>7</td><td>Selection: IF and CASE OF … OTHERWISE … ENDCASE</td></tr>
+    <tr><td>Standard methods &amp; 1D arrays</td><td>A1, A2, A13, B3, D2</td><td>11</td><td>Standard Methods (Wk 9), 1D Arrays (Wk 8)</td></tr>
+    <tr><td>2D arrays</td><td>A3, A4, B4, B8, D4, E2</td><td>18</td><td>2D Arrays: Total, Min &amp; Max</td></tr>
+    <tr><td>Validation, verification &amp; tracing</td><td>A5, A6, A7, B5, D3, E3</td><td>22</td><td>Validation &amp; Verification (Wk 10)</td></tr>
+    <tr><td>String handling</td><td>A8, A9, A10, A17, B1, B7, B11, D1, E1</td><td>21</td><td>String Handling (Wk 6)</td></tr>
+    <tr><td>Procedures, functions &amp; library routines</td><td>A11, A12, B2, B6, B9, D5</td><td>11</td><td>Procedures &amp; Functions (Wk 7)</td></tr>
+    <tr><td>Errors, debugging &amp; maintainability</td><td>A14, A15, C1, C2</td><td>10</td><td>Errors &amp; Debugging (Wk 11)</td></tr></tbody></table></div>
+  <h3>Running the test</h3>
+  <ol>
+    <li>Share the test page. Each student types their <b>full name</b> and presses <b>Start test</b>. Their own 60-minute timer starts.</li>
+    <li>Exam conditions: no notes, no other tabs. Students may <b>Run</b> their code; it's a programming test, and the runner gives no hints about marks.</li>
+    <li>At the end each student presses <b>Submit test</b> (it asks them to tap twice), then <b>Copy my result code</b> and pastes it into your class chat, LMS or a shared doc.</li>
+    <li>Paste all the codes into the <b>Class results</b> tool at the bottom of this page.</li>
+    <li>To let a student retake on the same device, open <i>Teacher: reset this device</i> on their results screen and type <code>RESET</code>.</li>
+  </ol>
+  <div class="alert"><b>Grades are indicative only.</b> The page uses fixed percentage bands (A* 80% · A 70% · B 60% · C 50% · D 40% · E 30% · F 20% · G 10%), not Cambridge thresholds. Adjust them for your own reporting.</div>
+</section>
+
+<section class="card phase" id="p1">
+  <div class="sec-head"><div class="num">1</div><h2>Instructions</h2><span class="time">0–2 min</span></div>
+  <div class="say">You have 100 minutes (or the time I set). Answer in 0478 pseudocode. You can run your code but nothing is marked until you submit. Code that doesn't run loses the marks that need working results, so test it. When you've submitted, copy your result code and send it to me.</div>
+</section>
+
+<section class="card phase" id="p2">
+  <div class="sec-head"><div class="num">A</div><h2>Section A: Multiple choice [17]</h2><span class="time">2–12 min</span></div>
+  <div class="scroll"><table><thead><tr><th>Q</th><th>Topic</th><th>Answer</th><th>Q</th><th>Topic</th><th>Answer</th></tr></thead><tbody>
+    <tr><td>A1</td><td>Std</td><td class="ans">0</td><td>A9</td><td>String</td><td class="ans">"Bang"</td></tr>
+    <tr><td>A2</td><td>Std</td><td class="ans">the first element</td><td>A10</td><td>String</td><td class="ans">"ALI"</td></tr>
+    <tr><td>A3</td><td>2D</td><td class="ans">12</td><td>A11</td><td>Sub</td><td class="ans">returns a value</td></tr>
+    <tr><td>A4</td><td>2D</td><td class="ans">two nested loops</td><td>A12</td><td>Library</td><td class="ans">MOD</td></tr>
+    <tr><td>A5</td><td>Val</td><td class="ans">reasonable / sensible</td><td>A13</td><td>1D</td><td class="ans">Scores[1]</td></tr>
+    <tr><td>A6</td><td>Val</td><td class="ans">double entry verification</td><td>A14</td><td>Errors</td><td class="ans">logic error</td></tr>
+    <tr><td>A7</td><td>Val</td><td class="ans">range check</td><td>A15</td><td>Maint.</td><td class="ans">meaningful identifiers and comments</td></tr>
+    <tr><td>A8</td><td>String</td><td class="ans">5</td><td>A16</td><td>CASE</td><td class="ans">none of the other options match</td></tr>
+    <tr><td></td><td></td><td></td><td>A17</td><td>String</td><td class="ans">"PUT"</td></tr></tbody></table></div>
+</section>
+
+<section class="card phase" id="p3">
+  <div class="sec-head"><div class="num">B</div><h2>Section B: Tracing [21]</h2><span class="time">13–31 min</span></div>
+  <div class="scroll"><table><thead><tr><th>Q</th><th>Topic</th><th>Answer</th><th>Marks</th></tr></thead><tbody>
+    <tr><td>B1</td><td>String</td><td><code>LENGTH("HARBOUR")</code> → <span class="ans">7</span>; <code>SUBSTRING(Word, 2, 3)</code> → <span class="ans">ARB</span></td><td>1 + 1</td></tr>
+    <tr><td>B2</td><td>Library</td><td><code>17 DIV 5</code> → <span class="ans">3</span>; <code>17 MOD 5</code> → <span class="ans">2</span></td><td>1 + 1</td></tr>
+    <tr><td>B3</td><td>Std</td><td>Max: <span class="ans">4, 9, 9, 9</span> · Count: <span class="ans">0, 1, 1, 2</span> · output <span class="ans">9 2</span></td><td>1 column + 1 column + 1 output</td></tr>
+    <tr><td>B4</td><td>2D</td><td>Row totals: <span class="ans">9</span> then <span class="ans">12</span></td><td>1 + 1</td></tr>
+    <tr><td>B5</td><td>Val</td><td>"Invalid" output <span class="ans">2</span> times; Age ends as <span class="ans">42</span> (7 is never read)</td><td>1 + 1</td></tr>
+    <tr><td>B6</td><td>Sub</td><td><code>Twice(Twice(3)) + 1</code> = Twice(6) + 1 → <span class="ans">13</span></td><td>1</td></tr>
+    <tr><td>B7</td><td>String</td><td>Loop from LENGTH to 1 STEP −1 runs <span class="ans">5</span> times; "STRAW" reversed → <span class="ans">WARTS</span> (not a palindrome)</td><td>1 + 1</td></tr>
+    <tr><td>B8</td><td>2D</td><td>Diagonal (R = C): 2 + 1 + 3 → <span class="ans">6</span>; even values 2, 4, 6, 8 → <span class="ans">4</span></td><td>1 + 1</td></tr>
+    <tr><td>B9</td><td>Library</td><td>DigitSum(4096): 6 + 9 + 0 + 4 → <span class="ans">19</span> (MOD 10 takes the last digit, DIV 10 removes it)</td><td>1</td></tr>
+    <tr><td>B10</td><td>CASE</td><td>i MOD 3 = 1, 2, 0, 1, 2 → +1, −2, +10, +1, −2. Total after i = 3 → <span class="ans">9</span>; output <span class="ans">8</span></td><td>1 + 1</td></tr>
+    <tr><td>B11</td><td>String</td><td>"@" is character <span class="ans">11</span>; <code>SUBSTRING(Email, 1, 10)</code> → <span class="ans">ama.mensah</span></td><td>1 + 1</td></tr></tbody></table></div>
+  <p class="phase-left">Answers are compared ignoring case, spaces at the ends and quotation marks, so <code>"ARB"</code>, <code>arb</code> and <code>ARB</code> all score.</p>
+</section>
+
+<section class="card phase" id="p4">
+  <div class="sec-head"><div class="num">C</div><h2>Section C: Errors and debugging [8]</h2><span class="time">31–39 min</span></div>
+  <div class="grid2"><div><h3>C1 [4]</h3><table><tbody>
+    <tr><td><code>OUTPT "Total is ", Total</code></td><td class="ans">Syntax error</td></tr>
+    <tr><td><code>Average ← Total / Count</code>, Count = 0</td><td class="ans">Runtime error</td></tr>
+    <tr><td><code>IF Mark &gt; 50</code> for "50 or more"</td><td class="ans">Logic error</td></tr>
+    <tr><td><code>FOR i ← 1 TO 11</code> on <code>Scores[1:10]</code></td><td class="ans">Runtime error (index out of range)</td></tr></tbody></table></div>
+  <div><h3>C2 [4]</h3><p>(i) Bugs at <span class="ans">line 10</span> (<code>Total ← 0</code> inside the loop) and <span class="ans">line 13</span> (divides by 4): 1 mark each.</p>
+    <p>(ii) The fixed program must output <code>Average: 65</code> (2 marks). 1 mark if it runs and divides by 5 but is still wrong.</p>
+<pre class="code">Total ← 0
+FOR i ← 1 TO 5
+   Total ← Total + Marks[i]
+NEXT i
+OUTPUT "Average: ", Total / 5</pre></div></div>
+</section>
+
+<section class="card phase" id="p5">
+  <div class="sec-head"><div class="num">D</div><h2>Section D: Writing code [29]</h2><span class="time">39–70 min</span></div>
+  <p>1 mark per mark point (D1–D5: 5 each, D6: 4). Untouched starter code scores 0. If code doesn't run, only the marks that need working results are lost.</p>
+  <div class="scroll"><table><thead><tr><th>Q</th><th>Examiner tests</th><th>Mark points</th></tr></thead><tbody>
+    <tr><td><b>D1</b> String<br>CountVowels</td><td>"Harbour" → 3 · "SKY" → 0 · "AeIoU" → 5 · "" → 0</td><td>1 Header STRING → RETURNS INTEGER … ENDFUNCTION<br>2 Loop 1 TO LENGTH(Word)<br>3 SUBSTRING + UCASE/LCASE comparison<br>4 Counter + RETURN<br>5 All four tests correct</td></tr>
+    <tr><td><b>D2</b> Std<br>Temperatures</td><td>21, 25, 19, 30, 28, 17, 23 → <span class="ans">30, 17, 23.3</span></td><td>1 Max/Min start from Temps[1]<br>2 &gt; and &lt; comparisons in the loop<br>3 Total from 0, adds every element<br>4 ROUND(Total / 7, 1) after the loop<br>5 Correct output</td></tr>
+    <tr><td><b>D3</b> Val<br>Validated marks</td><td>45, 120, 67, −5, 50, 88, 30 → <span class="ans">3</span><br>100, 0, 49, 49, −1, 10 → <span class="ans">1</span></td><td>1 Loop inputs into Marks[Index]<br>2 Validation loop &lt; 0 OR &gt; 100 (0 and 100 accepted)<br>3 Error message<br>4 Count ≥ 50 (boundary)<br>5 Both tests correct</td></tr>
+    <tr><td><b>D4</b> 2D<br>Shop sales</td><td>Totals <span class="ans">50, 52, 51</span> → best shop <span class="ans">2</span></td><td>1 Nested loops<br>2 Shop total reset inside the outer loop<br>3 Each shop total output<br>4 Highest total + shop number recorded in an IF<br>5 Correct best shop</td></tr>
+    <tr><td><b>D5</b> Sub + maint.<br>Grades</td><td>Grade(70)=A, (69)=B, (50)=B, (49)=C, (0)=C<br>Ama 82 A · Ben 50 B · Chen 49 C</td><td>1 FUNCTION Grade(Mark : INTEGER) RETURNS CHAR<br>2 Correct boundaries<br>3 PROCEDURE ShowResult(Name : STRING, Mark : INTEGER) uses Grade<br>4 Loop CALLs ShowResult for all 3<br>5 At least 2 comments, meaningful names</td></tr>
+    <tr><td><b>D6</b> CASE<br>DayName</td><td>1, 3, 5 → Monday, Wednesday, Friday · 6, 7 → Weekend · 0, 8, −3 → Invalid</td><td>1 FUNCTION DayName(DayNum : INTEGER) RETURNS STRING<br>2 Uses CASE OF … ENDCASE<br>3 Days 1–5 and Weekend for 6 and 7 (<code>6 TO 7</code> or two options)<br>4 OTHERWISE returns "Invalid"</td></tr></tbody></table></div>
+  <details><summary>Model answers D1–D6</summary>
+<pre class="code">// D1
+FUNCTION CountVowels(Word : STRING) RETURNS INTEGER
+    DECLARE Count : INTEGER
+    DECLARE Index : INTEGER
+    DECLARE Letter : STRING
+    Count ← 0
+    FOR Index ← 1 TO LENGTH(Word)
+        Letter ← UCASE(SUBSTRING(Word, Index, 1))
+        IF Letter = "A" OR Letter = "E" OR Letter = "I" OR Letter = "O" OR Letter = "U"
+            THEN
+                Count ← Count + 1
+        ENDIF
+    NEXT Index
+    RETURN Count
+ENDFUNCTION
+
+// D2
+Highest ← Temps[1]
+Lowest ← Temps[1]
+Total ← 0
+FOR Day ← 1 TO 7
+    IF Temps[Day] &gt; Highest
+        THEN
+            Highest ← Temps[Day]
+    ENDIF
+    IF Temps[Day] &lt; Lowest
+        THEN
+            Lowest ← Temps[Day]
+    ENDIF
+    Total ← Total + Temps[Day]
+NEXT Day
+OUTPUT "Highest: ", Highest
+OUTPUT "Lowest: ", Lowest
+OUTPUT "Average: ", ROUND(Total / 7, 1)
+
+// D3
+Count ← 0
+FOR Index ← 1 TO 5
+    OUTPUT "Enter mark ", Index
+    INPUT Mark
+    WHILE Mark &lt; 0 OR Mark &gt; 100 DO
+        OUTPUT "Mark must be from 0 to 100. Try again"
+        INPUT Mark
+    ENDWHILE
+    Marks[Index] ← Mark
+NEXT Index
+FOR Index ← 1 TO 5
+    IF Marks[Index] &gt;= 50
+        THEN
+            Count ← Count + 1
+    ENDIF
+NEXT Index
+OUTPUT "Marks of 50 or more: ", Count
+
+// D4
+BestTotal ← 0
+BestShop ← 0
+FOR Shop ← 1 TO 3
+    ShopTotal ← 0
+    FOR Quarter ← 1 TO 4
+        ShopTotal ← ShopTotal + Sales[Shop, Quarter]
+    NEXT Quarter
+    OUTPUT "Shop ", Shop, ": ", ShopTotal
+    IF ShopTotal &gt; BestTotal
+        THEN
+            BestTotal ← ShopTotal
+            BestShop ← Shop
+    ENDIF
+NEXT Shop
+OUTPUT "Best shop: ", BestShop
+
+// D5
+// Returns the grade letter for a mark
+FUNCTION Grade(Mark : INTEGER) RETURNS CHAR
+    IF Mark &gt;= 70
+        THEN
+            RETURN "A"
+        ELSE
+            IF Mark &gt;= 50
+                THEN
+                    RETURN "B"
+                ELSE
+                    RETURN "C"
+            ENDIF
+    ENDIF
+ENDFUNCTION
+
+// Displays one student's name, mark and grade
+PROCEDURE ShowResult(Name : STRING, Mark : INTEGER)
+    OUTPUT Name, ": ", Mark, " (Grade ", Grade(Mark), ")"
+ENDPROCEDURE
+
+// Main program: show the result for every student
+FOR Student ← 1 TO 3
+    CALL ShowResult(StudentName[Student], Score[Student])
+NEXT Student
+
+// D6
+FUNCTION DayName(DayNum : INTEGER) RETURNS STRING
+    CASE OF DayNum
+        1 : RETURN "Monday"
+        2 : RETURN "Tuesday"
+        3 : RETURN "Wednesday"
+        4 : RETURN "Thursday"
+        5 : RETURN "Friday"
+        6 TO 7 : RETURN "Weekend"
+        OTHERWISE : RETURN "Invalid"
+    ENDCASE
+ENDFUNCTION</pre></details>
+  <p class="phase-left">Typical lost marks: no OTHERWISE in D6 (−1); <code>&gt; 50</code> in D3 (−2); no UCASE/LCASE in D1 (−2: the mixed-case test fails); no comments in D5 (−1).</p>
+</section>
+
+<section class="card phase" id="p5e">
+  <div class="sec-head"><div class="num">E</div><h2>Section E: Challenge [25]</h2><span class="time">70–96 min</span></div>
+  <p>Exam-level problems that combine topics. Each mark point is awarded on its own, so a partial answer still scores. A test that crashes (e.g. the loop never ends) loses only the marks that depend on that test.</p>
+  <div class="scroll"><table><thead><tr><th>Q</th><th>Examiner tests</th><th>Mark points</th></tr></thead><tbody>
+    <tr><td><b>E1</b> [6]<br>Strings + subroutines<br>Palindrome</td><td>IsPalindrome: "Never odd or even" T · "Harbour" F · "A" T · "Step on no pets" T · "ab" F<br>Main: Racecar, Hello, "Was it a car or a cat I saw", stop → P, N, P, count <span class="ans">2</span><br>"Level", "STOP" → P (stop in capitals)</td>
+      <td>1 Header STRING → RETURNS BOOLEAN<br>2 Removes spaces + UCASE/LCASE<br>3 Reverse / compare with SUBSTRING in a loop<br>4 Function correct for all 5 tests<br>5 Loop until STOP in any case<br>6 Result per phrase + final count</td></tr>
+    <tr><td><b>E2</b> [7]<br>2D + 1D<br>Exam analysis</td><td>Ama 72 65 80 90 58 → <span class="ans">73</span><br>Ben 55 70 62 30 75 → <span class="ans">58.4</span><br>Chen 88 92 79 85 91 → <span class="ans">87</span><br>Dara 60 58 71 66 64 → <span class="ans">63.8</span><br>Highest: <span class="ans">Chen</span> · Test totals 275, 285, 292, 271, 288 → lowest <span class="ans">test 4</span></td>
+      <td>1 Nested loops<br>2 Student total reset inside outer loop<br>3 ROUND(total / 5, 1) output with name<br>4 Highest average + name stored together<br>5 Column totals (tests outer) reset per test<br>6 Lowest total starts from a real total, not 0<br>7 All output correct and in order</td></tr>
+    <tr><td><b>E3</b> [12]<br>Validation + strings + subroutines + arrays<br>Library loans</td><td>ValidCode: AB123 ✓ · ab123 ✗ · AB12 ✗ · AB1234 ✗ · A1123 ✗ · AB12C ✗ · ZZ999 ✓ · "" ✗<br>Inputs: AB123, ab123, XY98, XY987, Q1234, QR123, MN4A5, MN456, ZZ000 (5 valid), then days 10, 15, 75, 30, 14, −2, 0<br>→ AB123 10 OK · XY987 15 OVERDUE · QR123 30 OVERDUE · MN456 14 OK · ZZ000 0 OK · overdue <span class="ans">2</span> · longest <span class="ans">QR123</span></td>
+      <td>1 ValidCode header<br>2 Length check = 5<br>3 Format: chars 1–2 "A"–"Z"<br>4 Format: chars 3–5 "0"–"9"<br>5 ValidCode correct for 8 codes<br>6 Input loop uses ValidCode + error message<br>7 Days range 0–60 with re-input<br>8 ShowLoan header<br>9 OVERDUE &gt; 14, else OK (14 is OK)<br>10 All inputs validated; ShowLoan for each book<br>11 Overdue count<br>12 Longest loan code</td></tr></tbody></table></div>
+  <p class="phase-left">Typical lost marks: E1 ending only on lowercase "stop" → 5/6. E2 <code>LowestTotal ← 0</code> → 5/7 (no total is below 0). E3 no days validation and <code>&gt;= 14</code> → 8/12.</p>
+  <details><summary>Model answers E1–E3</summary>
+<pre class="code">// E1
+// Returns TRUE if Text reads the same both ways (ignoring spaces and case)
+FUNCTION IsPalindrome(Text : STRING) RETURNS BOOLEAN
+    DECLARE Clean : STRING
+    DECLARE Reversed : STRING
+    DECLARE Index : INTEGER
+    DECLARE Letter : STRING
+    Clean ← ""
+    FOR Index ← 1 TO LENGTH(Text)
+        Letter ← UCASE(SUBSTRING(Text, Index, 1))
+        IF Letter &lt;&gt; " "
+            THEN
+                Clean ← Clean &amp; Letter
+        ENDIF
+    NEXT Index
+    Reversed ← ""
+    FOR Index ← LENGTH(Clean) TO 1 STEP -1
+        Reversed ← Reversed &amp; SUBSTRING(Clean, Index, 1)
+    NEXT Index
+    RETURN Reversed = Clean
+ENDFUNCTION
+
+// Main program
+Count ← 0
+OUTPUT "Enter a phrase (STOP to finish)"
+INPUT Phrase
+WHILE UCASE(Phrase) &lt;&gt; "STOP" DO
+    IF IsPalindrome(Phrase) = TRUE
+        THEN
+            OUTPUT "Palindrome"
+            Count ← Count + 1
+        ELSE
+            OUTPUT "Not a palindrome"
+    ENDIF
+    OUTPUT "Enter a phrase (STOP to finish)"
+    INPUT Phrase
+ENDWHILE
+OUTPUT "Palindromes: ", Count
+
+// E2
+// Part 1 and 2: averages and the best student
+BestAverage ← -1
+BestName ← ""
+FOR Student ← 1 TO 4
+    StudentTotal ← 0
+    FOR Test ← 1 TO 5
+        StudentTotal ← StudentTotal + Results[Student, Test]
+    NEXT Test
+    Average ← StudentTotal / 5
+    OUTPUT StudentName[Student], ": ", ROUND(Average, 1)
+    IF Average &gt; BestAverage
+        THEN
+            BestAverage ← Average
+            BestName ← StudentName[Student]
+    ENDIF
+NEXT Student
+OUTPUT "Highest average: ", BestName
+// Part 3: test with the lowest total (tests in the outer loop)
+LowestTest ← 0
+FOR Test ← 1 TO 5
+    TestTotal ← 0
+    FOR Student ← 1 TO 4
+        TestTotal ← TestTotal + Results[Student, Test]
+    NEXT Student
+    IF Test = 1 OR TestTotal &lt; LowestTotal
+        THEN
+            LowestTotal ← TestTotal
+            LowestTest ← Test
+    ENDIF
+NEXT Test
+OUTPUT "Lowest total: test ", LowestTest
+
+// E3
+// Length and format check for a book code: two capital letters then three digits
+FUNCTION ValidCode(Code : STRING) RETURNS BOOLEAN
+    DECLARE Index : INTEGER
+    DECLARE Ch : STRING
+    IF LENGTH(Code) &lt;&gt; 5
+        THEN
+            RETURN FALSE
+    ENDIF
+    FOR Index ← 1 TO 5
+        Ch ← SUBSTRING(Code, Index, 1)
+        IF Index &lt;= 2
+            THEN
+                IF Ch &lt; "A" OR Ch &gt; "Z"
+                    THEN
+                        RETURN FALSE
+                ENDIF
+            ELSE
+                IF Ch &lt; "0" OR Ch &gt; "9"
+                    THEN
+                        RETURN FALSE
+                ENDIF
+        ENDIF
+    NEXT Index
+    RETURN TRUE
+ENDFUNCTION
+
+// Outputs one loan line
+PROCEDURE ShowLoan(Code : STRING, Days : INTEGER)
+    IF Days &gt; 14
+        THEN
+            OUTPUT Code, " ", Days, " days OVERDUE"
+        ELSE
+            OUTPUT Code, " ", Days, " days OK"
+    ENDIF
+ENDPROCEDURE
+
+// Input and validate the 5 book codes
+FOR Book ← 1 TO 5
+    OUTPUT "Enter book code ", Book
+    INPUT Code
+    WHILE ValidCode(Code) = FALSE DO
+        OUTPUT "Invalid code: two capital letters then three digits"
+        INPUT Code
+    ENDWHILE
+    BookCode[Book] ← Code
+NEXT Book
+// Input and range check the days on loan
+FOR Book ← 1 TO 5
+    OUTPUT "Days on loan for ", BookCode[Book]
+    INPUT Days
+    WHILE Days &lt; 0 OR Days &gt; 60 DO
+        OUTPUT "Days must be 0 to 60"
+        INPUT Days
+    ENDWHILE
+    DaysOut[Book] ← Days
+NEXT Book
+// Report, count overdue, find the longest loan
+Overdue ← 0
+Longest ← 1
+FOR Book ← 1 TO 5
+    CALL ShowLoan(BookCode[Book], DaysOut[Book])
+    IF DaysOut[Book] &gt; 14
+        THEN
+            Overdue ← Overdue + 1
+    ENDIF
+    IF DaysOut[Book] &gt; DaysOut[Longest]
+        THEN
+            Longest ← Book
+    ENDIF
+NEXT Book
+OUTPUT "Overdue books: ", Overdue
+OUTPUT "Longest loan: ", BookCode[Longest]</pre></details>
+</section>
+
+<section class="card phase" id="p6">
+  <div class="sec-head"><div class="num">✓</div><h2>Check and submit</h2><span class="time">96–100 min</span></div>
+  <div class="say">Two minutes left. Make sure every multiple-choice question has an answer, then submit and copy your result code to me.</div>
+</section>
+
+<section class="card" id="classres">
+  <h2>Class results</h2>
+  <p>Paste every student's result code (one per line, they start with <code>T1;</code>). Anything else in the text is ignored, so you can paste a whole chat. The results stay in this browser only.</p>
+  <textarea class="note" id="pasteBox" style="min-height:140px;font-family:'JetBrains Mono',monospace;font-size:13px" placeholder="T1;Ama Mensah;79;92;A1=1,A2=1,…"></textarea>
+  <div class="row"><button class="btn" id="buildBtn">Build results</button><button class="btn ghost" id="csvBtn" disabled>Download CSV</button><button class="btn ghost" id="clearBtn">Clear</button><span class="small" id="parseInfo"></span></div>
+  <div id="classOut"></div>
+</section>
+</main>
+
+<script>
+const phases=[
+ {id:'p1',name:'Instructions',m:2,type:'Teacher briefing',grp:'Whole class',c:'#0ea5e9'},
+ {id:'p2',name:'Section A: multiple choice',m:11,type:'17 MCQ',grp:'Individual, exam conditions',c:'#6366f1'},
+ {id:'p3',name:'Section B: tracing',m:18,type:'Trace / predict output',grp:'Individual, exam conditions',c:'#8b5cf6'},
+ {id:'p4',name:'Section C: debugging',m:8,type:'Error types + fix',grp:'Individual, exam conditions',c:'#ec4899'},
+ {id:'p5',name:'Section D: writing code',m:31,type:'6 coding questions',grp:'Individual, exam conditions',c:'#f97316'},
+ {id:'p5e',name:'Section E: challenge',m:26,type:'3 exam-level problems',grp:'Individual, exam conditions',c:'#ef4444'},
+ {id:'p6',name:'Check & submit',m:4,type:'Submit + copy result code',grp:'Individual',c:'#22c55e'}
+];
+const TOTAL=100*60;
+let starts=[],acc=0;phases.forEach(p=>{starts.push(acc);acc+=p.m*60;});
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+document.getElementById('flowTable').innerHTML=phases.map((p,i)=>`<tr><td>${starts[i]/60}–${(starts[i]+p.m*60)/60} min</td><td><a href="#${p.id}">${p.name}</a></td><td>${p.type}</td><td>${p.grp}</td></tr>`).join('');
+const track=document.getElementById('track');
+track.innerHTML=phases.map((p,i)=>`<div title="${p.name} (${p.m} min)" style="width:${p.m*60/TOTAL*100}%;background:${p.c}" data-i="${i}"></div>`).join('');
+let elapsed=0,running=false,timer=null,last=null,lastPhase=-1;
+try{const s=JSON.parse(localStorage.getItem('test0478_teacher_timer')||'null');if(s)elapsed=s.e;}catch(e){}
+function save(){try{localStorage.setItem('test0478_teacher_timer',JSON.stringify({e:elapsed}));}catch(e){}}
+function current(){for(let i=phases.length-1;i>=0;i--) if(elapsed>=starts[i]) return i; return 0;}
+function render(){
+  document.getElementById('clock').textContent=fmt(TOTAL-elapsed);
+  const i=current(),p=phases[i];
+  if(elapsed>=TOTAL){document.getElementById('phaseNow').textContent='Lesson complete';document.getElementById('phaseLeft').textContent='';}
+  else{document.getElementById('phaseNow').textContent=(i+1)+'. '+p.name;
+    document.getElementById('phaseLeft').textContent='· '+fmt(starts[i]+p.m*60-elapsed)+' left in this phase';}
+  [...track.children].forEach((d,k)=>d.className=k<i?'past':k===i&&elapsed>0?'now':'');
+  document.querySelectorAll('section.phase').forEach(s=>s.classList.toggle('now',elapsed>0&&s.id===p.id&&elapsed<TOTAL));
+}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.25);}catch(e){}}
+function tick(){const now=Date.now();elapsed+=(now-last)/1000;last=now;
+  if(elapsed>=TOTAL){elapsed=TOTAL;stop();}
+  const i=current(); if(i!==lastPhase&&running){lastPhase=i;beep();}
+  render();save();}
+function start(){running=true;last=Date.now();lastPhase=current();timer=setInterval(tick,250);document.getElementById('startBtn').textContent='⏸ Pause';}
+function stop(){running=false;clearInterval(timer);document.getElementById('startBtn').textContent='▶ Start';}
+document.getElementById('startBtn').onclick=()=>running?stop():start();
+document.getElementById('resetBtn').onclick=()=>{stop();elapsed=0;save();render();};
+track.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;elapsed=starts[+i];lastPhase=+i;save();render();
+  document.getElementById(phases[+i].id).scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('printBtn').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);print();};
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+render();
+</script>
+
+<script>
+const $=s=>document.querySelector(s);
+const QMAX={A1:1,A2:1,A3:1,A4:1,A5:1,A6:1,A7:1,A8:1,A9:1,A10:1,A11:1,A12:1,A13:1,A14:1,A15:1,A16:1,A17:1,B1:2,B2:2,B3:3,B4:2,B5:2,B6:1,B7:2,B8:2,B9:1,B10:2,B11:2,C1:4,C2:4,D1:5,D2:5,D3:5,D4:5,D5:5,D6:4,E1:6,E2:7,E3:12};
+const TOTMAX=Object.values(QMAX).reduce((a,b)=>a+b,0);
+const TOPQ={'Selection with CASE':['A16','B10','D6'],'Standard methods & 1D arrays':['A1','A2','A13','B3','D2'],'2D arrays':['A3','A4','B4','B8','D4','E2'],'Validation, verification & tracing':['A5','A6','A7','B5','D3','E3'],
+ 'String handling':['A8','A9','A10','A17','B1','B7','B11','D1','E1'],'Procedures, functions & library routines':['A11','A12','B2','B6','B9','D5'],'Errors, debugging & maintainability':['A14','A15','C1','C2']};
+const SHORT=['CASE','Std & 1D','2D','Validation','Strings','Subroutines','Errors'];
+const GR=[[80,'A*'],[70,'A'],[60,'B'],[50,'C'],[40,'D'],[30,'E'],[20,'F'],[10,'G'],[0,'U']];
+const escH=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let rows=[];
+function parse(txt){const out=[],seen={};
+  (txt.match(/T1;[^;\n]+;\d+;\d+;[A-E]\d+=\d+(?:,[A-E]\d+=\d+)*/g)||[]).forEach(line=>{const [,name,total,mins,qs]=line.split(';');const q={};
+    qs.split(',').forEach(p=>{const [k,v]=p.split('=');if(k in QMAX)q[k]=Math.min(+v,QMAX[k]);});
+    seen[name.trim().toLowerCase()]={name:name.trim(),total:Object.values(q).reduce((a,b)=>a+b,0),mins:+mins,q};});
+  return Object.values(seen);}
+const pctCls=p=>p>=70?'hi':p>=50?'mid':'lo';
+function build(){
+  rows=parse($('#pasteBox').value);try{localStorage.setItem('test0478_class',$('#pasteBox').value);}catch(e){}
+  $('#parseInfo').textContent=rows.length?`${rows.length} student${rows.length>1?'s':''} found`:'No result codes found';$('#csvBtn').disabled=!rows.length;
+  if(!rows.length){$('#classOut').innerHTML='';return;}
+  rows.sort((a,b)=>b.total-a.total);
+  const tp=r=>Object.values(TOPQ).map(qs=>{const g=qs.reduce((s,k)=>s+(r.q[k]||0),0),m=qs.reduce((s,k)=>s+QMAX[k],0);return Math.round(g/m*100);});
+  const avg=Math.round(rows.reduce((s,r)=>s+r.total,0)/rows.length*10)/10;
+  const topicAvg=Object.values(TOPQ).map((qs,i)=>Math.round(rows.reduce((s,r)=>s+tp(r)[i],0)/rows.length));
+  const qAvg=Object.keys(QMAX).map(k=>[k,Math.round(rows.reduce((s,r)=>s+(r.q[k]||0),0)/rows.length/QMAX[k]*100)]);
+  const weakQ=qAvg.filter(x=>x[1]<50).sort((a,b)=>a[1]-b[1]);
+  const weakT=Object.keys(TOPQ).map((t,i)=>[t,topicAvg[i]]).sort((a,b)=>a[1]-b[1]);
+  $('#classOut').innerHTML=`
+   <div class="grid3" style="margin-top:12px"><div class="box"><h4>Class average</h4><b style="font-size:28px">${avg}/${TOTMAX}</b> (${Math.round(avg/TOTMAX*100)}%)</div>
+     <div class="box"><h4>Highest · lowest</h4><b style="font-size:22px">${rows[0].total} · ${rows[rows.length-1].total}</b></div>
+     <div class="box"><h4>Re-teach first</h4><b>${weakT[0][0]}</b> (${weakT[0][1]}%)${weakT[1]&&weakT[1][1]<70?`<br>then ${weakT[1][0]} (${weakT[1][1]}%)`:''}</div></div>
+   <h3>Students</h3>
+   <div class="scroll"><table class="res"><thead><tr><th>#</th><th>Name</th><th>Total</th><th>%</th><th>Grade</th>${SHORT.map(s=>`<th>${s}</th>`).join('')}<th>Min</th></tr></thead><tbody>
+   ${rows.map((r,i)=>{const p=Math.round(r.total/TOTMAX*100);return `<tr><td>${i+1}</td><td>${escH(r.name)}</td><td><b>${r.total}</b></td><td>${p}%</td><td>${GR.find(g=>p>=g[0])[1]}</td>${tp(r).map(x=>`<td class="${pctCls(x)}">${x}%</td>`).join('')}<td>${r.mins}</td></tr>`;}).join('')}
+   <tr class="avg"><td></td><td>Class average</td><td>${avg}</td><td>${Math.round(avg/TOTMAX*100)}%</td><td></td>${topicAvg.map(x=>`<td class="${pctCls(x)}">${x}%</td>`).join('')}<td></td></tr></tbody></table></div>
+   <h3>Question by question (class % of marks)</h3>
+   <div class="qgrid">${qAvg.map(([k,p])=>`<div class="${pctCls(p)}"><b>${k}</b>${p}%</div>`).join('')}</div>
+   <p class="phase-left">${weakQ.length?'Below 50%: '+weakQ.map(x=>`<b>${x[0]}</b> (${x[1]}%)`).join(', ')+'. Go over these first, using the answer key above.':'No question is below 50%.'}</p>`;
+}
+$('#buildBtn').onclick=build;
+$('#clearBtn').onclick=()=>{$('#pasteBox').value='';try{localStorage.removeItem('test0478_class');}catch(e){}build();};
+$('#csvBtn').onclick=()=>{const head=['Name','Total','Percent',...Object.keys(TOPQ).map(k=>'"'+k+'"'),...Object.keys(QMAX),'Minutes'];
+  const lines=[head.join(',')].concat(rows.map(r=>[`"${r.name.replace(/"/g,'""')}"`,r.total,Math.round(r.total/TOTMAX*100),...Object.values(TOPQ).map(qs=>qs.reduce((s,k)=>s+(r.q[k]||0),0)),...Object.keys(QMAX).map(k=>r.q[k]||0),r.mins].join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='core1-review-test-results.csv';a.click();};
+try{const saved=localStorage.getItem('test0478_class');if(saved){$('#pasteBox').value=saved;build();}}catch(e){}
+</script>
+</body>
+</html>
