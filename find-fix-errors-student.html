@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and Fix the Errors – Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#ffffff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;
+  --brand:#2563eb;--brand-soft:#eaf1ff;--ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;
+  --warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#b91c1c,#7c3aed);color:#fff;padding:28px 16px 22px;position:relative}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.92}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.theme-toggle{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav.steps a{flex:none;text-decoration:none;color:var(--muted);background:var(--chip);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+nav.steps a.done{background:var(--ok-soft);color:var(--ok)}
+nav.steps a.done::before{content:"✓ "}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 22px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.lead{color:var(--muted);margin:4px 0 16px}
+.task{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:12px 0}
+.task b{color:var(--brand)}
+pre.code,textarea.code{font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px;margin:0;overflow:auto;white-space:pre;tab-size:3}
+textarea.code{width:100%;min-height:240px;border:2px solid transparent;resize:vertical;outline:none}
+textarea.code:focus{border-color:var(--brand)}
+textarea.inputs{width:100%;min-height:120px;font:14px/1.6 "JetBrains Mono",monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.rgrid{display:grid;grid-template-columns:1fr 200px;gap:12px}
+@media (max-width:760px){.rgrid{grid-template-columns:1fr}}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.out{font:14px/1.5 "JetBrains Mono",monospace;background:var(--chip);border-radius:10px;padding:12px;min-height:56px;white-space:pre-wrap;margin:0}
+.fb{border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.warn{background:var(--warn-soft);color:var(--warn)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left}
+th{background:var(--chip);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+input.cell{width:100%;min-width:56px;font:15px "JetBrains Mono",monospace;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+input.cell.right{background:var(--ok-soft);border-color:var(--ok)}
+input.cell.wrong{background:var(--bad-soft);border-color:var(--bad)}
+select{font:inherit;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.scen{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+@media (max-width:560px){.scen{grid-template-columns:1fr}}
+.scen.right{border-color:var(--ok);background:var(--ok-soft)}
+.scen.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.rltp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.letter{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer;transition:transform .15s}
+.letter:hover{transform:translateY(-2px)}
+.letter .big{font-size:30px;font-weight:800;color:var(--brand);line-height:1}
+.letter .nm{font-weight:700;margin-top:4px}
+.letter .ex{font-size:13px;color:var(--muted);margin-top:4px;display:none}
+.letter.open .ex{display:block}
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:640px){.vv{grid-template-columns:1fr}}
+.vv div{border-radius:12px;padding:12px 14px}
+.vv .a{background:var(--brand-soft)}.vv .b{background:var(--warn-soft)}
+.vv h4{margin:0 0 6px}
+.vv ul{margin:0;padding-left:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.isbn{display:grid;grid-template-columns:repeat(9,minmax(46px,1fr)) ;gap:6px;overflow-x:auto}
+.chal{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.chal h3{margin:0 0 4px}
+.badge{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--chip);color:var(--muted)}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding:3px 0}
+.checks li::before{content:"○ ";color:var(--muted)}
+.checks li.y::before{content:"✓ ";color:var(--ok);font-weight:800}
+.checks li.n::before{content:"✗ ";color:var(--bad);font-weight:800}
+.model{display:none;margin-top:10px}
+.model.show{display:block}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input{margin-right:8px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lights{display:flex;gap:6px}
+.lights button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;opacity:.35}
+.lights button.on{opacity:1;border-color:var(--ink)}
+.lights .r{background:#ef4444}.lights .a{background:#f59e0b}.lights .g{background:#22c55e}
+textarea.note{width:100%;min-height:70px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+.ms{display:none;margin-top:10px}
+.ms.show{display:block}
+.ms label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.ms input{margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rule{background:var(--warn-soft);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.rule b{color:var(--warn)}
+.grid2>*{min-width:0}
+table.grid2d{width:auto;min-width:100%}
+table.grid2d td{text-align:center;font:600 18px "JetBrains Mono",monospace;min-width:64px;height:52px;position:relative;transition:background .15s}
+table.grid2d th{text-align:center;text-transform:none;letter-spacing:0;font-size:13px}
+table.grid2d td.pick{cursor:pointer}
+table.grid2d td.pick:hover{background:var(--brand-soft)}
+table.grid2d td.hit{background:var(--ok-soft);color:var(--ok)}
+table.grid2d td.miss{background:var(--bad-soft);color:var(--bad)}
+table.grid2d td.seen{background:var(--brand-soft)}
+table.grid2d td.now{background:var(--brand);color:#fff}
+table.grid2d td[data-n]::after{content:attr(data-n);position:absolute;top:3px;right:5px;font:600 10px Inter,sans-serif;opacity:.7}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.card2{font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--brand-soft);color:var(--ink);height:78px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card2 .pos{font-size:11px;color:var(--muted)}
+.card2 .v{font:700 22px "JetBrains Mono",monospace}
+.card2.up{background:var(--card)}
+.card2.hit{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:190px;padding:10px;background:var(--chip);border-radius:12px;margin-bottom:10px}
+.bar{flex:1;background:var(--brand);border-radius:8px 8px 4px 4px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;color:#fff;font:700 15px "JetBrains Mono",monospace;padding-top:4px;position:relative;transition:height .25s}
+.bar small{position:absolute;bottom:-18px;color:var(--muted);font:600 11px Inter,sans-serif}
+.bar.cmp{background:#f59e0b}.bar.swap{background:#ef4444}.bar.final{background:var(--ok)}
+.bars{margin-bottom:26px}
+.bugcode{font:14px/1.5 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.bl{display:flex;color:var(--code-ink);cursor:pointer;padding:1px 12px;white-space:pre}
+.bl:hover{background:rgba(255,255,255,.06)}
+.bl .ln{width:28px;color:#64748b;flex:none}
+.bl.sel{background:rgba(250,204,21,.22)}
+.bl.hit{background:rgba(74,222,128,.25)}
+.bl.miss{background:rgba(251,146,60,.28)}
+.bl.missed{outline:2px dashed #4ade80;outline-offset:-2px}
+@media (max-width:560px){.cards{grid-template-columns:repeat(5,1fr);gap:5px}.card2{height:64px}.card2 .v{font-size:17px}}
+.vv>*{min-width:0}
+.vv pre.code{font-size:12.5px}
+.stepcode{font:14px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.sl{display:flex;color:var(--code-ink);padding:1px 12px;white-space:pre;border-left:4px solid transparent}
+.sl .ln{width:26px;color:#64748b;flex:none}
+.sl.sub{background:rgba(99,102,241,.10)}
+.sl.on{background:rgba(250,204,21,.28);border-left-color:#facc15}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 16px}
+.howto div{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.howto span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:12px;margin-right:6px}
+details.qblock{border:2px solid var(--brand);border-radius:14px;padding:12px 14px;margin:14px 0}
+details.qblock+details.qblock{border-color:var(--warn)}
+details.qblock>summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none}
+details.qblock>summary::-webkit-details-marker{display:none}
+details.qblock>summary::before{content:"▸";font-size:18px;color:var(--muted);transition:transform .15s}
+details.qblock[open]>summary::before{transform:rotate(90deg)}
+.qtitle{font-weight:800;font-size:18px;flex:1;min-width:200px}
+.badge.big{font-size:15px;padding:4px 10px;background:var(--brand);color:#fff}
+table.dt td,table.dt th{padding:6px 8px;font-size:14px}
+.marktable{background:var(--chip);border-radius:12px;padding:10px 12px;margin:12px 0}
+.marktable table{margin-top:6px}
+.marktable td,.marktable th{padding:5px 8px;font-size:14px;background:var(--card)}
+.marktable tr.full td{background:var(--ok-soft)}
+.marktable tr.part td{background:var(--warn-soft)}
+.marktable tfoot td{font-weight:800}
+.parthead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.skill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--brand-soft);color:var(--brand)}
+.skill.w{background:var(--warn-soft);color:var(--warn)}
+.todo1{font-size:14px;color:var(--muted);margin:0}
+.todo1 b{color:var(--ink)}
+table.arr th,table.arr td{text-align:center;font-family:"JetBrains Mono",monospace;padding:6px 8px}
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
+.cmpc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.swapgame{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0}
+.scard{width:52px;height:64px;border-radius:10px;background:var(--brand-soft);border:2px solid var(--brand);display:grid;place-items:center;font:800 22px "JetBrains Mono",monospace;color:var(--ink);transition:transform .2s}
+.scard.ok{background:var(--ok-soft);border-color:var(--ok)}
+.swapbtn{border:0;background:var(--chip);color:var(--ink);border-radius:8px;padding:6px 6px;cursor:pointer;font-size:15px}
+.swapbtn:hover{background:var(--warn-soft)}
+@media (max-width:560px){.swapgame{gap:2px}.scard{width:32px;height:48px;font-size:16px;border-radius:8px}.swapbtn{padding:4px 1px;font-size:12px}}
+</style>
+</head>
+<body>
+<style>
+.etgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
+.etcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.etcard p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.etcard pre{font:13.5px/1.5 "JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:8px 10px;margin:0 0 8px;white-space:pre-wrap}
+.etbtns{display:flex;flex-wrap:wrap;gap:4px}
+.etbtns button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:4px 9px;font-size:12.5px;cursor:pointer}
+.etbtns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.etbtns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.etcard .ex{font-size:13.5px;margin-top:6px;display:none}.etcard.done .ex{display:block}
+.fxrow{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.fxrow label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.fxrow input.ln{width:64px;min-width:0}
+.fxrow .fc input{flex:1}
+.fxrow .fxfb{grid-column:1/-1}
+.fxrow.ok input{border-color:var(--ok);background:var(--ok-soft)}
+.fxrow.bad input{border-color:var(--bad);background:var(--bad-soft)}
+.fxrow.half input.ln{border-color:var(--ok)}.fxrow.half input.cr{border-color:var(--warn);background:var(--warn-soft)}
+@media (max-width:560px){.fxrow{grid-template-columns:1fr}.fxrow .fc{flex-direction:column;align-items:stretch}}
+.judge{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.judge code{font-size:14px}
+.judge .ex{display:none;font-size:13.5px;margin-top:6px}.judge.done .ex{display:block}
+.model table td,.model table th{font-size:13.5px}
+.reveal-step{display:none}.reveal-step.show{display:block}
+.q.intro p{font-weight:400}.q.intro{font-size:15px}
+@media (max-width:560px){.bugcode{font-size:12px}.bl{padding:1px 8px}.bl .ln{width:22px}}
+.marktable+.marktable{margin-top:10px}
+</style>
+<header class="hero">
+  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">◐ Theme</button>
+  <div class="wrap">
+    <span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 minutes</span><span class="tag">Algorithm design · Errors</span>
+    <h1>Find and Fix the Errors</h1>
+    <p>Every Paper 2 has one: "Identify the line numbers of the errors in the pseudocode and suggest a correction for each error." Today you'll learn the six places errors hide, practise writing corrections that get the mark, then answer five real exam-style questions. You can run your fixes to prove they work.</p>
+  </div>
+</header>
+<nav class="steps"><div class="wrap" id="stepNav"></div></nav>
+<main class="wrap">
+
+<section class="card" id="s1" data-title="Starter">
+  <div class="sec-head"><div class="num">1</div><h2>Starter: What kind of error?</h2><span class="time">4 min</span></div>
+  <p class="lead">Each of the 12 cards shows a line with an error, and what the algorithm is meant to do. Choose the <b>type</b> of error. These six types cover almost every error in past papers.</p>
+  <div class="etgrid" id="etGrid"></div>
+  <div class="fb" id="etFb"></div>
+</section>
+
+<section class="card" id="s2" data-title="Learn">
+  <div class="sec-head"><div class="num">2</div><h2>The error checklist</h2><span class="time">7 min</span></div>
+  <p class="lead">First read the description above the code: it tells you what the algorithm <b>should</b> do. Then check the code against it, in this order:</p>
+  <div class="howto">
+    <div><span>1</span><b>DECLARE types</b>: names → STRING, decimals → REAL, whole numbers → INTEGER. Does a mix of letters and numbers need STRING?</div>
+    <div><span>2</span><b>Starting values</b>: Total ← 0, Counter ← 0 or 1. Highest starts low and Lowest starts high.</div>
+    <div><span>3</span><b>INPUT / OUTPUT</b>: is a value meant to be typed in written as OUTPUT? Is it input into the right variable and index?</div>
+    <div><span>4</span><b>Calculations</b>: Total ← Total + Value, not + 1 or Counter + … ; DIV gives whole minutes, MOD gives the remainder in seconds; average = Total / Count.</div>
+    <div><span>5</span><b>Loops and conditions</b>: right bounds, <code>&lt;&gt;</code> vs <code>=</code>, AND vs OR, &lt; vs &gt;, IF vs CASE, statements in the right place.</div>
+    <div><span>6</span><b>Variables and indexes</b>: the loop counter used as the index (Counter, not Index or 1); outputs use the right variable.</div>
+  </div>
+  <div class="task"><b>How to get the mark:</b> write the <b>line number</b> and the <b>whole corrected statement</b>, e.g. <code>Line 09: Total ← 0</code>. "Line 9 is wrong" or "change the 100" may not get the mark.</div>
+  <h3>Worked example: find the lowest of 10 numbers</h3>
+  <p>This algorithm should input 10 numbers and output the lowest. It has <b>three</b> errors. Try to find them before you reveal each one.</p>
+  <pre class="code" id="weCode"></pre>
+  <div class="row"><button class="btn ghost" id="weNext">Reveal error 1</button></div>
+  <div class="reveal-step" data-s="0"><div class="fb show ok"><b>Line 03</b>: <code>Lowest ← 0</code>. To find the lowest, start with a very high value, or every number is bigger than 0 and nothing is ever lower. <b>Correction:</b> <code>Lowest ← 9999</code></div></div>
+  <div class="reveal-step" data-s="1"><div class="fb show ok"><b>Line 06</b>: <code>&gt;</code> finds a <i>bigger</i> number. <b>Correction:</b> <code>IF Nums[Count] &lt; Lowest</code></div></div>
+  <div class="reveal-step" data-s="2"><div class="fb show ok"><b>Line 08</b>: stores the position (Count) instead of the value. <b>Correction:</b> <code>Lowest ← Nums[Count]</code></div></div>
+  <p class="small">Now fix it in the editor. It should output <code>Lowest: 3</code> for the test inputs.</p>
+  <div id="weRun"></div>
+</section>
+
+<section class="card" id="s3" data-title="Bug hunt">
+  <div class="sec-head"><div class="num">3</div><h2>Activity A: Bug hunt</h2><span class="time">6 min</span></div>
+  <p class="lead">This algorithm stores 7 daily temperatures. It should count the days <b>above 30</b> and find the <b>highest</b> temperature: <code>Hot days: 3</code>, then <code>Highest: 35.5</code>. It has <b>three</b> errors. Click the lines, then fix and run the code. The error message is a clue.</p>
+  <div id="bugHost"></div><h3>Fix it</h3><div id="fixHost"></div>
+</section>
+
+<section class="card" id="s4" data-title="Score it">
+  <div class="sec-head"><div class="num">4</div><h2>Activity B: Would it get the mark?</h2><span class="time">4 min</span></div>
+  <p class="lead">These are students' answers for the worked example in section 2 (lowest of 10 numbers). Decide whether each answer gets the mark.</p>
+  <div id="judgeHost"></div><div class="fb" id="judgeFb"></div>
+</section>
+
+<section class="card" id="s5" data-title="Exam Qs">
+  <div class="sec-head"><div class="num">5</div><h2>Exam questions</h2><span class="time">34 min · 35 marks</span></div>
+  <p class="lead">Exam conditions. For each error, type the line number and the <b>whole corrected statement</b>, then mark your answers. Each correct line with a correct correction scores 1 mark. <b>▶ Run with my accepted fixes</b> runs the code using only the errors you got right, on the examiner's test data, so you can see if anything is still wrong.</p>
+  <div class="marktable"><b>Your marks</b><table><thead><tr><th>Question</th><th>Max</th><th>You</th></tr></thead><tbody id="mt"></tbody></table></div>
+  <div id="exam"></div>
+</section>
+
+<section class="card" id="s6" data-title="More practice">
+  <div class="sec-head"><div class="num">6</div><h2>More practice: the question bank</h2><span class="time">Extension / homework · 23 marks</span></div>
+  <p class="lead">Six more find-and-fix questions in exam style, covering topics from earlier lessons: bubble sort, string handling, functions with CASE, 2D arrays, DIV/MOD and linear search. Each one is tested on several sets of examiner data.</p>
+  <div class="marktable"><b>Question bank marks</b><table><thead><tr><th>Question</th><th>Max</th><th>You</th></tr></thead><tbody id="mt2"></tbody></table></div>
+  <div id="bank"></div>
+</section>
+
+<section class="card" id="s7" data-title="Exit">
+  <div class="sec-head"><div class="num">7</div><h2>Exit ticket and reflect</h2><span class="time">5 min</span></div>
+  <div id="quiz"></div><div class="row"><button class="btn" id="quizSubmit">Check my answers</button></div><div class="fb" id="quizFb"></div>
+  <h3>How confident are you?</h3><div id="lights"></div>
+  <p style="margin-top:12px"><b>One thing I still find tricky:</b></p><textarea class="note" id="reflectNote" placeholder="e.g. when to use DIV and when to use MOD…"></textarea>
+  <div class="row"><button class="btn" id="copySummary">Copy my lesson summary for my teacher</button></div><div class="fb" id="sumFb"></div>
+</section>
+</main>
+<script>
+
+
+/* ================= Cambridge 0478 pseudocode interpreter (with subroutines + test inputs) ================= */
+const BUILTINS = {
+  ROUND:(x,n)=>{n=n||0;const f=Math.pow(10,n);return Math.round(x*f)/f;},
+  LENGTH:s=>String(s).length, UCASE:s=>String(s).toUpperCase(), LCASE:s=>String(s).toLowerCase(),
+  SUBSTRING:(s,a,l)=>String(s).substr(a-1,l), INT:x=>Math.trunc(x), RANDOM:()=>Math.random(),
+  DIV:(a,b)=>{__num('DIV',a,b);return Math.trunc(a/b);}, MOD:(a,b)=>{__num('MOD',a,b);return a%b;},
+  __int:(n,v)=>{if(typeof v==='number'&&Number.isNaN(v))throw new Error(n+' was given no value: a variable in the calculation has no value yet (was it INPUT?).');
+    if(typeof v==='number'&&!Number.isInteger(v))throw new Error('Type error: '+n+' is declared as INTEGER but was given '+(+v.toFixed(4))+'. Should it be REAL?');return v;}
+};
+function __num(f,a,b){[a,b].forEach(x=>{if(typeof x==='string')throw new Error('Type error: '+f+' needs numbers, but was given the STRING "'+x+'". Check the variable is declared as INTEGER.');});}
+function transpile(src){
+  const vars=new Set(), types={}, body=[], warnings=[], localsOf={};
+  const lines=src.replace(/\r/g,'').split('\n');
+  // pre-scan for subroutine names
+  const procs=new Set(), funcs=new Set();
+  lines.forEach(l=>{const t=l.replace(/\/\/.*$/,'').trim();let m;
+    if(m=t.match(/^PROCEDURE\s+(\w+)/i)) procs.add(m[1]);
+    if(m=t.match(/^FUNCTION\s+(\w+)/i)) funcs.add(m[1]);});
+  let cur=null;   // current subroutine {name,kind,local:Set,line}
+  const caseStack=[];
+  const isLocal=v=>cur&&cur.local.has(v);
+  const addVar=v=>{ if(!isLocal(v)) vars.add(v); };
+  lines.forEach((raw,n)=>{
+    const strs=[];
+    let line=raw.replace(/"[^"]*"|'[^']*'/g,m=>{strs.push(m);return '§'+(strs.length-1)+'§';});
+    line=line.replace(/\/\/.*$/,'').trim();
+    if(!line) return;
+    const L='Line '+(n+1)+': ';
+    if(/^(try|except)\b/.test(line)) throw new Error(L+'try/except is Python. In 0478, check each character with SUBSTRING instead.');
+    if(/\.\s*(strip|isdigit|isnumeric|isalpha|upper|lower|append)\s*\(/.test(line)) throw new Error(L+'that is a Python method. Use 0478 functions: LENGTH, SUBSTRING, UCASE, LCASE.');
+    if(/^def\s+\w+/.test(line)) throw new Error(L+'"def" is Python. In 0478 write PROCEDURE Name(...) … ENDPROCEDURE, or FUNCTION Name(...) RETURNS type … ENDFUNCTION.');
+    if(/^(for|if|while|elif|else)\b.*:\s*$/.test(line) || /^print\s*\(/.test(line))
+      throw new Error(L+'this looks like Python. Write it in 0478 pseudocode (e.g. FOR … NEXT, IF … THEN … ENDIF, OUTPUT).');
+    if(/==/.test(line)) warnings.push(L+'Paper 2 uses = for comparison, not ==.');
+    const restore=s=>s.replace(/§(\d+)§/g,(_,i)=>strs[+i]);
+    const idx=s=>s.replace(/\[([^\[\]]+?),([^\[\]]+?)\]/g,'[$1][$2]');
+    const E=e=>{
+      procs.forEach(p=>{ if(new RegExp('\\b'+p+'\\b').test(e)) throw new Error(L+p+' is a PROCEDURE, so it does not return a value. Run it on its own line with CALL '+p+'(…). Only a FUNCTION can be used in an expression.'); });
+      if(/\bCALL\b/i.test(e)) throw new Error(L+'CALL can only start a line, to run a procedure. To use a function\'s value write e.g. Result ← Name(…).');
+      e=idx(e);
+      e=e.replace(/&/g,' +""+ ');
+      e=e.replace(/<>/g,' != ').replace(/([^<>!=])=(?!=)/g,'$1 == ');
+      e=e.replace(/\bAND\b/g,' && ').replace(/\bOR\b/g,' || ').replace(/\bNOT\b/g,' !')
+         .replace(/\bTRUE\b/g,'true').replace(/\bFALSE\b/g,'false');
+      const term='([\\w.]+(?:\\[[^\\]]*\\])*|\\([^()]*\\))';
+      e=e.replace(new RegExp(term+'\\s+DIV\\s+'+term,'g'),'DIV($1,$2)')
+         .replace(new RegExp(term+'\\s+MOD\\s+'+term,'g'),'MOD($1,$2)');
+      return e;
+    };
+    const params=(ps,kind,name)=>{
+      ps=(ps||'').trim(); if(!ps) return [];
+      return ps.split(',').map(p=>{p=p.trim().replace(/^(BYVAL|BYREF)\s+/i,'');
+        const mm=p.match(/^(\w+)\s*:\s*(\w+)$/);
+        if(!mm){ if(/^\w+$/.test(p)){ warnings.push(L+'parameter "'+p+'" has no data type. Cambridge expects e.g. '+p+' : STRING.'); return [p,'']; }
+          throw new Error(L+'I can\'t read the parameter "'+p+'". Write it as Name : TYPE, e.g. Age : INTEGER.'); }
+        return [mm[1],mm[2].toUpperCase()];});
+    };
+    let pre='';
+    if(caseStack.length&&!/^(ENDCASE\b|CASE\s+OF\b|DECLARE\b|CONSTANT\b)/i.test(line)){
+      const cm=line.match(/^(OTHERWISE|[^:←]+?)\s*:\s*(.*)$/i);
+      if(cm){ const v=caseStack[caseStack.length-1].v;
+        if(/^OTHERWISE$/i.test(cm[1].trim())){ if(caseStack[caseStack.length-1].other) throw new Error(L+'a CASE can only have one OTHERWISE.'); caseStack[caseStack.length-1].other=true; pre='}else{'; }
+        else { if(caseStack[caseStack.length-1].other) throw new Error(L+'OTHERWISE must be the last option in a CASE.');
+          pre='}else if('+cm[1].split(',').map(x=>{const r=x.trim().match(/^(.+?)\s+TO\s+(.+)$/i);return r?`(${v}>=(${E(r[1])})&&${v}<=(${E(r[2])}))`:`${v}==(${E(x.trim())})`;}).join('||')+'){'; }
+        line=cm[2].trim();
+        if(!line){ body.push(restore(pre)); return; } }
+      else if(!caseStack[caseStack.length-1].seen) throw new Error(L+'inside CASE OF, each option must start with a value and a colon, e.g.  1 : OUTPUT "Monday"');
+      caseStack[caseStack.length-1].seen=true;
+    }
+    let m, js;
+    if(m=line.match(/^CASE\s+OF\s+(.+)$/i)){ const v='__c'+n; vars.add(v); caseStack.push({v,other:false,seen:false}); js=v+'=('+E(m[1])+');if(false){'; }
+    else if(/^ENDCASE$/i.test(line)){ if(!caseStack.length) throw new Error(L+'ENDCASE without a matching CASE OF.'); caseStack.pop(); js='}'; }
+    else if(/^CASE\b/i.test(line)) throw new Error(L+'write it as CASE OF Variable (Cambridge 0478 needs the word OF).');
+    else if(m=line.match(/^PROCEDURE\s+(\w+)\s*(?:\((.*)\))?\s*(.*)$/i)){
+      if(cur) throw new Error(L+'a new PROCEDURE starts before '+cur.kind+' '+cur.name+' has ended. Close it with END'+cur.kind+' first.');
+      if(/RETURNS/i.test(m[3])) throw new Error(L+'a PROCEDURE does not return a value, so it has no RETURNS. Use FUNCTION '+m[1]+'(…) RETURNS type if it must give back a value.');
+      const ps=params(m[2],'PROCEDURE',m[1]);
+      cur={name:m[1],kind:'PROCEDURE',local:new Set(ps.map(p=>p[0])),line:n+1}; localsOf[m[1]]=cur.local;
+      ps.forEach(p=>types[m[1]+'.'+p[0]]=p[1]);
+      js=`function ${m[1]}(${ps.map(p=>p[0]).join(',')}){if(arguments.length!==${ps.length})throw new Error('CALL ${m[1]} must give ${ps.length} argument${ps.length===1?'':'s'} (the procedure has ${ps.length} parameter${ps.length===1?'':'s'}) but it was given '+arguments.length+'.');`;
+    }
+    else if(m=line.match(/^FUNCTION\s+(\w+)\s*(?:\((.*)\))?\s*(.*)$/i)){
+      if(cur) throw new Error(L+'a new FUNCTION starts before '+cur.kind+' '+cur.name+' has ended. Close it with END'+cur.kind+' first.');
+      const rt=(m[3].match(/^RETURNS\s+(\w+)$/i)||[])[1];
+      if(!rt) throw new Error(L+'a FUNCTION header must state the type it returns, e.g. FUNCTION '+m[1]+'(…) RETURNS INTEGER.');
+      const ps=params(m[2],'FUNCTION',m[1]);
+      cur={name:m[1],kind:'FUNCTION',local:new Set(ps.map(p=>p[0])),line:n+1,rt:rt.toUpperCase()}; localsOf[m[1]]=cur.local;
+      js=`function ${m[1]}(${ps.map(p=>p[0]).join(',')}){if(arguments.length!==${ps.length})throw new Error('${m[1]} must be given ${ps.length} argument${ps.length===1?'':'s'} (the function has ${ps.length} parameter${ps.length===1?'':'s'}) but it was given '+arguments.length+'.');`;
+    }
+    else if(/^ENDPROCEDURE$/i.test(line)){ if(!cur||cur.kind!=='PROCEDURE') throw new Error(L+'ENDPROCEDURE without a matching PROCEDURE'+(cur?' (you are inside FUNCTION '+cur.name+': use ENDFUNCTION)':'')+'.'); cur=null; js='}'; }
+    else if(/^ENDFUNCTION$/i.test(line)){ if(!cur||cur.kind!=='FUNCTION') throw new Error(L+'ENDFUNCTION without a matching FUNCTION'+(cur?' (you are inside PROCEDURE '+cur.name+': use ENDPROCEDURE)':'')+'.');
+      js=`throw new Error('FUNCTION ${cur.name} reached ENDFUNCTION without a RETURN. A function must RETURN a value.');}`; cur=null; }
+    else if(m=line.match(/^RETURN\b\s*(.*)$/i)){
+      if(!cur) throw new Error(L+'RETURN can only be used inside a FUNCTION.');
+      if(cur.kind==='PROCEDURE') throw new Error(L+'RETURN is used inside PROCEDURE '+cur.name+'. Procedures don\'t return values. Use OUTPUT, or make it a FUNCTION … RETURNS type.');
+      if(!m[1]) throw new Error(L+'RETURN needs a value, e.g. RETURN Total.');
+      js='return ('+E(m[1])+');';
+    }
+    else if(m=line.match(/^CALL\s+(\w+)\s*(?:\((.*)\))?\s*$/i)){
+      if(funcs.has(m[1])) throw new Error(L+m[1]+' is a FUNCTION, so don\'t use CALL. Use its value: Result ← '+m[1]+'(…), or OUTPUT '+m[1]+'(…).');
+      if(!procs.has(m[1])) throw new Error(L+'there is no PROCEDURE called '+m[1]+' (check the spelling and capital letters).');
+      js=m[1]+'('+(m[2]?E(m[2]):'')+');';
+    }
+    else if(m=line.match(/^DECLARE\s+(.+?)\s*:\s*(.+)$/i)){
+      const isArr=/^ARRAY/i.test(m[2]); const dims=(m[2].match(/\[(.*?)\]/)||['',''])[1];
+      const ty=(m[2].match(/(INTEGER|REAL|STRING|CHAR|BOOLEAN|DATE)\s*$/i)||['',''])[1].toUpperCase();
+      const bnds=isArr?dims.split(',').map(d=>d.split(':').map(x=>'('+E(x.trim())+')')):null;
+      js=m[1].split(',').map(s=>s.trim()).map(nm=>{types[nm]=ty;
+        const init=isArr?'__arr("'+nm+'",['+bnds[0].join(',')+']'+(bnds[1]?',['+bnds[1].join(',')+']':'')+')':'undefined';
+        if(cur){cur.local.add(nm);return 'var '+nm+'='+init+';';}
+        vars.add(nm);return nm+'='+init+';';}).join('');
+    } else if(m=line.match(/^CONSTANT\s+(\w+)\s*(?:←|<-|=)\s*(.+)$/i)){ addVar(m[1]); js=m[1]+'='+E(m[2])+';'; }
+    else if(m=line.match(/^FOR\s+(\w+)\s*(?:←|<-)\s*(.+?)\s+TO\s+(.+?)(?:\s+STEP\s+(.+))?$/i)){
+      const v=m[1]; addVar(v); vars.add('__s'+n); vars.add('__e'+n);
+      js=`for(${v}=(${E(m[2])}),__s${n}=(${m[4]?E(m[4]):1}),__e${n}=(${E(m[3])});__s${n}>0?${v}<=__e${n}:${v}>=__e${n};${v}+=__s${n}){__g();`;
+    }
+    else if(/^NEXT\b/i.test(line)) js='}';
+    else if(m=line.match(/^IF\s+(.+?)(?:\s+THEN)?$/i)) js='if('+E(m[1])+'){';
+    else if(/^THEN$/i.test(line)) js='';
+    else if(/^ELSE$/i.test(line)) js='}else{';
+    else if(/^ENDIF$/i.test(line)) js='}';
+    else if(m=line.match(/^WHILE\s+(.+?)(?:\s+DO)?$/i)) js='while('+E(m[1])+'){__g();';
+    else if(/^ENDWHILE$/i.test(line)) js='}';
+    else if(/^REPEAT$/i.test(line)) js='do{__g();';
+    else if(m=line.match(/^UNTIL\s+(.+)$/i)) js='}while(!('+E(m[1])+'));';
+    else if(m=line.match(/^(?:OUTPUT|PRINT)\s+(.+)$/i)) js='__out('+E(m[1])+');';
+    else if(m=line.match(/^INPUT\s+(.+)$/i)){ const t=idx(m[1].trim()); const base=t.split('[')[0]; if(/^\w+$/.test(t)) addVar(t);
+      js=t+'=__in("'+t+'","'+(types[base]||'')+'");'; }
+    else if(m=line.match(/^(.+?)\s*(?:←|<-)\s*(.+)$/)){ const t=idx(m[1].trim()); let pre='';
+      if(procs.has(t)||funcs.has(t)) throw new Error(L+t+' is a subroutine name, so it can\'t be assigned a value'+(funcs.has(t)?'. Inside a function use RETURN to give back a value.':'.'));
+      if(/^\w+$/.test(t)) addVar(t);
+      else { const b=(t.match(/^(\w+)\[/)||[])[1]; if(b&&!vars.has(b)&&!isLocal(b)){ vars.add(b); pre='if(typeof '+b+'!=="object"||'+b+'===null)'+b+'={};'; } }
+      js=pre+t+'='+((/^\w+$/.test(t)&&types[t]==='INTEGER')?'__int("'+t+'",'+E(m[2])+')':E(m[2]))+';'; }
+    else if(m=line.match(/^(\w+)\s*\(.*\)$/)){
+      const shown=restore(line);
+      if(procs.has(m[1])) throw new Error(L+'to run the procedure '+m[1]+' write CALL '+shown+'.');
+      if(funcs.has(m[1])) throw new Error(L+m[1]+' is a FUNCTION. Its returned value must be used, e.g. Result ← '+shown+' or OUTPUT '+shown+'.');
+      throw new Error(L+'I don\'t understand "'+raw.trim()+'"');
+    }
+    else throw new Error(L+'I don\'t understand "'+raw.trim()+'"');
+    body.push(restore(pre+js));
+  });
+  if(caseStack.length) throw new Error('A CASE OF has no ENDCASE.');
+  if(cur) throw new Error(cur.kind+' '+cur.name+' (line '+cur.line+') has no END'+cur.kind+'.');
+  return {code:(vars.size?'var '+[...vars].join(',')+';':'')+body.join('\n'), warnings, localsOf, procs, funcs};
+}
+function runPseudo(src, inputs){
+  const out=[], queue=(inputs||[]).slice(); let t;
+  try{ t=transpile(src); }catch(e){ return {ok:false,out:'',err:e.message,warnings:[],left:queue.length}; }
+  const fmt=v=>v===true?'TRUE':v===false?'FALSE':v===undefined?'(no value)':String(v);
+  const __out=(...a)=>out.push(a.map(fmt).join(''));
+  const __in=(name,type)=>{
+    if(!queue.length) throw new Error('INPUT '+name+' ran but there are no more test inputs — add another line to the Test inputs box.');
+    const v=queue.shift(); out.push('> '+(v===''?'(blank)':v));
+    if(type==='INTEGER'){ if(!/^\s*-?\d+\s*$/.test(v)) throw new Error('Type error: "'+v+'" is not an INTEGER.'); return parseInt(v,10); }
+    if(type==='REAL'){ if(v.trim()===''||isNaN(v)) throw new Error('Type error: "'+v+'" is not a REAL number.'); return Number(v); }
+    if(type==='STRING'||type==='CHAR') return v;
+    return (v.trim()!==''&&!isNaN(v))?Number(v):v;
+  };
+  const __arr=(name,b1,b2)=>{
+    const chk=(k,b,label)=>{if(typeof k==='string'&&/^-?\d+(\.\d+)?$/.test(k)){const n=+k;if(n<b[0]||n>b[1]||n%1!==0)throw new Error('Index '+n+' is outside the bounds of '+label+' ['+b[0]+':'+b[1]+'].');}};
+    const mk=(b,inner,label)=>new Proxy({},{get(o,k){chk(k,b,label);if(inner&&typeof k==='string'&&!(k in o)&&/^-?\d/.test(k))o[k]=inner(+k);return o[k];},set(o,k,v){chk(k,b,label);o[k]=v;return true;}});
+    return b2?mk(b1,r=>mk(b2,null,name+'['+r+', …]'),name):mk(b1,null,name);};
+  const __arr2=()=>new Proxy({},{get:(o,k)=>(k in o)?o[k]:(o[k]={})});
+  let c=0; const __g=()=>{ if(++c>200000) throw new Error('Your loop ran more than 200,000 times — check the loop condition.'); };
+  try{
+    const names=Object.keys(BUILTINS);
+    new Function('__out','__in','__arr2','__arr','__g',...names,t.code)(__out,__in,__arr2,__arr,__g,...names.map(k=>BUILTINS[k]));
+  }catch(e){
+    let msg=e.message;
+    if(e instanceof SyntaxError) msg='Structure error — check every FOR has a NEXT, every IF has an ENDIF, every REPEAT has an UNTIL, every WHILE has an ENDWHILE, and every PROCEDURE/FUNCTION has its END, and every CASE OF has its ENDCASE.';
+    else if(e instanceof RangeError) msg='The program called a subroutine over and over without stopping. Does a subroutine CALL itself?';
+    else if(e instanceof TypeError&&/undefined|null/.test(msg)) msg='An array was used before it was declared, or an index is outside its bounds.';
+    else if(e instanceof ReferenceError){ const v=e.message.replace(' is not defined','');
+      const owner=Object.keys(t.localsOf).find(k=>t.localsOf[k].has(v));
+      msg=owner?`${v} is a LOCAL variable of ${owner}: it only exists inside that subroutine, so it can't be used here. Return it from a FUNCTION, or make it a global variable.`
+               :'A variable or function is used before it exists: '+v+' (check spelling and capital letters).'; }
+    return {ok:false,out:out.join('\n'),err:msg,warnings:t.warnings,left:queue.length};
+  }
+  const o=out.join('\n');
+  if(/NaN|\(no value\)/.test(o)) t.warnings.push('A variable was used before it was given a value — did you forget to initialise it?');
+  return {ok:true,out:o,err:null,warnings:t.warnings,left:queue.length};
+}
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function fb(el,type,html){el.className='fb show '+type; el.innerHTML=html;}
+const store={get(k,d){try{const v=localStorage.getItem('er0478_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('er0478_'+k,JSON.stringify(v));}catch(e){}}};
+const norm=s=>String(s).trim().split('\n').map(x=>x.trim()).join('\n');
+function tabKey(e){
+  if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;
+    t.value=t.value.slice(0,s)+'   '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+3;}
+}
+function makeRunner(host,{start,expect,onRun,key,inputs}){
+  const hasIn=inputs!==undefined;
+  host.innerHTML=`<div class="${hasIn?'rgrid':''}"><textarea class="code" spellcheck="false"></textarea>
+    ${hasIn?'<div><div class="small" style="margin-bottom:4px"><b>Test inputs</b> (one per line)</div><textarea class="inputs" spellcheck="false"></textarea></div>':''}</div>
+    <div class="row"><button class="btn run">▶ Run</button><button class="btn ghost reset">Reset</button>
+    ${expect!==undefined?`<span class="small">Expected output: <code>${esc(expect).replace(/\n/g,' ↵ ')}</code></span>`:''}</div>
+    <pre class="out">Output appears here</pre><div class="fb"></div>`;
+  const ta=host.querySelector('textarea.code'), it=host.querySelector('textarea.inputs'), out=host.querySelector('.out'), f=host.querySelector('.fb');
+  ta.value=key?store.get('code_'+key,start):start;
+  if(it) it.value=inputs;
+  ta.addEventListener('keydown',tabKey);
+  ta.addEventListener('input',()=>key&&store.set('code_'+key,ta.value));
+  host.querySelector('.reset').onclick=()=>{ta.value=start;if(it)it.value=inputs;key&&store.set('code_'+key,start);out.textContent='Output appears here';f.className='fb';};
+  host.querySelector('.run').onclick=()=>{
+    const ins=it&&it.value.length?it.value.replace(/\r/g,'').split('\n'):[];
+    const r=runPseudo(ta.value,ins);
+    out.textContent=((r.out||'')+(r.err?'\n⚠ '+r.err:'')).trim() || '(no output — did you forget OUTPUT?)';
+    const correct=r.ok && expect!==undefined && norm(r.out.split('\n').filter(l=>!l.startsWith('> ')).join('\n'))===norm(expect);
+    const w=r.warnings.length?'<br>'+r.warnings.map(esc).join('<br>'):'';
+    if(!r.ok) fb(f,'bad','✗ Your code did not run, so it would score 0. '+esc(r.err)+w);
+    else if(expect===undefined) w?fb(f,'warn',w.slice(4)):(f.className='fb');
+    else if(correct) fb(f,'ok','✓ Runs and gives the correct output.'+w);
+    else fb(f,'warn','Runs, but the output doesn\'t match the expected output yet.'+w);
+    onRun&&onRun(r,correct,ta.value,ins);
+  };
+}
+
+
+
+
+
+
+
+
+
+
+/* ================= Progress nav ================= */
+const sections=[...document.querySelectorAll('section.card')];
+const done=store.get('done',{});
+function drawNav(){$('#stepNav').innerHTML=sections.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${s.dataset.title}</a>`).join('');}
+function markDone(id){done[id]=true;store.set('done',done);drawNav();}
+drawNav();
+
+/* ================= Widgets ================= */
+function tabbed(tabsSel,hostSel,examples,onAll){
+  const ran=new Set();
+  const show=name=>{document.querySelectorAll(tabsSel+' button').forEach(b=>b.classList.toggle('on',b.textContent===name));
+    makeRunner($(hostSel),{start:examples[name].code,inputs:examples[name].inputs,onRun:()=>{ran.add(name);if(ran.size>=Object.keys(examples).length&&onAll)onAll();}});};
+  $(tabsSel).innerHTML=Object.keys(examples).map(k=>`<button>${k}</button>`).join('');
+  document.querySelectorAll(tabsSel+' button').forEach(b=>b.onclick=()=>show(b.textContent));
+  show(Object.keys(examples)[0]);
+}
+/* trace table with typed cells: rows = [[...answers]], headers */
+function traceTable(host,{headers,rows,key,extra}){
+  const sv=store.get('tr_'+key,{});
+  $(host).innerHTML=`<div class="scroll"><table><thead><tr><th>Pass</th>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,ri)=>`<tr><td>${ri+1}</td>${r.map((_,ci)=>`<td><input class="cell tc" data-k="${ri}_${ci}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`+
+    (extra||[]).map((e,i)=>`<div class="row"><label>${e[0]} <input class="cell tcx" data-x="${i}" style="width:${e[2]||120}px"></label></div>`).join('');
+  const all=[...document.querySelectorAll(host+' input')];
+  all.forEach(el=>{const k=el.dataset.k??('x'+el.dataset.x);el.value=sv[k]||'';el.oninput=()=>{sv[k]=el.value;store.set('tr_'+key,sv);};});
+  const nz=v=>String(v).trim().replace(/^["']|["']$/g,'').toLowerCase().replace(/\s+/g,' ');
+  return {check(){let ok=0,tot=0;
+    document.querySelectorAll(host+' input.tc').forEach(el=>{const [r,c]=el.dataset.k.split('_').map(Number);tot++;const y=nz(el.value)===nz(rows[r][c]);ok+=y;el.className='cell tc '+(y?'right':'wrong');});
+    document.querySelectorAll(host+' input.tcx').forEach(el=>{const e=extra[+el.dataset.x];tot++;const y=[].concat(e[1]).some(a=>nz(el.value)===nz(a));ok+=y;el.className='cell tcx '+(y?'right':'wrong');});
+    return {ok,tot};}};
+}
+function bugHunt({host,src,bugs,alias,why,fixHost,expect,key,doneId}){
+  const sel=new Set();alias=alias||{};
+  $(host).innerHTML=`<div class="bugcode">${src.split('\n').map((l,i)=>`<div class="bl" data-n="${i+1}"><span class="ln">${i+1}</span>${esc(l)}</div>`).join('')}</div>
+    <div class="row"><button class="btn bchk">Check my ${bugs.length} lines</button><span class="small bcnt">0 selected</span></div><div class="fb" data-bfb></div>`;
+  const box=$(host);
+  box.querySelectorAll('.bl').forEach(el=>el.onclick=()=>{const n=+el.dataset.n;sel.has(n)?sel.delete(n):sel.add(n);el.className='bl'+(sel.has(n)?' sel':'');box.querySelector('.bcnt').textContent=sel.size+' selected';});
+  box.querySelector('.bchk').onclick=()=>{
+    if(sel.size!==bugs.length) return fb(box.querySelector('[data-bfb]'),'warn',`Select exactly ${bugs.length} lines.`);
+    const canon=n=>alias[n]||n, hits=new Set([...sel].map(canon).filter(n=>bugs.includes(n)));
+    const isBug=n=>bugs.includes(canon(n));
+    box.querySelectorAll('.bl').forEach(el=>{const n=+el.dataset.n;el.className='bl'+(sel.has(n)?(isBug(n)?' hit':' miss'):(isBug(n)&&!hits.has(canon(n))?' missed':''));});
+    fb(box.querySelector('[data-bfb]'),hits.size===bugs.length?'ok':'warn',`${hits.size}/${bugs.length} bugs found.<br>`+(hits.size===bugs.length?bugs.map(n=>why[n]).join('<br>'):'Dashed outlines show bugs you missed. Run the code below: the error message is a clue.'));
+  };
+  makeRunner($(fixHost),{start:src,expect,key,onRun:(r,ok)=>ok&&doneId&&markDone(doneId)});
+}
+
+/* ================= Exam-question engine ================= */
+const after=c=>c.split('// Your code below')[1]??c;
+const TL=r=>r.out.split('\n').filter(l=>l.startsWith('#T|')).map(l=>l.slice(3));
+const ML=r=>r.out.split('\n').filter(l=>!l.startsWith('#T|')&&!l.startsWith('> ')&&l.trim());
+const lastMsg=r=>{const m=ML(r);return m[m.length-1]||'';};
+const hasNum=(l,n)=>new RegExp('(^|[^\\d.])'+String(n).replace('.','\\.')+'(?![\\d])').test(l);
+const numsIn=lines=>{const a=[];lines.forEach(l=>(l.match(/-?\d+(\.\d+)?/g)||[]).forEach(x=>a.push(+x)));return a;};
+const inOrder=(lines,nums)=>{let k=0;for(const x of numsIn(lines)){if(k<nums.length&&x===nums[k])k++;}return k===nums.length;};
+const afterInputs=r=>{const L=r.out.split('\n');let li=-1;L.forEach((l,i)=>{if(l.startsWith('> '))li=i;});return L.slice(li+1).filter(l=>l.trim()&&!l.startsWith('#T|'));};
+const loops=c=>(after(c).match(/^\s*(FOR|WHILE|REPEAT)\b/gim)||[]).length;
+const adj=(a,op)=>new RegExp(a+'\\[\\s*(\\w+)\\s*\\]\\s*'+op+'\\s*'+a+'\\[\\s*\\1\\s*\\+\\s*1\\s*\\]|'+a+'\\[\\s*(\\w+)\\s*\\+\\s*1\\s*\\]\\s*'+(op==='>'?'<':'>')+'\\s*'+a+'\\[\\s*\\2\\s*\\]');
+const tempSwap=a=>new RegExp('(\\w+)\\s*(←|<-)\\s*'+a+'\\[\\s*\\w+\\s*(\\+\\s*1\\s*)?\\][\\s\\S]*?'+a+'\\[[^\\]]+\\]\\s*(←|<-)\\s*\\1\\b');
+const flagInside=c=>{const a=after(c),rp=a.search(/^\s*(REPEAT|WHILE)\b/im),f=a.search(/Swap\w*\s*(←|<-)\s*FALSE/i);return rp>=0&&f>rp;};
+const passesOK=c=>(flagInside(c)&&/Swap\w*\s*(←|<-)\s*TRUE/i.test(c))||(after(c).match(/^\s*FOR\b/gim)||[]).length>=2;
+const notFound=r=>/not\s*(been\s*)?found|not in|no booking|isn'?t (in|there)|does not exist|doesn'?t exist|none/i.test(lastMsg(r));
+const foundAt=n=>r=>{const l=lastMsg(r);return hasNum(l,n)&&!/not|none/i.test(l)&&!ML(r).some(x=>/not\s*found/i.test(x));};
+const chScore=store.get('ch',{});
+function examQ(host,c){
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="ch${c.id}">
+  <div class="row" style="margin:0"><h3>${c.title}</h3><span class="badge">${c.marks} mark${c.marks>1?'s':''}</span></div>
+  <div class="q" style="border-color:var(--brand)">${c.q}</div>
+  <div class="${c.inputs!==undefined?'rgrid':''}"><textarea class="code" spellcheck="false" style="min-height:${c.h||230}px"></textarea>
+   ${c.inputs!==undefined?'<div><div class="small" style="margin-bottom:4px"><b>Test inputs</b> (one per line)</div><textarea class="inputs" spellcheck="false"></textarea></div>':''}</div>
+  <div class="row"><button class="btn ghost run">▶ Run</button><button class="btn mark">✓ Mark my answer</button><button class="btn ghost reset">Reset</button></div>
+  <pre class="out">Output appears here</pre><div class="fb"></div>
+  <b>Examiner tests</b><ul class="checks tests">${c.tests.map((t,j)=>`<li data-t="${j}">${t.d}</li>`).join('')}</ul>
+  <b>Mark points</b> <span class="small">(1 mark each, max ${c.marks})</span><ul class="checks pts">${c.points.map((p,j)=>`<li data-k="${j}">${p[0]}</li>`).join('')}</ul>
+  <div class="row"><button class="btn ghost showModel" disabled>Show model answer</button><span class="small">unlocks after you mark your answer</span></div>
+  <div class="model"><pre class="code">${esc(c.model)}</pre>${c.tip?`<div class="task">${c.tip}</div>`:''}</div></div>`);
+  const box=document.getElementById('ch'+c.id), ta=box.querySelector('textarea.code'), it=box.querySelector('textarea.inputs'),
+        out=box.querySelector('.out'), f=box.querySelector('.fb'), btn=box.querySelector('.showModel');
+  ta.value=store.get('code_'+c.id,c.start); if(it) it.value=c.inputs;
+  ta.addEventListener('keydown',tabKey); ta.addEventListener('input',()=>store.set('code_'+c.id,ta.value));
+  box.querySelector('.reset').onclick=()=>{ta.value=c.start;if(it)it.value=c.inputs;store.set('code_'+c.id,c.start);out.textContent='Output appears here';f.className='fb';box.querySelectorAll('.checks li').forEach(l=>l.className='');};
+  box.querySelector('.run').onclick=()=>{const r=runPseudo(ta.value,it&&it.value.length?it.value.replace(/\r/g,'').split('\n'):[]);
+    out.textContent=((r.out||'')+(r.err?'\n⚠ '+r.err:'')).trim()||'(no output — did you forget OUTPUT?)';
+    if(!r.ok) fb(f,'bad','✗ Your code did not run. '+esc(r.err)); else f.className='fb';};
+  box.querySelector('.mark').onclick=()=>{
+    btn.disabled=false;
+    const blank=ta.value.trim()===c.start.trim();
+    const res=c.tests.map(t=>{const r=runPseudo(ta.value+(t.h?'\n'+t.h:''),t.in||[]);return {r,ok:!blank&&r.ok&&(t.h||r.left===0)&&t.ok(r)};});
+    const R=res.map(x=>x.ok);
+    res.forEach((x,j)=>box.querySelector(`[data-t="${j}"]`).className=x.ok?'y':'n');
+    const pts=c.points.map(p=>{try{return !blank&&!!p[1](ta.value,R,res);}catch(e){return false;}});
+    pts.forEach((y,j)=>box.querySelector(`[data-k="${j}"]`).className=y?'y':'n');
+    const sc=Math.min(c.marks,pts.filter(Boolean).length); chScore[c.id]=sc; store.set('ch',chScore);
+    const broken=res.find(x=>!x.r.ok), unused=res.some(x=>x.r.ok&&x.r.left>0);
+    fb(f,sc===c.marks?'ok':'warn',`Score: ${sc}/${c.marks}. Tests passed: ${R.filter(Boolean).length}/${R.length}.`+
+      (blank?'<br>You haven\'t written anything yet.':'')+
+      (broken&&!blank?'<br>⚠ A test did not run: '+esc(broken.r.err):'')+(unused?'<br>Some inputs were left unused: does your program ask for every input?':''));
+    c.after&&c.after();refreshMT&&refreshMT();
+  };
+  btn.onclick=()=>box.querySelector('.model').classList.toggle('show');
+}
+function written(host,{id,q,marks,minWords,points,note}){
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="w${id}">
+    <div class="row" style="margin:0"><h3>${q.title}</h3><span class="badge">${marks} mark${marks>1?'s':''}</span></div>
+    <div class="q" style="border-color:var(--brand)">${q.text}</div>
+    <textarea class="note" style="min-height:110px" placeholder="Write your answer as you would on paper…"></textarea>
+    <div class="row"><button class="btn reveal" disabled>Mark it with the mark scheme</button><span class="small wc"></span></div>
+    <div class="ms"><p><b>Tick each point your answer clearly makes</b> (max ${marks}):</p>${points.map(p=>`<label><input type="checkbox"> ${p}</label>`).join('')}${note?`<p class="small">${note}</p>`:''}<div class="fb"></div></div></div>`);
+  const box=document.getElementById('w'+id), ta=box.querySelector('textarea'), rv=box.querySelector('.reveal'), wc=box.querySelector('.wc'), ms=box.querySelector('.ms');
+  ta.value=store.get('w_'+id,'');
+  const upd=()=>{const n=(ta.value.match(/\S+/g)||[]).length;wc.textContent=n<minWords?`${n} words — write at least ${minWords} first`:`${n} words`;rv.disabled=n<minWords;};
+  ta.oninput=()=>{store.set('w_'+id,ta.value);upd();};upd();
+  rv.onclick=()=>ms.classList.add('show');
+  ms.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const n=Math.min(marks,[...ms.querySelectorAll('input')].filter(x=>x.checked).length);
+    chScore['w'+id]=n;store.set('ch',chScore);fb(ms.querySelector('.fb'),n===marks?'ok':'warn',`You award yourself ${n}/${marks}.`);refreshMT&&refreshMT();});
+}
+let refreshMT=null;
+function markTable(sel,parts){ // parts: [[key,label,max]]
+  refreshMT=()=>{const tot=parts.reduce((s,[k])=>s+(chScore[k]||0),0),max=parts.reduce((s,p)=>s+p[2],0);
+    $(sel).innerHTML=parts.map(([k,l,m])=>{const v=chScore[k];return `<tr class="${v===undefined?'':v>=m?'full':'part'}"><td>${l}</td><td>${m}</td><td>${v??'–'}</td></tr>`;}).join('')+`<tr><td><b>Total</b></td><td><b>${max}</b></td><td><b>${tot}</b></td></tr>`;};
+  refreshMT();
+}
+function quiz(Q,host,btn,fbSel,doneId){
+  $(host).innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}</div>`).join('');
+  $(btn).onclick=()=>{let s=0,a=0;Q.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);if(c)a++;
+    document.querySelectorAll(`input[name=q${i}]`).forEach(r=>r.parentElement.className='opt'+(+r.value===q[2]?' right':(r.checked?' wrong':'')));if(c&&+c.value===q[2])s++;});
+    if(a<Q.length)return fb($(fbSel),'warn',`Answer all ${Q.length} first.`);store.set('quiz',s);fb($(fbSel),s>=Q.length-1?'ok':'warn',`${s}/${Q.length}.`);doneId&&markDone(doneId);};
+}
+function reflect(topics,summaryFn){
+  const conf=store.get('conf',{});
+  $('#lights').innerHTML=topics.map(m=>`<div class="tl"><span>${m}</span><div class="lights" data-m="${m}"><button class="r" data-v="red" aria-label="Not yet"></button><button class="a" data-v="amber" aria-label="Getting there"></button><button class="g" data-v="green" aria-label="Confident"></button></div></div>`).join('')+'<p class="small">🔴 not yet · 🟠 getting there · 🟢 confident</p>';
+  const draw=()=>document.querySelectorAll('.lights').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',conf[g.dataset.m]===b.dataset.v)));
+  document.querySelectorAll('.lights button').forEach(b=>b.onclick=()=>{conf[b.parentElement.dataset.m]=b.dataset.v;store.set('conf',conf);draw();});draw();
+  $('#reflectNote').value=store.get('reflect','');$('#reflectNote').oninput=e=>store.set('reflect',e.target.value);
+  $('#copySummary').onclick=()=>{const txt=summaryFn()+`\nExit ticket: ${store.get('quiz','not done')}\nConfidence: ${topics.map(m=>m+'='+(conf[m]||'-')).join(', ')}\nStill tricky: ${$('#reflectNote').value||'-'}`;
+    const ok=()=>fb($('#sumFb'),'ok','Copied — paste it where your teacher asks.');
+    (navigator.clipboard?navigator.clipboard.writeText(txt).then(ok):Promise.reject()).catch(()=>fb($('#sumFb'),'warn','<pre style="white-space:pre-wrap;margin:0">'+esc(txt)+'</pre>'));};
+}
+$('#themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+
+
+/* ===== 1 Starter ===== */
+const ET=['Data type','Start value','Variable / index','Calculation','INPUT / OUTPUT','Loop / condition'];
+const SC=[
+ ['Stores the names of 30 students','DECLARE Names : ARRAY[1:30] OF INTEGER',0,'Names are text, so the array should be <code>OF STRING</code>.'],
+ ['Adds up 10 prices','Total ← 1',1,'A running total must start at 0: <code>Total ← 0</code>.'],
+ ['Inputs 30 marks into the array','FOR Count ← 1 TO 30\n   INPUT Marks[Index]',2,'The loop counter is Count, so the index must be Count: <code>INPUT Marks[Count]</code>.'],
+ ['Works out the average','Average ← Count / Total',3,'Upside down: <code>Average ← Total / Count</code>.'],
+ ['The user types in a password','OUTPUT Password',4,'The value must be typed in: <code>INPUT Password</code>.'],
+ ['Keeps going until -1 is entered','WHILE Number = -1 DO',5,'The loop must run while the number is <b>not</b> -1: <code>WHILE Number &lt;&gt; -1 DO</code>.'],
+ ['Finds the highest score','Highest ← 9999',1,'If Highest starts at 9999, no score is ever higher. Start low: <code>Highest ← -1</code> (or 0).'],
+ ['Works out the seconds left over from Time (in seconds)','Secs ← DIV(Time, 60)',3,'DIV gives whole minutes. The remainder is <code>Secs ← MOD(Time, 60)</code>.'],
+ ['Counts the marks of 50 or more','IF Mark > 50',5,'50 itself is missed. Use <code>IF Mark &gt;= 50</code>.'],
+ ['Inputs 100 values into Values[1:100]','FOR Count ← 1 TO 99',5,'Only 99 values are input: <code>FOR Count ← 1 TO 100</code>.'],
+ ['Stores an average to 2 decimal places','DECLARE Average : INTEGER',0,'An average can have decimals: <code>DECLARE Average : REAL</code>.'],
+ ['After the loop, outputs the name of the shortest person (position saved in Index)','OUTPUT Names[Counter]',2,'After the loop Counter is past the end. The saved position is Index: <code>OUTPUT Names[Index]</code>.']];
+let etScore=0,etDone=0;
+$('#etGrid').innerHTML=SC.map((c,i)=>`<div class="etcard" data-i="${i}"><p>${c[0]}</p><pre>${esc(c[1])}</pre><div class="etbtns">${ET.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}</div><div class="ex">${c[3]}</div></div>`).join('');
+document.querySelectorAll('.etcard').forEach(card=>card.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(card.classList.contains('done'))return;const c=SC[+card.dataset.i],j=+b.dataset.j;
+  card.classList.add('done');etDone++;if(j===c[2])etScore++;
+  b.classList.add(j===c[2]?'right':'wrong');card.querySelector(`[data-j="${c[2]}"]`).classList.add('right');
+  if(etDone===SC.length){fb($('#etFb'),etScore>=9?'ok':'warn',`${etScore}/${SC.length}. Every type on this list will appear in today's exam questions.`);markDone('s1');}
+  else fb($('#etFb'),'info',`${etScore}/${etDone} so far…`);}));
+
+/* ===== 2 Learn: worked example ===== */
+const WE=`DECLARE Nums : ARRAY[1:10] OF INTEGER
+DECLARE Lowest : INTEGER
+Lowest ← 0
+FOR Count ← 1 TO 10
+   INPUT Nums[Count]
+   IF Nums[Count] > Lowest
+      THEN
+         Lowest ← Count
+   ENDIF
+NEXT Count
+OUTPUT "Lowest: ", Lowest`;
+$('#weCode').textContent=WE.split('\n').map((l,i)=>String(i+1).padStart(2,'0')+'  '+l).join('\n');
+let weStep=0;
+$('#weNext').onclick=()=>{document.querySelector(`.reveal-step[data-s="${weStep}"]`).classList.add('show');weStep++;
+  if(weStep<3)$('#weNext').textContent='Reveal error '+(weStep+1);else{$('#weNext').disabled=true;$('#weNext').textContent='All 3 revealed';}};
+makeRunner($('#weRun'),{start:WE,expect:'Lowest: 3',key:'we',inputs:'12\n7\n25\n3\n18\n9\n30\n15\n4\n21',onRun:(r,ok)=>ok&&markDone('s2')});
+
+/* ===== 3 Bug hunt ===== */
+bugHunt({host:'#bugHost',fixHost:'#fixHost',key:'bug',doneId:'s3',expect:'Hot days: 3\nHighest: 35.5',bugs:[11,13,20],
+ src:`DECLARE Temps : ARRAY[1:7] OF REAL
+DECLARE Hot, Day : INTEGER
+DECLARE Highest : REAL
+Temps[1] ← 28.5
+Temps[2] ← 31
+Temps[3] ← 35.5
+Temps[4] ← 29
+Temps[5] ← 33
+Temps[6] ← 30
+Temps[7] ← 26
+Hot ← 1
+Highest ← 0
+FOR Day ← 1 TO 8
+   IF Temps[Day] > 30
+      THEN
+         Hot ← Hot + 1
+   ENDIF
+   IF Temps[Day] > Highest
+      THEN
+         Highest ← Day
+   ENDIF
+NEXT Day
+OUTPUT "Hot days: ", Hot
+OUTPUT "Highest: ", Highest`,
+ why:{11:'Line 11: a count starts at 0, so <code>Hot ← 0</code>.',13:'Line 13: there are only 7 days, so <code>FOR Day ← 1 TO 7</code> (Temps[8] is out of bounds).',20:'Line 20: store the temperature, not the day number: <code>Highest ← Temps[Day]</code>.'}});
+
+/* ===== 4 Would it get the mark? ===== */
+const JG=[
+ ['Line 03 is wrong.',false,'No correction is given. You need the line number <b>and</b> a correction.'],
+ ['Line 03: Lowest ← 9999',true,'Right line and a complete corrected statement.'],
+ ['Line 06: IF Nums[Count] &lt; Lowest',true,'Right line and a complete corrected statement.'],
+ ['Line 08: Lowest ← Nums',false,'Nums is the whole array. It needs the index: <code>Lowest ← Nums[Count]</code>.'],
+ ['Line 07: Lowest ← Nums[Count]',false,'Right correction, wrong line number (the statement is on line 08). The line number must match.'],
+ ['Line 03: Lowest ← Nums[1]',false,'Nothing has been input yet at line 03, so Nums[1] has no value. (It would be fine <i>after</i> the first number is input.)'],
+ ['Line 08: Lowest ← Nums[Count]',true,'Right line and a complete corrected statement.']];
+let jgS=0,jgD=0;
+$('#judgeHost').innerHTML=JG.map((j,i)=>`<div class="judge" data-i="${i}"><code>${j[0]}</code><div class="etbtns" style="margin-top:6px"><button data-v="1">✓ Gets the mark</button><button data-v="0">✗ No mark</button></div><div class="ex">${j[2]}</div></div>`).join('');
+document.querySelectorAll('.judge').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(d.classList.contains('done'))return;const j=JG[+d.dataset.i],v=b.dataset.v==='1';d.classList.add('done');jgD++;if(v===j[1])jgS++;
+  b.classList.add(v===j[1]?'right':'wrong');
+  fb($('#judgeFb'),jgD===JG.length?(jgS>=6?'ok':'warn'):'info',`${jgS}/${jgD} correct`+(jgD===JG.length?'. Remember: line number + the whole corrected statement.':''));
+  if(jgD===JG.length)markDone('s4');}));
+
+/* ===== 5 Exam engine: find-and-fix questions ===== */
+const nrm0=s=>String(s).replace(/<-+|:=/g,'←').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();
+const nrm=s=>String(s).replace(/<-+|:=/g,'←').replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().replace(/^(line\s*)?\d{1,2}\s*[:.)\-]?\s+(?=\D)/i,'');
+function fixQ(host,c){
+  const lines=c.src.split('\n'), sv=store.get('fx_'+c.id,{});
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="fx${c.id}">
+   <div class="row" style="margin:0"><h3>${c.title}</h3><span class="badge">${c.n} marks</span></div>
+   <div class="q intro" style="border-color:var(--brand)">${c.intro}</div>
+   <div class="bugcode">${lines.map((l,i)=>`<div class="bl" data-n="${i+1}"><span class="ln">${String(i+1).padStart(2,'0')}</span>${esc(l)}</div>`).join('')}</div>
+   <p class="small">Tip: click a line to put its number in the next empty box.</p>
+   <p><b>Identify the line numbers of the ${c.n} errors in the pseudocode and suggest a correction for each error.</b></p>
+   ${Array.from({length:c.n},(_,k)=>`<div class="fxrow" data-r="${k}"><label>Error ${k+1} line <input class="cell ln" inputmode="numeric"></label><label class="fc">Correction <input class="cell cr" spellcheck="false" autocomplete="off" placeholder="the whole corrected statement"></label><div class="fxfb small"></div></div>`).join('')}
+   <div class="row"><button class="btn mark">✓ Mark my answers</button><button class="btn ghost run">▶ Run with my accepted fixes</button><button class="btn ghost reset">Reset</button>${c.hint?'<button class="btn ghost hintb">💡 Hint</button>':''}</div>
+   ${c.hint?`<div class="task hintbox" style="display:none"><b>Hint:</b> ${c.hint}</div>`:''}
+   <div class="fb"></div><pre class="out" style="display:none"></pre>
+   <div class="row"><button class="btn ghost showModel" disabled>Show mark scheme</button><span class="small">unlocks after you mark your answers</span></div>
+   <div class="model"><div class="scroll"><table><thead><tr><th>Line</th><th>Error</th><th>Correction</th></tr></thead><tbody>${c.errors.map(e=>`<tr><td>${[].concat(e.line).map(n=>String(n).padStart(2,'0')).join(' / ')}</td><td>${e.why}</td><td><code>${esc(e.fix)}</code></td></tr>`).join('')}</tbody></table></div>${c.tip?`<div class="task">${c.tip}</div>`:''}</div></div>`);
+  const box=$('#fx'+c.id), rows=[...box.querySelectorAll('.fxrow')], f=box.querySelector(':scope > .fb'), out=box.querySelector('.out'), mb=box.querySelector('.showModel');
+  rows.forEach((r,k)=>{const a=r.querySelector('.ln'),b=r.querySelector('.cr');a.value=(sv[k]||[])[0]||'';b.value=(sv[k]||[])[1]||'';
+    const save=()=>{sv[k]=[a.value,b.value];store.set('fx_'+c.id,sv);};a.oninput=save;b.oninput=save;});
+  box.querySelectorAll('.bl').forEach(el=>el.onclick=()=>{const e=rows.map(r=>r.querySelector('.ln')).find(x=>!x.value.trim());
+    if(e){e.value=el.dataset.n;e.dispatchEvent(new Event('input'));e.closest('.fxrow').querySelector('.cr').focus();}});
+  let accepted=new Set();
+  const mark=()=>{
+    const used=new Set();let sc=0;accepted=new Set();
+    rows.forEach(r=>{const lv=r.querySelector('.ln').value.trim(),ln=parseInt(lv,10),txt=nrm(r.querySelector('.cr').value),o=r.querySelector('.fxfb');
+      r.className='fxrow';
+      if(!lv&&!txt){o.textContent='';return;}
+      const hits=c.errors.map((e,i)=>[].concat(e.line).includes(ln)?i:-1).filter(i=>i>=0), ei=hits.find(i=>!used.has(i));
+      if(ei===undefined){r.classList.add('bad');o.innerHTML=hits.length?'✗ You have already used this error in another row.':'✗ '+((c.notes&&c.notes[ln])||`The mark scheme has no error on line ${isNaN(ln)?'?':ln}.`);return;}
+      used.add(ei);const e=c.errors[ei];
+      const raw=nrm0(r.querySelector('.cr').value),tst=t=>typeof e.acc==='function'?e.acc(t,ln):e.acc.some(x=>x.test(t));const ok=!!txt&&(tst(txt)||tst(raw));
+      if(ok){sc++;accepted.add(ei);r.classList.add('ok');o.innerHTML='✓ 1 mark';}
+      else{r.classList.add('half');o.innerHTML=txt?'Right line, but this correction would not get the mark. Write the whole corrected statement.':'Right line, but you need a correction.';}});
+    chScore[c.id]=sc;store.set('ch',chScore);mb.disabled=false;refreshMT&&refreshMT();
+    fb(f,sc===c.n?'ok':'warn',`Score: ${sc}/${c.n}.`+(sc<c.n?' Run with your accepted fixes to see what still goes wrong.':''));
+  };
+  box.querySelector('.mark').onclick=mark;
+  box.querySelector('.run').onclick=()=>{
+    mark();
+    const fix={};c.errors.forEach((e,i)=>{if(accepted.has(i))Object.assign(fix,e.apply);});
+    const prog=[],map=[],R=c.run,setup=R.setup?R.setup.split('\n'):[];
+    const addSetup=()=>setup.forEach(s=>{prog.push(s);map.push(null);});
+    if(R.after===0)addSetup();
+    lines.forEach((l,i)=>{prog.push(fix[i+1]!==undefined?fix[i+1]:l);map.push(i+1);if(R.after===i+1)addSetup();});
+    if(R.post)R.post.split('\n').forEach(s=>{prog.push(s);map.push(null);});
+    const cases=R.cases||[{inputs:R.inputs,check:R.check,desc:R.desc}];
+    let shown=null,fails=0,unused=false;
+    cases.forEach((cs,ci)=>{
+      const old=BUILTINS.RANDOM;if(R.random!==undefined)BUILTINS.RANDOM=()=>R.random;
+      let r;try{r=runPseudo(prog.join('\n'),typeof cs.inputs==='function'?cs.inputs():(cs.inputs||[]));}finally{BUILTINS.RANDOM=old;}
+      const good=r.ok&&r.left===0&&cs.check(r);if(r.ok&&r.left>0)unused=true;
+      if(!good){fails++;if(!shown)shown={r,ci,good};}else if(!shown&&ci===cases.length-1)shown={r,ci,good};
+    });
+    const {r,ci}=shown;
+    const err=r.err&&r.err.replace(/Line (\d+)/g,(m,n)=>map[n-1]?'Line '+String(map[n-1]).padStart(2,'0'):'(test set-up)');
+    let ol=r.out.split('\n').filter(l=>l&&!l.startsWith('#T|'));
+    if(ol.length>16)ol=[...ol.slice(0,9),`… ${ol.length-14} more lines …`,...ol.slice(-5)];
+    out.style.display='block';out.textContent=(cases.length>1?`Test ${ci+1}: ${cases[ci].desc}\n`:'')+((ol.join('\n')+(err?'\n⚠ '+err:'')).trim()||'(no output)');
+    const good=fails===0;
+    fb(f,good?'ok':'bad',(good?`✓ With your fixes the output is now correct on ${cases.length>1?(cases.length===2?'both':'all '+cases.length)+' of the examiner\'s tests':'the examiner\'s test data'}. `:`✗ Still not right: ${cases.length>1?`${fails} of ${cases.length} tests failed. The first failed test is shown below.`:'('+esc(cases[0].desc)+').'} `)+
+      (accepted.size<c.errors.length?`You fixed ${accepted.size} of ${c.errors.length} errors.`:'')+(unused?' Some test inputs were never used: does the program ask for the wrong number of inputs, or stop too early?':''));
+  };
+  box.querySelector('.reset').onclick=()=>{rows.forEach((r,k)=>{r.querySelector('.ln').value='';r.querySelector('.cr').value='';r.className='fxrow';r.querySelector('.fxfb').textContent='';sv[k]=['',''];});store.set('fx_'+c.id,sv);f.className='fb';out.style.display='none';};
+  mb.onclick=()=>box.querySelector('.model').classList.toggle('show');
+  const hb=box.querySelector('.hintb');if(hb)hb.onclick=()=>{const h=box.querySelector('.hintbox');h.style.display=h.style.display==='none'?'block':'none';};
+}
+function shortQ(host,{id,title,marks,q,options,correct,accept,explain}){
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="sq${id}"><div class="row" style="margin:0"><h3>${title}</h3><span class="badge">${marks} mark</span></div>
+   <div class="q" style="border-color:var(--brand)">${q}</div>
+   ${options?options.map((o,j)=>`<label class="opt"><input type="radio" name="sq${id}" value="${j}">${o}</label>`).join(''):`<input class="cell sqin" style="max-width:360px" placeholder="Your answer">`}
+   <div class="row"><button class="btn sqchk">✓ Mark</button></div><div class="fb"></div></div>`);
+  const box=$('#sq'+id),f=box.querySelector('.fb');
+  box.querySelector('.sqchk').onclick=()=>{let ok;
+    if(options){const c=box.querySelector('input:checked');if(!c)return fb(f,'warn','Choose an answer first.');ok=+c.value===correct;
+      box.querySelectorAll('.opt').forEach((l,j)=>l.className='opt'+(j===correct?' right':(l.querySelector('input').checked?' wrong':'')));}
+    else{const v=box.querySelector('.sqin').value.trim();if(!v)return fb(f,'warn','Type an answer first.');ok=accept.test(v);}
+    chScore[id]=ok?marks:0;store.set('ch',chScore);fb(f,ok?'ok':'bad',(ok?'✓ ':'✗ ')+explain);refreshMT&&refreshMT();};
+}
+const RX=(...a)=>a.map(s=>new RegExp(s,'i'));
+const linesOf=r=>r.out.split('\n').filter(l=>l&&!l.startsWith('> ')&&!l.startsWith('#T|'));
+
+markTable('#mt',[['F1','Q1(a) Heights: 5 errors',5],['F1b','Q1(b) Round the average',2],['wF1c','Q1(c) Tallest person',4],
+ ['F2','Q2(a) Guessing game: 4 errors',4],['wF2b','Q2(b) Maintainable',2],['F3','Q3(a) Race times: 4 errors',4],['F3b','Q3(b)(i) Validate the time',4],['F3c','Q3(b)(ii) Where it goes',1],
+ ['F4','Q4(a) Account search: 4 errors',4],['F4b','Q4(b) Name the algorithm',1],['F5','Q5 Average: 4 errors',4]]);
+
+/* --- Q1 Heights --- */
+const HN=['Ava','Ben','Chloe','Dan','Ella','Finn','Grace','Hugo','Isla','Jack','Kemi','Leo','Maya','Noah','Orla','Priya','Quinn','Ravi','Sofia','Tom'];
+const HD=[...Array(500)].map((_,i)=>[i===136?'Mali':HN[i%20]+' '+(Math.floor(i/20)+1),i===136?141.5:145+((i*37)%549)/10]);
+const HAVG=HD.reduce((s,d)=>s+d[1],0)/500;
+fixQ('#exam',{id:'F1',n:5,hint:'5 errors: 1 data type, 1 starting value, 1 wrong index, 1 calculation, 1 wrong variable in an output.',title:'Question 1 (a): Heights',
+ intro:`<p>This pseudocode algorithm should allow 500 names of people and their heights to be entered and stored in two one-dimensional (1D) arrays. The name of a person and the height of that person are in the same index in both the <code>Names[]</code> and the <code>Heights[]</code> arrays.</p><p>The algorithm performs as follows:</p><ul><li>at the start, the following data is entered: the name of the person and the height of the person in cm</li><li>the data is stored in the relevant arrays</li><li>the heights of the people are totalled</li><li>the shortest person is found</li><li>at the end, the following is output: the name of the shortest person, the height of the shortest person, and the average height of all 500 people.</li></ul>`,
+ src:`DECLARE Names : ARRAY[1:500] OF REAL
+DECLARE Heights : ARRAY[1:500] OF REAL
+DECLARE Shortest : REAL
+DECLARE Total : REAL
+DECLARE Counter : INTEGER
+DECLARE Index : INTEGER
+Shortest ← 500
+Index ← 0
+Total ← 100
+FOR Counter ← 1 TO 500
+   INPUT Names[Index]
+   INPUT Heights[Counter]
+   Total ← Counter + Heights[Counter]
+   IF Heights[Counter] < Shortest
+      THEN
+         Shortest ← Heights[Counter]
+         Index ← Counter
+   ENDIF
+NEXT Counter
+OUTPUT "The shortest height is ", Heights
+OUTPUT "The shortest person is ", Names[Index]
+OUTPUT "The average height is ", Total / 500`,
+ errors:[
+  {line:1,why:'Names are text, not REAL numbers',fix:'DECLARE Names : ARRAY[1:500] OF STRING',acc:RX('^DECLARE\\s+Names\\s*:\\s*ARRAY\\s*\\[\\s*1\\s*:\\s*500\\s*\\]\\s*OF\\s+STRING$','^OF STRING$'),apply:{1:'DECLARE Names : ARRAY[1:500] OF STRING'}},
+  {line:9,why:'The total must start at 0',fix:'Total ← 0',acc:RX('^Total\\s*←\\s*0(\\.0+)?$'),apply:{9:'Total ← 0'}},
+  {line:11,why:'Index is 0 and never changes inside the loop: the loop counter must be used',fix:'INPUT Names[Counter]',acc:RX('^INPUT\\s+Names\\s*\\[\\s*Counter\\s*\\]$'),apply:{11:'   INPUT Names[Counter]'}},
+  {line:13,why:'Adds the height to the counter instead of the running total',fix:'Total ← Total + Heights[Counter]',acc:RX('^Total\\s*←\\s*(Total\\s*\\+\\s*Heights\\s*\\[\\s*Counter\\s*\\]|Heights\\s*\\[\\s*Counter\\s*\\]\\s*\\+\\s*Total)$'),apply:{13:'   Total ← Total + Heights[Counter]'}},
+  {line:20,why:'Outputs the whole array, not the shortest height',fix:'OUTPUT "The shortest height is ", Shortest',acc:RX('^OUTPUT\\s+"[^"]*"\\s*,\\s*(Shortest|Heights\\s*\\[\\s*Index\\s*\\])$'),apply:{20:'OUTPUT "The shortest height is ", Shortest'}}],
+ notes:{7:'Line 07 is fine: no one is 500 cm tall, so any real height will be lower.',8:'Line 08 is fine: Index is given its real value inside the loop (line 17).',22:'Line 22 is fine: Total / 500 is the average.'},
+ run:{desc:'500 people; the shortest is Mali at 141.5 cm',inputs:()=>HD.flatMap(d=>[d[0],String(d[1])]),
+  check:r=>{const L=linesOf(r).join('\n');const m=L.match(/average height is\s*([\d.]+)/i);return /shortest height is\s*141\.5\b/i.test(L)&&/shortest person is\s*Mali\b/i.test(L)&&m&&Math.abs(+m[1]-HAVG)<0.001;}},
+ tip:'Each mark needs the line number and a correction that works. Writing the full statement is safest.'});
+examQ('#exam',{id:'F1b',marks:2,h:90,title:'Question 1 (b): Round the average',
+ q:'<p>Write the pseudocode statement that will output the average height <b>rounded to one decimal place</b>.</p><p class="small">For testing, <code>Total</code> has been set to 83452. Your statement should output 166.9 with a message.</p>',
+ start:'Total ← 83452\n// Your code below\n',
+ tests:[{d:'Outputs 166.9 (83452 / 500 = 166.904, rounded to 1 d.p.)',ok:r=>ML(r).some(l=>/166\.9(?!\d)/.test(l))}],
+ points:[['Uses ROUND(Total / 500, 1)',c=>/ROUND\s*\(\s*\(?\s*Total\s*\/\s*500\s*\)?\s*,\s*1\s*\)/i.test(after(c))],
+  ['A complete OUTPUT statement with a message and Total / 500',c=>/^\s*OUTPUT\s+"[^"]+"\s*,.*Total\s*\/\s*500/im.test(after(c))]],
+ model:'OUTPUT "The average height is ", ROUND(Total / 500, 1)'});
+written('#exam',{id:'F1c',marks:4,minWords:20,q:{title:'Question 1 (c): The tallest person',text:'<p>Explain how you could change the corrected algorithm so that it will also:</p><ul><li>find the height of the tallest person</li><li>output the height of the tallest person at the end of the algorithm.</li></ul><p>Any program statements used must be fully explained.</p>'},
+ points:['Declare a new variable, e.g. <code>DECLARE Tallest : REAL</code> (1)','Initialise it to a low value before the loop, e.g. <code>Tallest ← 0</code> (1)','Inside the loop, compare each height: <code>IF Heights[Counter] &gt; Tallest</code> (1)','… and replace it when higher: <code>THEN Tallest ← Heights[Counter]</code> (1)','After the loop: <code>OUTPUT "The tallest height is ", Tallest</code> (1)'],
+ note:'Max 4. The statements must be explained: say where each one goes and what it does.'});
+
+/* --- Q2 Guessing game --- */
+fixQ('#exam',{id:'F2',n:4,hint:'4 errors: 1 calculation (rounding), 1 wrong message, 1 statement in the wrong place, 1 wrong variable in an output.',title:'Question 2 (a): Guessing game',
+ intro:'<p>An algorithm has been written in pseudocode to generate a random integer between 1 and 100 inclusive and store the value in <code>N</code>. The user enters a guess for the number and the algorithm indicates whether the guess is higher or lower than the random number. The algorithm outputs the number of guesses when the user has correctly guessed the random number.</p>',
+ src:`Counter ← 0
+N ← ROUND(RANDOM() * 99, 1) + 1
+REPEAT
+   OUTPUT "Please enter a guess"
+   INPUT G
+   IF G > N
+      THEN
+         OUTPUT "The number is lower than your guess"
+      ELSE
+         IF G < N
+            THEN
+               OUTPUT "The number is lower than your guess"
+         ENDIF
+         Counter ← Counter + 1
+   ENDIF
+UNTIL G = N
+OUTPUT "Well done, you took ", Guess, " attempts"`,
+ errors:[
+  {line:2,why:'Rounds to 1 decimal place, so N may not be an integer',fix:'N ← ROUND(RANDOM() * 99, 0) + 1',acc:RX('^N\\s*←\\s*ROUND\\s*\\(\\s*RANDOM\\s*\\(\\s*\\)\\s*\\*\\s*99\\s*,\\s*0\\s*\\)\\s*\\+\\s*1$','^N\\s*←\\s*1\\s*\\+\\s*ROUND\\s*\\(\\s*RANDOM\\s*\\(\\s*\\)\\s*\\*\\s*99\\s*,\\s*0\\s*\\)$'),apply:{2:'N ← ROUND(RANDOM() * 99, 0) + 1'}},
+  {line:12,why:'G &lt; N means the number is higher than the guess',fix:'OUTPUT "The number is higher than your guess"',acc:RX('^OUTPUT\\s+".*\\b(higher|greater|bigger|larger|more)\\b.*"$'),apply:{12:'OUTPUT "The number is higher than your guess"'}},
+  {line:[14,15],why:'Counter only increases when the guess is not too high. It must be after the ENDIF so every guess is counted',fix:'Move Counter ← Counter + 1 to after ENDIF (line 15), before UNTIL',
+   acc:(t,ln)=>ln===15?/Counter\s*←\s*Counter\s*\+\s*1|ENDIF|swap|move|after|before/i.test(t):/after|outside|below|line\s*1[56]|before\s*UNTIL|swap|move|^ENDIF$/i.test(t),apply:{14:'ENDIF',15:'Counter ← Counter + 1'}},
+  {line:17,why:'Guess has no value: the number of attempts is stored in Counter',fix:'OUTPUT "Well done, you took ", Counter, " attempts"',acc:RX('^OUTPUT\\s+"[^"]*"\\s*,\\s*Counter\\s*,\\s*"[^"]*"$','^OUTPUT\\s+"[^"]*"\\s*,\\s*Counter$'),apply:{17:'OUTPUT "Well done, you took ", Counter, " attempts"'}}],
+ notes:{1:'Line 01 is fine: Counter ← 0 works because 1 is added for every guess.',16:'Line 16 is fine: the loop stops when the guess equals N.'},
+ run:{desc:'RANDOM() returns 0.2, so N should be 21; guesses 50, 10, 30, 21',random:0.2,inputs:()=>['50','10','30','21'],
+  check:r=>{const L=linesOf(r);return L.some(l=>/higher/i.test(l))&&/took\s*4\s*attempts/i.test(L[L.length-1]||'');}},
+ tip:'"Move a statement" errors: give the line number and say exactly where it goes, e.g. "Line 14: move Counter ← Counter + 1 to after the ENDIF on line 15".'});
+written('#exam',{id:'F2b',marks:2,minWords:10,q:{title:'Question 2 (b): Maintainable programs',text:'<p>Identify <b>one</b> method to make the algorithm maintainable. Give an example.</p>'},
+ points:['A method: meaningful identifiers / comments / indentation / white space / constants (1)','An example from this algorithm, e.g. rename <code>G</code> to <code>Guess</code> and <code>N</code> to <code>RandomNumber</code>, or <code>// generate a random number from 1 to 100</code> (1)'],
+ note:'The example must apply the method to this algorithm.'});
+
+/* --- Q3 Race times --- */
+const RN=['Ama Mensah','Ben Ito','Cara Diaz','Dev Patel','Eli Novak','Fay Okoro','Gus Lee','Hana Sato','Ike Obi','Jo Kim'];
+const RD=[...Array(250)].map((_,i)=>[i<10?RN[i]:'Runner '+(i+1),i===0?2725:1200+(i*97)%2400]);
+fixQ('#exam',{id:'F3',n:4,hint:'4 errors: 1 data type, 1 INPUT/OUTPUT mix-up, 1 calculation (DIV or MOD?), 1 wrong variable stored in an array.',title:'Question 3 (a): Race times',
+ intro:'<p>This pseudocode algorithm is intended to store the names of up to 250 runners who finish a race. The names of the runners are stored in a 1D array <code>Runners[]</code> and their time in seconds in a 1D array <code>Times[]</code>. After the time for each runner has been entered into the array, the name of the runner and the time in minutes and seconds are displayed for verification.</p><p>Each runner takes 60 minutes or less to finish the race. A time of 60 minutes would be entered as 3600 seconds.</p>',
+ src:`DECLARE Runners : ARRAY[1:250] OF STRING
+DECLARE Times : ARRAY[1:250] OF INTEGER
+DECLARE Index : INTEGER
+DECLARE RunName : STRING
+DECLARE RunTime : STRING
+DECLARE RunMins : INTEGER
+DECLARE RunSecs : INTEGER
+FOR Index ← 1 TO 250
+   OUTPUT "Enter a runner's name and then time (in seconds) "
+   INPUT RunName
+   OUTPUT RunTime
+   RunMins ← DIV(RunTime, 60)
+   RunSecs ← DIV(RunTime, 60)
+   OUTPUT "Runner's Name: ", RunName
+   OUTPUT "Time: ", RunMins, " Minutes ", RunSecs, " Seconds"
+   Runners[Index] ← RunMins
+   Times[Index] ← RunTime
+NEXT Index`,
+ errors:[
+  {line:5,why:'A time in seconds is a whole number, and it is used in DIV and stored in an INTEGER array',fix:'DECLARE RunTime : INTEGER',acc:RX('^DECLARE\\s+RunTime\\s*:\\s*INTEGER$'),apply:{5:'DECLARE RunTime : INTEGER'}},
+  {line:11,why:'The time must be typed in, not output',fix:'INPUT RunTime',acc:RX('^INPUT\\s+RunTime$'),apply:{11:'INPUT RunTime'}},
+  {line:13,why:'DIV gives the whole minutes again. The seconds are the remainder',fix:'RunSecs ← MOD(RunTime, 60)',acc:RX('^RunSecs\\s*←\\s*MOD\\s*\\(\\s*RunTime\\s*,\\s*60\\s*\\)$','^RunSecs\\s*←\\s*RunTime\\s*-\\s*\\(?\\s*RunMins\\s*\\*\\s*60\\s*\\)?$'),apply:{13:'RunSecs ← MOD(RunTime, 60)'}},
+  {line:16,why:'Stores the minutes in the names array',fix:'Runners[Index] ← RunName',acc:RX('^Runners\\s*\\[\\s*Index\\s*\\]\\s*←\\s*RunName$'),apply:{16:'Runners[Index] ← RunName'}}],
+ notes:{12:'Line 12 is fine: DIV(RunTime, 60) gives the whole minutes.',17:'Line 17 is fine: the time in seconds goes in Times[].'},
+ run:{desc:'250 runners; runner 1 is Ama Mensah, 2725 s = 45 min 25 s',inputs:()=>RD.flatMap(d=>[d[0],String(d[1])]),post:'OUTPUT "#T|", Runners[1], "|", Times[1], "|", Runners[250]',
+  check:r=>/Time: 45 Minutes 25 Seconds/.test(r.out)&&TL(r)[0]==='Ama Mensah|2725|Runner 250'}});
+examQ('#exam',{id:'F3b',marks:4,h:170,inputs:'0\n3601\n1500',title:'Question 3 (b)(i): Validate the time',
+ q:'<p>The algorithm is to work for finish times that are <b>3600 seconds or less</b>, but any number of seconds can currently be input.</p><p>Write the pseudocode statements to show how you would change the algorithm so that <b>only times in the correct range</b> can be input. The time taken to finish the race needs to be input until valid data is input.</p><p class="small">Write just the new statements (not the whole algorithm). Times must be from 1 to 3600.</p>',
+ start:'DECLARE RunTime : INTEGER\n// Your code below\n',
+ tests:[{d:'0, then 1500 → 0 is rejected, 1500 accepted',in:['0','1500'],h:'OUTPUT "#T|", RunTime',ok:r=>TL(r)[0]==='1500'},
+  {d:'3601, then 1500 → 3601 is rejected',in:['3601','1500'],h:'OUTPUT "#T|", RunTime',ok:r=>TL(r)[0]==='1500'},
+  {d:'3600 → accepted first time (boundary)',in:['3600'],h:'OUTPUT "#T|", RunTime',ok:r=>TL(r)[0]==='3600'},
+  {d:'1 → accepted first time (boundary)',in:['1'],h:'OUTPUT "#T|", RunTime',ok:r=>TL(r)[0]==='1'},
+  {d:'-5, 4000, 60 → two error messages, then 60 accepted',in:['-5','4000','60'],h:'OUTPUT "#T|", RunTime',ok:r=>TL(r)[0]==='60'&&ML(r).length>=2}],
+ points:[['Repeats the input until it is valid (WHILE or REPEAT loop)',c=>/^\s*(WHILE|REPEAT)\b/im.test(after(c))&&(after(c).match(/^\s*INPUT\b/gim)||[]).length>=1],
+  ['Rejects times below 1 (0 and negatives)',(c,R)=>R[0]&&R[3]],
+  ['Rejects times above 3600',(c,R)=>R[1]&&R[2]],
+  ['Outputs an error message and asks again',(c,R)=>R[4]]],
+ model:`INPUT RunTime
+WHILE RunTime < 1 OR RunTime > 3600 DO
+   OUTPUT "Invalid: enter a time from 1 to 3600 seconds"
+   INPUT RunTime
+ENDWHILE`,
+ tip:'REPEAT version: REPEAT / INPUT RunTime / IF RunTime &lt; 1 OR RunTime &gt; 3600 THEN OUTPUT "Invalid…" ENDIF / UNTIL RunTime &gt;= 1 AND RunTime &lt;= 3600'});
+shortQ('#exam',{id:'F3c',marks:1,title:'Question 3 (b)(ii): Where do the new statements go?',
+ q:'<p>Clearly state where in the original algorithm your new statements would be placed.</p>',
+ options:['Before line 08, before the FOR loop starts','In place of line 11 (the corrected INPUT RunTime), before line 12 where RunMins is calculated','After line 18, when the loop has finished','Between line 09 and line 10'],correct:1,
+ explain:'The validation replaces the INPUT RunTime on line 11, so the time is valid before it is used on lines 12–13 and stored on line 17.'});
+
+/* --- Q4 Account search --- */
+fixQ('#exam',{id:'F4',n:4,hint:'4 errors: 1 data type (what does an ID contain?), 1 INPUT/OUTPUT mix-up, 1 wrong kind of statement, 1 wrong index.',title:'Question 4 (a): Account search',
+ intro:'<p>The purpose of this pseudocode algorithm is to find the name of a customer using an account ID, which contains letters and numbers. The name of the customer and the account ID are stored in the prepopulated two-dimensional (2D) array <code>Accounts[]</code>. The algorithm then outputs the name of the customer.</p><p>For example, <code>Accounts[1, 1]</code> contains the account ID of the first customer and <code>Accounts[1, 2]</code> contains the name of the first customer.</p>',
+ src:`DECLARE Accounts : ARRAY[1:1000, 1:2] OF STRING
+DECLARE Row : INTEGER
+DECLARE AccountID : INTEGER
+OUTPUT "Please enter an account ID "
+OUTPUT AccountID
+FOR Row ← 1 TO 1000
+   CASE OF AccountID = Accounts[Row, 1]
+      THEN
+         OUTPUT "The customer's name is ", Accounts[1, 2]
+   ENDIF
+NEXT Row`,
+ errors:[
+  {line:3,why:'The account ID contains letters and numbers',fix:'DECLARE AccountID : STRING',acc:RX('^DECLARE\\s+AccountID\\s*:\\s*STRING$'),apply:{3:'DECLARE AccountID : STRING'}},
+  {line:5,why:'The account ID must be typed in',fix:'INPUT AccountID',acc:RX('^INPUT\\s+AccountID$'),apply:{5:'INPUT AccountID'}},
+  {line:7,why:'CASE OF is used with THEN and ENDIF: this needs an IF statement',fix:'IF AccountID = Accounts[Row, 1]',acc:RX('^IF\\s+AccountID\\s*=\\s*Accounts\\s*\\[\\s*Row\\s*,\\s*1\\s*\\](\\s+THEN)?$','^IF\\s+Accounts\\s*\\[\\s*Row\\s*,\\s*1\\s*\\]\\s*=\\s*AccountID(\\s+THEN)?$'),apply:{7:'IF AccountID = Accounts[Row, 1]'}},
+  {line:9,why:'Always outputs the first customer: the row must be Row',fix:'OUTPUT "The customer\'s name is ", Accounts[Row, 2]',acc:RX('^OUTPUT\\s+"[^"]*"\\s*,\\s*Accounts\\s*\\[\\s*Row\\s*,\\s*2\\s*\\]$'),apply:{9:'OUTPUT "The customer\'s name is ", Accounts[Row, 2]'}}],
+ notes:{6:'Line 06 is fine: it checks every row from 1 to 1000.',10:'Line 10 is fine once line 07 is an IF.'},
+ run:{desc:'Accounts filled with 1000 customers; input AC7731 should find Mei Chen in row 731',after:3,inputs:()=>['AC7731'],
+  setup:`FOR R ← 1 TO 1000
+Accounts[R, 1] ← "AC" & (1000 + R)
+Accounts[R, 2] ← "Customer " & R
+NEXT R
+Accounts[731, 1] ← "AC7731"
+Accounts[731, 2] ← "Mei Chen"`,
+  check:r=>{const L=linesOf(r).filter(l=>/customer's name/i.test(l));return L.length===1&&/Mei Chen$/.test(L[0]);}}});
+shortQ('#exam',{id:'F4b',marks:1,title:'Question 4 (b): Name the algorithm',q:'<p>State the name given to this type of algorithm.</p>',
+ accept:/linear\s*search|serial\s*search|sequential\s*search/i,explain:'Linear search: it checks every row in turn, from the first to the last.'});
+
+/* --- Q5 Average --- */
+fixQ('#exam',{id:'F5',n:4,hint:'4 errors: 1 data type, 1 loop condition, 2 calculations.',title:'Question 5: Average of positive numbers',
+ intro:'<p>An algorithm has been written in pseudocode for a user to repeatedly input positive whole numbers and store them in an array called <code>Values[]</code> until −1 is input or until the array is full. The algorithm outputs the average of the numbers to 2 decimal places.</p>',
+ src:`DECLARE Counter : INTEGER
+DECLARE Total : INTEGER
+DECLARE Average : INTEGER
+DECLARE Values : ARRAY[1:100] OF INTEGER
+Counter ← 1
+Total ← 0
+OUTPUT "Please enter a positive whole number or -1 "
+INPUT Number
+WHILE Number = -1 AND Counter <= 100 DO
+   Values[Counter] ← Number
+   Total ← Total + 1
+   Counter ← Counter + 1
+   INPUT Number
+ENDWHILE
+Counter ← Counter - 1
+Average ← Counter / Total
+OUTPUT "The average is ", ROUND(Average, 2)`,
+ errors:[
+  {line:3,why:'An average can have decimal places',fix:'DECLARE Average : REAL',acc:RX('^DECLARE\\s+Average\\s*:\\s*REAL$'),apply:{3:'DECLARE Average : REAL'}},
+  {line:9,why:'The loop must continue while the number is NOT -1',fix:'WHILE Number <> -1 AND Counter <= 100 DO',acc:RX('^WHILE\\s+Number\\s*(<>|≠|!=)\\s*-\\s*1\\s+AND\\s+Counter\\s*<=\\s*100(\\s+DO)?$','^WHILE\\s+Counter\\s*<=\\s*100\\s+AND\\s+Number\\s*(<>|≠|!=)\\s*-\\s*1(\\s+DO)?$','^WHILE\\s+NOT\\s*\\(?\\s*Number\\s*=\\s*-\\s*1\\s*\\)?\\s+AND\\s+Counter\\s*<=\\s*100(\\s+DO)?$'),apply:{9:'WHILE Number <> -1 AND Counter <= 100 DO'}},
+  {line:11,why:'Counts the numbers instead of adding them up',fix:'Total ← Total + Number',acc:RX('^Total\\s*←\\s*(Total\\s*\\+\\s*Number|Number\\s*\\+\\s*Total|Total\\s*\\+\\s*Values\\s*\\[\\s*Counter\\s*\\])$'),apply:{11:'Total ← Total + Number'}},
+  {line:16,why:'The division is upside down',fix:'Average ← Total / Counter',acc:RX('^Average\\s*←\\s*Total\\s*\\/\\s*Counter$'),apply:{16:'Average ← Total / Counter'}}],
+ notes:{8:'Good spot: Number is never declared. But the mark scheme\'s four errors are on other lines.',15:'Line 15 is fine: Counter starts at 1, so after n numbers it is n + 1, and subtracting 1 gives n.',5:'Line 05 is fine: it works with line 15, which subtracts 1 at the end.'},
+ run:{desc:'inputs 4, 7, 8, then -1 → average 19 / 3 = 6.33',inputs:()=>['4','7','8','-1'],check:r=>/average is\s*6\.33\b/i.test(lastMsg(r))}});
+
+/* ===== 6 Question bank ===== */
+{const r1=refreshMT;markTable('#mt2',[['P1','P1 Bubble sort',4],['P2','P2 Password check',4],['P3','P3 Grade function',4],['P4','P4 Rainfall 2D array',4],['P5','P5 Sum of digits',3],['P6','P6 Product search',4]]);const r2=refreshMT;refreshMT=()=>{r1();r2();};}
+const outs=r=>r.out.split('\n').filter(l=>l&&!l.startsWith('> ')&&!l.startsWith('#T|'));
+
+fixQ('#bank',{id:'P1',n:4,title:'P1: Bubble sort (descending)',hint:'4 errors: 1 starting value, 1 loop bound, 1 comparison, 1 swap.',
+ intro:'<p>The array <code>Scores[1:8]</code> already contains 8 whole-number scores. The algorithm should sort the scores into <b>descending</b> order (highest first) using a bubble sort that stops when a pass makes no swaps. It then outputs the sorted scores.</p>',
+ src:`DECLARE Scores : ARRAY[1:8] OF INTEGER
+DECLARE Temp, Index : INTEGER
+DECLARE Swapped : BOOLEAN
+REPEAT
+   Swapped ← TRUE
+   FOR Index ← 1 TO 8
+      IF Scores[Index] > Scores[Index + 1]
+         THEN
+            Temp ← Scores[Index]
+            Scores[Index] ← Scores[Index + 1]
+            Scores[Index + 1] ← Scores[Index]
+            Swapped ← TRUE
+      ENDIF
+   NEXT Index
+UNTIL Swapped = FALSE
+FOR Index ← 1 TO 8
+   OUTPUT Scores[Index]
+NEXT Index`,
+ errors:[
+  {line:5,why:'Swapped must be reset to FALSE at the start of each pass, or the loop never ends',fix:'Swapped ← FALSE',acc:RX('^Swapped\\s*←\\s*FALSE$'),apply:{5:'Swapped ← FALSE'}},
+  {line:6,why:'Index + 1 must not go past 8, so the last pair is 7 and 8',fix:'FOR Index ← 1 TO 7',acc:RX('^FOR\\s+Index\\s*←\\s*1\\s+TO\\s+7$'),apply:{6:'FOR Index ← 1 TO 7'}},
+  {line:7,why:'For descending order, swap when the first is smaller',fix:'IF Scores[Index] < Scores[Index + 1]',acc:RX('^IF\\s+Scores\\s*\\[\\s*Index\\s*\\]\\s*<\\s*Scores\\s*\\[\\s*Index\\s*\\+\\s*1\\s*\\](\\s+THEN)?$','^IF\\s+Scores\\s*\\[\\s*Index\\s*\\+\\s*1\\s*\\]\\s*>\\s*Scores\\s*\\[\\s*Index\\s*\\](\\s+THEN)?$'),apply:{7:'IF Scores[Index] < Scores[Index + 1]'}},
+  {line:11,why:'Scores[Index] has already been overwritten: use the copy in Temp',fix:'Scores[Index + 1] ← Temp',acc:RX('^Scores\\s*\\[\\s*Index\\s*\\+\\s*1\\s*\\]\\s*←\\s*Temp$'),apply:{11:'Scores[Index + 1] ← Temp'}}],
+ notes:{12:'Line 12 is correct: a swap was made, so Swapped becomes TRUE.',15:'Line 15 is correct: stop when a pass makes no swaps.'},
+ run:{after:3,cases:[
+  {desc:'45 12 78 33 90 21 67 54 → 90 78 67 54 45 33 21 12',setup:0,check:r=>outs(r).join(' ')==='90 78 67 54 45 33 21 12'}],
+  setup:`Scores[1] ← 45
+Scores[2] ← 12
+Scores[3] ← 78
+Scores[4] ← 33
+Scores[5] ← 90
+Scores[6] ← 21
+Scores[7] ← 67
+Scores[8] ← 54`}});
+
+fixQ('#bank',{id:'P2',n:4,title:'P2: Password check (string handling)',hint:'4 errors: 1 starting value, 1 loop bound, 1 AND/OR, 1 boundary (&gt; or &gt;=).',
+ intro:'<p>A password must be <b>between 8 and 20 characters long (inclusive)</b> and contain <b>at least one digit</b>. The algorithm inputs a password, outputs "Invalid password" if it is not valid, and repeats until a valid password is entered. It then outputs "Password accepted".</p>',
+ src:`DECLARE Password : STRING
+DECLARE Valid : BOOLEAN
+DECLARE Digits, Index : INTEGER
+REPEAT
+   OUTPUT "Enter a password"
+   INPUT Password
+   Digits ← 1
+   FOR Index ← 1 TO 8
+      IF SUBSTRING(Password, Index, 1) >= "0" OR SUBSTRING(Password, Index, 1) <= "9"
+         THEN
+            Digits ← Digits + 1
+      ENDIF
+   NEXT Index
+   Valid ← LENGTH(Password) > 8 AND LENGTH(Password) <= 20 AND Digits > 0
+   IF Valid = FALSE
+      THEN
+         OUTPUT "Invalid password"
+   ENDIF
+UNTIL Valid = TRUE
+OUTPUT "Password accepted"`,
+ errors:[
+  {line:7,why:'The digit count must start at 0 for each password',fix:'Digits ← 0',acc:RX('^Digits\\s*←\\s*0$'),apply:{7:'   Digits ← 0'}},
+  {line:8,why:'Only the first 8 characters are checked: every character must be checked',fix:'FOR Index ← 1 TO LENGTH(Password)',acc:RX('^FOR\\s+Index\\s*←\\s*1\\s+TO\\s+LENGTH\\s*\\(\\s*Password\\s*\\)$'),apply:{8:'   FOR Index ← 1 TO LENGTH(Password)'}},
+  {line:9,why:'With OR, every character counts as a digit: the character must be between "0" AND "9"',fix:'IF SUBSTRING(Password, Index, 1) >= "0" AND SUBSTRING(Password, Index, 1) <= "9"',acc:RX('^IF\\s+SUBSTRING\\s*\\(\\s*Password\\s*,\\s*Index\\s*,\\s*1\\s*\\)\\s*>=\\s*"0"\\s+AND\\s+SUBSTRING\\s*\\(\\s*Password\\s*,\\s*Index\\s*,\\s*1\\s*\\)\\s*<=\\s*"9"(\\s+THEN)?$'),apply:{9:'      IF SUBSTRING(Password, Index, 1) >= "0" AND SUBSTRING(Password, Index, 1) <= "9"'}},
+  {line:14,why:'8 characters is allowed (inclusive), so use &gt;=',fix:'Valid ← LENGTH(Password) >= 8 AND LENGTH(Password) <= 20 AND Digits > 0',acc:RX('^Valid\\s*←\\s*LENGTH\\s*\\(\\s*Password\\s*\\)\\s*>=\\s*8\\s+AND\\s+LENGTH\\s*\\(\\s*Password\\s*\\)\\s*<=\\s*20\\s+AND\\s+Digits\\s*>\\s*0$','^Valid\\s*←\\s*LENGTH\\s*\\(\\s*Password\\s*\\)\\s*>=\\s*8\\s+AND\\s+LENGTH\\s*\\(\\s*Password\\s*\\)\\s*<=\\s*20\\s+AND\\s+Digits\\s*>=\\s*1$'),apply:{14:'   Valid ← LENGTH(Password) >= 8 AND LENGTH(Password) <= 20 AND Digits > 0'}}],
+ notes:{19:'Line 19 is correct: repeat until a valid password is entered.'},
+ run:{cases:[
+  {desc:'"abc1" (too short), "abcdefgh" (no digit), then "pass1234" (exactly 8, valid)',inputs:['abc1','abcdefgh','pass1234'],check:r=>{const L=outs(r).filter(l=>!/^Enter/.test(l));return L.join('|')==='Invalid password|Invalid password|Password accepted';}},
+  {desc:'"abcdefghijk7": 12 characters, digit at the end → valid first time',inputs:['abcdefghijk7'],check:r=>outs(r).filter(l=>!/^Enter/.test(l)).join('|')==='Password accepted'},
+  {desc:'a 21-character password is rejected, then "x9yz8wq7" is accepted',inputs:['abcdefghijklmnopqrst1','x9yz8wq7'],check:r=>outs(r).filter(l=>!/^Enter/.test(l)).join('|')==='Invalid password|Password accepted'}]}});
+
+fixQ('#bank',{id:'P3',n:4,title:'P3: Grade function (CASE)',hint:'4 errors: 1 CASE range, 1 wrong value returned, 1 local variable used outside the function, 1 wrong variable in an output.',
+ intro:'<p>The function <code>Grade()</code> takes a mark out of 100 and returns a grade: 80 or more is "A", 60 to 79 is "B", 40 to 59 is "C" and below 40 is "U". The main program inputs 5 marks, outputs the grade for each mark, and outputs how many marks are grade A.</p>',
+ src:`FUNCTION Grade(Mark : INTEGER) RETURNS CHAR
+   DECLARE G : CHAR
+   CASE OF Mark
+      80 TO 100 : G ← 'A'
+      61 TO 79 : G ← 'B'
+      40 TO 59 : G ← 'C'
+      OTHERWISE : G ← 'U'
+   ENDCASE
+   RETURN Mark
+ENDFUNCTION
+DECLARE Count, Index, M : INTEGER
+DECLARE Result : CHAR
+Count ← 0
+FOR Index ← 1 TO 5
+   INPUT M
+   Result ← Grade(M)
+   OUTPUT Mark, " is grade ", Result
+   IF Result = 'A'
+      THEN
+         Count ← Count + 1
+   ENDIF
+NEXT Index
+OUTPUT "Number of A grades: ", Index`,
+ errors:[
+  {line:5,why:'A mark of 60 is grade B, but 61 TO 79 sends it to OTHERWISE',fix:"60 TO 79 : G ← 'B'",acc:RX("^60\\s+TO\\s+79\\s*:\\s*G\\s*←\\s*['\"]B['\"]$"),apply:{5:"      60 TO 79 : G ← 'B'"}},
+  {line:9,why:'The function must return the grade, not the mark',fix:'RETURN G',acc:RX('^RETURN\\s+G$'),apply:{9:'   RETURN G'}},
+  {line:17,why:'Mark is the parameter, a local variable of Grade(). The main program\'s mark is M',fix:'OUTPUT M, " is grade ", Result',acc:RX('^OUTPUT\\s+M\\s*,\\s*"[^"]*"\\s*,\\s*Result$'),apply:{17:'   OUTPUT M, " is grade ", Result'}},
+  {line:23,why:'Outputs the loop counter instead of the number of A grades',fix:'OUTPUT "Number of A grades: ", Count',acc:RX('^OUTPUT\\s+"[^"]*"\\s*,\\s*Count$'),apply:{23:'OUTPUT "Number of A grades: ", Count'}}],
+ notes:{1:'Line 01 is correct: a grade is a single character, so CHAR is fine.',16:'Line 16 is correct: the function is called and its value used.'},
+ run:{cases:[
+  {desc:'85, 60, 79, 40, 39 → A, B, B, C, U; 1 grade A',inputs:['85','60','79','40','39'],check:r=>outs(r).join('|')==='85 is grade A|60 is grade B|79 is grade B|40 is grade C|39 is grade U|Number of A grades: 1'},
+  {desc:'80, 100, 59, 0, 80 → A, A, C, U, A; 3 grade A',inputs:['80','100','59','0','80'],check:r=>outs(r).join('|')==='80 is grade A|100 is grade A|59 is grade C|0 is grade U|80 is grade A|Number of A grades: 3'}]}});
+
+fixQ('#bank',{id:'P4',n:4,title:'P4: Rainfall (2D array)',hint:'4 errors: 1 data type, 1 statement in the wrong place, 1 loop bound, 1 index order.',
+ intro:'<p>The 2D array <code>Rain[1:3, 1:12]</code> already stores the rainfall in mm (to 1 decimal place) for 3 towns (rows) over 12 months (columns). The algorithm should output the total rainfall for each town, and the average monthly rainfall for each town rounded to 1 decimal place.</p>',
+ src:`DECLARE Rain : ARRAY[1:3, 1:12] OF REAL
+DECLARE Town, Month : INTEGER
+DECLARE Total : INTEGER
+Total ← 0
+FOR Town ← 1 TO 3
+   FOR Month ← 1 TO 3
+      Total ← Total + Rain[Month, Town]
+   NEXT Month
+   OUTPUT "Town ", Town, " total: ", Total
+   OUTPUT "Town ", Town, " average: ", ROUND(Total / 12, 1)
+NEXT Town`,
+ errors:[
+  {line:3,why:'Rainfall has decimals, so the total must be REAL',fix:'DECLARE Total : REAL',acc:RX('^DECLARE\\s+Total\\s*:\\s*REAL$'),apply:{3:'DECLARE Total : REAL'}},
+  {line:[4,5],why:'Total must be reset for each town: Total ← 0 goes inside the outer loop, before the inner loop',fix:'Move Total ← 0 to after FOR Town ← 1 TO 3 (swap lines 04 and 05)',
+   acc:(t,ln)=>ln===5?/Total\s*←\s*0|FOR\s+Town|swap|move|after|inside/i.test(t):/after|inside|below|line\s*0?5|swap|move|^FOR\s+Town/i.test(t),apply:{4:'FOR Town ← 1 TO 3',5:'   Total ← 0'}},
+  {line:6,why:'There are 12 months',fix:'FOR Month ← 1 TO 12',acc:RX('^FOR\\s+Month\\s*←\\s*1\\s+TO\\s+12$'),apply:{6:'   FOR Month ← 1 TO 12'}},
+  {line:7,why:'The row is the town and the column is the month: Rain[Town, Month]',fix:'Total ← Total + Rain[Town, Month]',acc:RX('^Total\\s*←\\s*Total\\s*\\+\\s*Rain\\s*\\[\\s*Town\\s*,\\s*Month\\s*\\]$'),apply:{7:'      Total ← Total + Rain[Town, Month]'}}],
+ notes:{10:'Line 10 is correct: average per month = Total / 12, rounded to 1 d.p.'},
+ run:{after:2,setup:`FOR T ← 1 TO 3
+FOR Mo ← 1 TO 12
+Rain[T, Mo] ← T * 10 + Mo * 2.5
+NEXT Mo
+NEXT T`,cases:[{desc:'Town 1: total 315, average 26.3 · Town 2: 435, 36.3 · Town 3: 555, 46.3',
+  check:r=>{const L=outs(r);const n=l=>+(l.split(': ')[1]);return L.length===6&&[315,26.3,435,36.3,555,46.3].every((v,i)=>Math.abs(n(L[i])-v)<1e-6);}}]}});
+
+fixQ('#bank',{id:'P5',n:3,title:'P5: Sum of digits (DIV and MOD)',hint:'3 errors: 1 loop condition, 1 DIV/MOD mix-up, 1 calculation that gives a decimal.',
+ intro:'<p>The algorithm inputs a positive whole number and outputs the sum of its digits. For example, 4725 gives 4 + 7 + 2 + 5 = 18. It takes the last digit each time, adds it to the sum, then removes that digit from the number.</p>',
+ src:`DECLARE Number, Digit, Sum : INTEGER
+OUTPUT "Enter a positive whole number"
+INPUT Number
+Sum ← 0
+WHILE Number < 0 DO
+   Digit ← DIV(Number, 10)
+   Sum ← Sum + Digit
+   Number ← Number / 10
+ENDWHILE
+OUTPUT "Sum of digits: ", Sum`,
+ errors:[
+  {line:5,why:'The loop must run while there are digits left',fix:'WHILE Number > 0 DO',acc:RX('^WHILE\\s+(Number\\s*>\\s*0|Number\\s*<>\\s*0|0\\s*<\\s*Number|Number\\s*>=\\s*1)(\\s+DO)?$'),apply:{5:'WHILE Number > 0 DO'}},
+  {line:6,why:'The last digit is the remainder after dividing by 10',fix:'Digit ← MOD(Number, 10)',acc:RX('^Digit\\s*←\\s*MOD\\s*\\(\\s*Number\\s*,\\s*10\\s*\\)$'),apply:{6:'   Digit ← MOD(Number, 10)'}},
+  {line:8,why:'/ gives a decimal (472.5): use integer division to remove the last digit',fix:'Number ← DIV(Number, 10)',acc:RX('^Number\\s*←\\s*DIV\\s*\\(\\s*Number\\s*,\\s*10\\s*\\)$'),apply:{8:'   Number ← DIV(Number, 10)'}}],
+ notes:{4:'Line 04 is correct: the sum starts at 0.',7:'Line 07 is correct once Digit is the last digit.'},
+ run:{cases:[{desc:'4725 → 18',inputs:['4725'],check:r=>/Sum of digits:\s*18$/.test(lastMsg(r))},{desc:'9 → 9',inputs:['9'],check:r=>/Sum of digits:\s*9$/.test(lastMsg(r))},{desc:'1000 → 1',inputs:['1000'],check:r=>/Sum of digits:\s*1$/.test(lastMsg(r))}]}});
+
+fixQ('#bank',{id:'P6',n:4,title:'P6: Product search (linear search)',hint:'4 errors: 2 starting values, 1 AND/OR, 1 wrong variable in an output.',
+ intro:'<p>The array <code>Products[1:50]</code> already stores 50 product codes. The algorithm inputs a code, searches the array using a linear search that <b>stops as soon as the code is found</b>, and outputs the position of the code or "Not found".</p>',
+ src:`DECLARE Products : ARRAY[1:50] OF STRING
+DECLARE Index : INTEGER
+DECLARE Found : BOOLEAN
+DECLARE Code : STRING
+INPUT Code
+Found ← TRUE
+Index ← 0
+WHILE Found = FALSE OR Index <= 50 DO
+   IF Products[Index] = Code
+      THEN
+         Found ← TRUE
+      ELSE
+         Index ← Index + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE
+   THEN
+      OUTPUT "Found at position ", Code
+   ELSE
+      OUTPUT "Not found"
+ENDIF`,
+ errors:[
+  {line:6,why:'Nothing has been found yet. If Found starts TRUE, the loop never runs',fix:'Found ← FALSE',acc:RX('^Found\\s*←\\s*FALSE$'),apply:{6:'Found ← FALSE'}},
+  {line:7,why:'The array starts at index 1',fix:'Index ← 1',acc:RX('^Index\\s*←\\s*1$'),apply:{7:'Index ← 1'}},
+  {line:8,why:'Keep searching only while not found AND there are items left',fix:'WHILE Found = FALSE AND Index <= 50 DO',acc:RX('^WHILE\\s+Found\\s*=\\s*FALSE\\s+AND\\s+Index\\s*<=\\s*50(\\s+DO)?$','^WHILE\\s+Index\\s*<=\\s*50\\s+AND\\s+Found\\s*=\\s*FALSE(\\s+DO)?$','^WHILE\\s+NOT\\s+Found\\s+AND\\s+Index\\s*<=\\s*50(\\s+DO)?$'),apply:{8:'WHILE Found = FALSE AND Index <= 50 DO'}},
+  {line:18,why:'Must output the position (Index), not the code',fix:'OUTPUT "Found at position ", Index',acc:RX('^OUTPUT\\s+"[^"]*"\\s*,\\s*Index$'),apply:{18:'      OUTPUT "Found at position ", Index'}}],
+ notes:{13:'Line 13 is correct: Index only moves on when the code is not found.',16:'Line 16 is correct.'},
+ run:{after:4,setup:`FOR P ← 1 TO 50
+Products[P] ← "P" & (100 + P)
+NEXT P`,cases:[
+  {desc:'P137 → Found at position 37',inputs:['P137'],check:r=>/Found at position\s*37$/.test(lastMsg(r))},
+  {desc:'P101 → Found at position 1',inputs:['P101'],check:r=>/Found at position\s*1$/.test(lastMsg(r))},
+  {desc:'P150 → Found at position 50 (last item)',inputs:['P150'],check:r=>/Found at position\s*50$/.test(lastMsg(r))},
+  {desc:'X999 → Not found',inputs:['X999'],check:r=>/^Not found$/.test(lastMsg(r))}]}});
+
+/* ===== 7 Exit ===== */
+quiz([
+ ['What does an "identify the error" answer need to get the mark?',['Just the line number','The line number and the corrected statement','A description of the error only','The whole algorithm rewritten'],1],
+ ['A variable that stores a customer\'s name should be declared as…',['INTEGER','REAL','STRING','BOOLEAN'],2],
+ ['To find the HIGHEST value, Highest should start at…',['a very high value, e.g. 9999','a very low value, e.g. -1','the counter','the array'],1],
+ ['RunTime is in seconds. Which statement gives the seconds left over after the whole minutes?',['RunSecs ← DIV(RunTime, 60)','RunSecs ← MOD(RunTime, 60)','RunSecs ← RunTime / 60','RunSecs ← RunTime * 60'],1],
+ ['A loop should keep going until -1 is entered. Which condition is correct?',['WHILE Number = -1 DO','WHILE Number &lt;&gt; -1 DO','WHILE Number &gt; -1 OR Number &lt; -1 DO','UNTIL Number &lt;&gt; -1'],1],
+ ['Totalling each row of a 2D array: where does <code>Total ← 0</code> go?',['Before both loops','Inside the outer loop, before the inner loop','Inside the inner loop','After both loops'],1],
+ ['A bubble sort on <code>Scores[1:8]</code> compares <code>Scores[Index]</code> with <code>Scores[Index + 1]</code>. The inner loop should be…',['FOR Index ← 1 TO 8','FOR Index ← 0 TO 8','FOR Index ← 1 TO 7','FOR Index ← 2 TO 8'],2],
+ ['Which of these makes a program more maintainable?',['Using single-letter variable names','Using meaningful identifiers and comments','Writing all the code on one line','Using as few variables as possible'],1]],'#quiz','#quizSubmit','#quizFb','s7');
+reflect(['Data types in DECLARE','Starting values','INPUT vs OUTPUT and indexes','Calculations (DIV, MOD, averages)','Loop conditions','Statements in the right place','Writing full corrections'],()=>{
+  const bank=[['P1',4],['P2',4],['P3',4],['P4',4],['P5',3],['P6',4]];
+  const parts=[['F1',5],['F1b',2],['wF1c',4],['F2',4],['wF2b',2],['F3',4],['F3b',4],['F3c',1],['F4',4],['F4b',1],['F5',4]];
+  return `Find and Fix the Errors (0478) – lesson summary\nExam questions: ${parts.map(([k,m])=>k.replace('w','')+' '+(chScore[k]??'-')+'/'+m).join(', ')} (total ${parts.reduce((s,[k])=>s+(chScore[k]||0),0)}/35)\nQuestion bank: ${bank.map(([k,m])=>k+' '+(chScore[k]??'-')+'/'+m).join(', ')} (total ${bank.reduce((s,[k])=>s+(chScore[k]||0),0)}/23)`;});
+</script>
+</body>
+</html>

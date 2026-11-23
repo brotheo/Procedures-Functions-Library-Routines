@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and Fix the Errors – Teacher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;--brand:#0f766e;--brand-soft:#e6f5f3;
+  --ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;--warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;padding:26px 16px 20px;position:relative}
+.hero h1{margin:6px 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.lock{background:#fde68a;color:#713f12}
+.hbtns{position:absolute;top:14px;right:16px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.timerbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.timerbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
+.clock{font:700 26px "JetBrains Mono",monospace;min-width:92px}
+.phase-now{font-weight:700}
+.phase-left{color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:8px 13px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.track{display:flex;width:100%;height:10px;border-radius:99px;overflow:hidden;background:var(--chip)}
+.track div{height:100%;border-right:2px solid var(--card);cursor:pointer;opacity:.35}
+.track div.past{opacity:.7}.track div.now{opacity:1}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}
+section.card.now{border:2px solid var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+h3{margin:18px 0 6px;font-size:16px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{margin:0}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid2 table{display:block;overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:12px 14px;background:var(--chip)}
+.box h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.box ul{margin:0;padding-left:18px}
+.say{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:10px 0}
+.say::before{content:"💬 Say: ";font-weight:700;color:var(--brand)}
+.watch{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0}
+.watch::before{content:"👀 Watch for: ";font-weight:700;color:var(--warn)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:780px){.diff{grid-template-columns:1fr}}
+.diff div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.diff b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre.code{font:13.5px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;margin:6px 0;overflow:auto;white-space:pre}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.alert{background:var(--bad-soft);border:1px solid var(--bad);color:var(--ink);border-radius:10px;padding:12px 14px;margin:12px 0}
+.alert b{color:var(--bad)}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.ans{color:var(--ok);font-weight:700}
+@media print{
+  .timerbar,.hbtns{display:none}
+  body{background:#fff;color:#000}
+  section.card{break-inside:avoid;border:1px solid #ccc}
+  details{border:0;padding:0}
+}
+.card>table{display:block;overflow-x:auto}.card{min-width:0}.xq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.xq h3{margin:0 0 6px}.badge{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:6px}.xq details summary{cursor:pointer;font-weight:700}.xq pre{max-width:100%}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hbtns"><button id="printBtn">🖨 Print</button><button id="themeBtn">◐ Theme</button></div>
+  <div class="wrap" style="padding-bottom:0">
+    <span class="tag lock">🔒 Teacher only</span><span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 min</span><span class="tag">Algorithm design · Errors</span>
+    <h1>Teacher Guide: Find and Fix the Errors</h1>
+    <p>12-card error-type starter, a six-point checklist, a bug hunt, "would it get the mark?" and five past-paper find-and-fix questions with auto-marking and test runs (35 marks), plus a 23-mark question bank.</p>
+  </div>
+</header>
+
+<div class="timerbar"><div class="wrap">
+  <span class="clock" id="clock">60:00</span>
+  <div style="flex:1;min-width:200px">
+    <div><span class="phase-now" id="phaseNow">Ready</span> <span class="phase-left" id="phaseLeft"></span></div>
+    <div class="track" id="track" style="margin-top:6px"></div>
+  </div>
+  <button class="btn" id="startBtn">▶ Start</button>
+  <button class="btn ghost" id="resetBtn">↺ Reset</button>
+</div></div>
+
+<main class="wrap">
+<section class="card" id="overview">
+  <h2>Lesson overview</h2>
+  <div class="grid3">
+    <div class="box"><h4>Learning objectives</h4><ul><li>Identify errors in a given algorithm using a systematic checklist</li><li>Suggest corrections in a form that gets the mark</li><li>Answer the follow-up parts: rounding, validation, maintainability, naming the algorithm</li></ul></div>
+    <div class="box"><h4>Success criteria</h4><ul><li>I read the description first and check the code against it</li><li>I give the line number and the whole corrected statement</li><li>I check types, starting values, INPUT/OUTPUT, calculations, loops and indexes</li></ul></div>
+    <div class="box"><h4>Prior knowledge</h4><ul><li>DECLARE and data types</li><li>Totalling, counting, max/min, linear search</li><li>DIV, MOD, ROUND, RANDOM</li><li>Validation loops</li></ul><h4 style="margin-top:10px">Keywords</h4>error, correction, initialise, data type, validation, maintainable</div>
+  </div>
+  <h3>Lesson flow at a glance</h3>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Phase</th><th>Activity type</th><th>Grouping</th></tr></thead><tbody id="flowTable"></tbody></table></div>
+  <h3>Before the lesson</h3>
+  <ul><li>The five exam questions are the past-paper questions you supplied. Students type the line number and the correction, and the page marks each row: ✓ 1 mark, "right line but correction not accepted", or "no error on that line". For lines that are a common false alarm, it explains why the line is correct.</li>
+  <li><b>▶ Run with my accepted fixes</b> applies only the corrections that scored, then runs the code on hidden test data (500 heights, 250 runners, 1000 accounts). Students see the remaining errors as real symptoms.</li>
+  <li>The marking accepts the standard forms of each correction. If a student's wording is a valid alternative that the page rejects, use your judgement and award the mark.</li>
+  <li>Every find-and-fix question has a <b>💡 Hint</b> button that lists the types of error (e.g. "1 data type, 1 starting value…"). It's useful for support without giving the lines away.</li>
+  <li>The runner now enforces types: a decimal assigned to an INTEGER, or a STRING passed to DIV or MOD, is reported as a type error.</li></ul>
+</section>
+
+<section class="card phase" id="p1">
+  <div class="sec-head"><div class="num">1</div><h2>Starter: What kind of error?</h2><span class="time">0–4 min</span></div>
+  <table><thead><tr><th>Card</th><th>Type</th><th>Correction</th></tr></thead><tbody>
+  <tr><td>Names … OF INTEGER</td><td class="ans">Data type</td><td>OF STRING</td></tr>
+  <tr><td>Total ← 1</td><td class="ans">Start value</td><td>Total ← 0</td></tr>
+  <tr><td>INPUT Marks[Index]</td><td class="ans">Variable / index</td><td>Marks[Count]</td></tr>
+  <tr><td>Average ← Count / Total</td><td class="ans">Calculation</td><td>Total / Count</td></tr>
+  <tr><td>OUTPUT Password</td><td class="ans">INPUT / OUTPUT</td><td>INPUT Password</td></tr>
+  <tr><td>WHILE Number = -1</td><td class="ans">Loop / condition</td><td>Number &lt;&gt; -1</td></tr>
+  <tr><td>Highest ← 9999</td><td class="ans">Start value</td><td>Highest ← -1</td></tr>
+  <tr><td>Secs ← DIV(Time, 60)</td><td class="ans">Calculation</td><td>MOD(Time, 60)</td></tr>
+  <tr><td>IF Mark &gt; 50 (50 or more)</td><td class="ans">Loop / condition</td><td>IF Mark &gt;= 50</td></tr>
+  <tr><td>FOR Count ← 1 TO 99 (100 values)</td><td class="ans">Loop / condition</td><td>TO 100</td></tr>
+  <tr><td>DECLARE Average : INTEGER</td><td class="ans">Data type</td><td>REAL</td></tr>
+  <tr><td>OUTPUT Names[Counter] after the loop</td><td class="ans">Variable / index</td><td>Names[Index]</td></tr></tbody></table>
+</section>
+
+<section class="card phase" id="p2">
+  <div class="sec-head"><div class="num">2</div><h2>The error checklist and worked example</h2><span class="time">4–11 min</span></div>
+  <p>Six checks: data types, starting values, INPUT/OUTPUT, calculations, loops and conditions, variables and indexes. The worked example finds the lowest of 10 numbers:</p>
+  <ul><li>Line 03: <span class="ans">Lowest ← 9999</span> (a starting value of 0 is never beaten)</li><li>Line 06: <span class="ans">IF Nums[Count] &lt; Lowest</span></li><li>Line 08: <span class="ans">Lowest ← Nums[Count]</span></li></ul>
+  <p>With the test inputs, the fixed code outputs <code>Lowest: 3</code>.</p>
+  <div class="say">The description is the specification. Read it first and underline every promise it makes: data types, what is input, what is output. Then check the code against each promise.</div>
+</section>
+
+<section class="card phase" id="p3">
+  <div class="sec-head"><div class="num">3</div><h2>Activity A: Bug hunt</h2><span class="time">11–17 min</span></div>
+  <table><thead><tr><th>Line</th><th>Bug</th><th>Fix</th></tr></thead><tbody>
+  <tr><td>11</td><td>Hot ← 1</td><td>Hot ← 0</td></tr><tr><td>13</td><td>FOR Day ← 1 TO 8 (runner: "Index 8 is outside the bounds")</td><td>TO 7</td></tr><tr><td>20</td><td>Highest ← Day</td><td>Highest ← Temps[Day]</td></tr></tbody></table>
+  <p>Expected output: <span class="ans">Hot days: 3</span>, <span class="ans">Highest: 35.5</span>. 30 is not above 30, so it isn't a hot day.</p>
+</section>
+
+<section class="card phase" id="p4">
+  <div class="sec-head"><div class="num">4</div><h2>Activity B: Would it get the mark?</h2><span class="time">17–21 min</span></div>
+  <table><tbody>
+  <tr><td>"Line 03 is wrong."</td><td class="ans">No mark</td><td>no correction</td></tr>
+  <tr><td>"Line 03: Lowest ← 9999"</td><td class="ans">Mark</td><td></td></tr>
+  <tr><td>"Line 06: IF Nums[Count] &lt; Lowest"</td><td class="ans">Mark</td><td></td></tr>
+  <tr><td>"Line 08: Lowest ← Nums"</td><td class="ans">No mark</td><td>missing index</td></tr>
+  <tr><td>"Line 07: Lowest ← Nums[Count]"</td><td class="ans">No mark</td><td>wrong line number</td></tr>
+  <tr><td>"Line 03: Lowest ← Nums[1]"</td><td class="ans">No mark</td><td>nothing has been input yet at line 03</td></tr>
+  <tr><td>"Line 08: Lowest ← Nums[Count]"</td><td class="ans">Mark</td><td></td></tr></tbody></table>
+</section>
+
+<section class="card phase" id="p5">
+  <div class="sec-head"><div class="num">5</div><h2>Exam questions [35]</h2><span class="time">21–55 min</span></div>
+  <p>Exam conditions. Students who finish early can "Run with my accepted fixes" on every question. If time is short, set Q5 for homework.</p>
+
+  <div class="xq"><h3>Q1 Heights <span class="badge">5 + 2 + 4</span></h3>
+  <table><thead><tr><th>Line</th><th>Correction</th></tr></thead><tbody>
+  <tr><td>01</td><td><code>DECLARE Names : ARRAY[1:500] OF STRING</code></td></tr><tr><td>09</td><td><code>Total ← 0</code></td></tr>
+  <tr><td>11</td><td><code>INPUT Names[Counter]</code></td></tr><tr><td>13</td><td><code>Total ← Total + Heights[Counter]</code></td></tr>
+  <tr><td>20</td><td><code>OUTPUT "The shortest height is ", Shortest</code> (Heights[Index] also accepted)</td></tr></tbody></table>
+  <p><b>(b)</b> <code>OUTPUT "The average height is ", ROUND(Total / 500, 1)</code>: 1 mark for ROUND(…, 1), 1 for a complete OUTPUT statement.</p>
+  <p><b>(c)</b> [4] Declare <code>Tallest : REAL</code> · <code>Tallest ← 0</code> before the loop · in the loop <code>IF Heights[Counter] &gt; Tallest THEN Tallest ← Heights[Counter]</code> · after the loop <code>OUTPUT "The tallest height is ", Tallest</code>.</p>
+  <div class="watch">False alarms: line 07 <code>Shortest ← 500</code> and line 08 <code>Index ← 0</code> are both correct. Running the fixed code shows an average of 172.1567999…, which is a good lead-in to part (b).</div></div>
+
+  <div class="xq"><h3>Q2 Guessing game <span class="badge">4 + 2</span></h3>
+  <table><tbody>
+  <tr><td>02</td><td><code>N ← ROUND(RANDOM() * 99, 0) + 1</code></td></tr>
+  <tr><td>12</td><td><code>OUTPUT "The number is higher than your guess"</code></td></tr>
+  <tr><td>14 / 15</td><td><code>Counter ← Counter + 1</code> must go after ENDIF (swap lines 14 and 15), so every guess is counted</td></tr>
+  <tr><td>17</td><td><code>OUTPUT "Well done, you took ", Counter, " attempts"</code></td></tr></tbody></table>
+  <p><b>(b)</b> One method (meaningful identifiers, comments, indentation or constants), plus an example from this algorithm, e.g. rename G → Guess and N → RandomNumber.</p>
+  <p class="phase-left">The test run fixes RANDOM() at 0.2, so N = ROUND(19.8, 0) + 1 = 21. With the line 02 bug, N = 20.8, and the guess of 21 never matches.</p></div>
+
+  <div class="xq"><h3>Q3 Race times <span class="badge">4 + 4 + 1</span></h3>
+  <table><tbody>
+  <tr><td>05</td><td><code>DECLARE RunTime : INTEGER</code></td></tr><tr><td>11</td><td><code>INPUT RunTime</code></td></tr>
+  <tr><td>13</td><td><code>RunSecs ← MOD(RunTime, 60)</code></td></tr><tr><td>16</td><td><code>Runners[Index] ← RunName</code></td></tr></tbody></table>
+  <p><b>(b)(i)</b> Auto-marked against the boundaries 0, 1, 3600, 3601 and −5:</p>
+  <pre class="code">INPUT RunTime
+WHILE RunTime &lt; 1 OR RunTime &gt; 3600 DO
+   OUTPUT "Invalid: enter a time from 1 to 3600 seconds"
+   INPUT RunTime
+ENDWHILE</pre>
+  <p><b>(b)(ii)</b> It replaces line 11 (INPUT RunTime), before RunMins is calculated on line 12.</p>
+  <div class="watch">An IF instead of a loop checks only once, so the student loses the "error message and ask again" and "below 1" marks.</div></div>
+
+  <div class="xq"><h3>Q4 Account search <span class="badge">4 + 1</span></h3>
+  <table><tbody>
+  <tr><td>03</td><td><code>DECLARE AccountID : STRING</code> (the ID contains letters)</td></tr><tr><td>05</td><td><code>INPUT AccountID</code></td></tr>
+  <tr><td>07</td><td><code>IF AccountID = Accounts[Row, 1]</code></td></tr><tr><td>09</td><td><code>OUTPUT "The customer's name is ", Accounts[Row, 2]</code></td></tr></tbody></table>
+  <p><b>(b)</b> <span class="ans">Linear search</span></p></div>
+
+  <div class="xq"><h3>Q5 Average <span class="badge">4</span></h3>
+  <table><tbody>
+  <tr><td>03</td><td><code>DECLARE Average : REAL</code></td></tr><tr><td>09</td><td><code>WHILE Number &lt;&gt; -1 AND Counter &lt;= 100 DO</code></td></tr>
+  <tr><td>11</td><td><code>Total ← Total + Number</code></td></tr><tr><td>16</td><td><code>Average ← Total / Counter</code></td></tr></tbody></table>
+  <div class="watch">Line 08: Number is never declared. It's a good spot, but it isn't one of the four. Line 15 (<code>Counter ← Counter - 1</code>) is correct because Counter starts at 1. Test data: inputs 4, 7, 8, then −1 should output 6.33.</div></div>
+
+  <div class="diff"><div><b>Support</b>Q1(a), Q2(a) and Q4. Let them keep the section 2 checklist open, and tell them how many errors are of each type.</div><div><b>Stretch</b>Q3(b) with a REPEAT…UNTIL as well as a WHILE. Then: "Rewrite Q4 so it stops when found and outputs 'not found'."</div></div>
+</section>
+
+<section class="card phase" id="p6">
+  <div class="sec-head"><div class="num">6</div><h2>Exit ticket and reflect</h2><span class="time">55–60 min</span></div>
+  <table><tbody><tr><td>1</td><td class="ans">Line number and corrected statement</td></tr><tr><td>2</td><td class="ans">STRING</td></tr><tr><td>3</td><td class="ans">A very low value</td></tr><tr><td>4</td><td class="ans">MOD(RunTime, 60)</td></tr><tr><td>5</td><td class="ans">WHILE Number &lt;&gt; -1 DO</td></tr><tr><td>6</td><td class="ans">Inside the outer loop, before the inner loop</td></tr><tr><td>7</td><td class="ans">FOR Index ← 1 TO 7</td></tr><tr><td>8</td><td class="ans">Meaningful identifiers and comments</td></tr></tbody></table>
+  <p>Students copy a summary with every exam mark (out of 35), their question bank marks (out of 23), the exit ticket and their confidence ratings.</p>
+</section>
+
+<section class="card" id="bank">
+  <h2>Question bank answers (section 6 · 23 marks · extension / homework)</h2>
+  <p>Six more find-and-fix questions that revisit earlier topics. Each is tested on several sets of examiner data.</p>
+  <div class="xq"><h3>P1 Bubble sort, descending <span class="badge">4</span></h3><table><tbody>
+   <tr><td>05</td><td><code>Swapped ← FALSE</code> (TRUE never ends: the runner reports the loop guard)</td></tr><tr><td>06</td><td><code>FOR Index ← 1 TO 7</code></td></tr>
+   <tr><td>07</td><td><code>IF Scores[Index] &lt; Scores[Index + 1]</code></td></tr><tr><td>11</td><td><code>Scores[Index + 1] ← Temp</code></td></tr></tbody></table>
+   <p class="phase-left">Test: 45 12 78 33 90 21 67 54 → 90 78 67 54 45 33 21 12</p></div>
+  <div class="xq"><h3>P2 Password check <span class="badge">4</span></h3><table><tbody>
+   <tr><td>07</td><td><code>Digits ← 0</code></td></tr><tr><td>08</td><td><code>FOR Index ← 1 TO LENGTH(Password)</code></td></tr>
+   <tr><td>09</td><td><code>… &gt;= "0" AND … &lt;= "9"</code></td></tr><tr><td>14</td><td><code>Valid ← LENGTH(Password) &gt;= 8 AND LENGTH(Password) &lt;= 20 AND Digits &gt; 0</code></td></tr></tbody></table>
+   <p class="phase-left">Tests: abc1 / abcdefgh / pass1234 (boundary of 8 characters) · abcdefghijk7 (digit after position 8) · a 21-character password</p></div>
+  <div class="xq"><h3>P3 Grade function (CASE) <span class="badge">4</span></h3><table><tbody>
+   <tr><td>05</td><td><code>60 TO 79 : G ← 'B'</code></td></tr><tr><td>09</td><td><code>RETURN G</code></td></tr>
+   <tr><td>17</td><td><code>OUTPUT M, " is grade ", Result</code> (Mark is local to the function: the runner reports this)</td></tr><tr><td>23</td><td><code>OUTPUT "Number of A grades: ", Count</code></td></tr></tbody></table></div>
+  <div class="xq"><h3>P4 Rainfall 2D array <span class="badge">4</span></h3><table><tbody>
+   <tr><td>03</td><td><code>DECLARE Total : REAL</code></td></tr><tr><td>04 / 05</td><td>Move <code>Total ← 0</code> inside the outer loop (swap lines 04 and 05)</td></tr>
+   <tr><td>06</td><td><code>FOR Month ← 1 TO 12</code></td></tr><tr><td>07</td><td><code>Total ← Total + Rain[Town, Month]</code></td></tr></tbody></table>
+   <p class="phase-left">Test data <code>Rain[T, M] = 10T + 2.5M</code> → totals 315 / 435 / 555, averages 26.3 / 36.3 / 46.3</p></div>
+  <div class="xq"><h3>P5 Sum of digits <span class="badge">3</span></h3><table><tbody>
+   <tr><td>05</td><td><code>WHILE Number &gt; 0 DO</code></td></tr><tr><td>06</td><td><code>Digit ← MOD(Number, 10)</code></td></tr><tr><td>08</td><td><code>Number ← DIV(Number, 10)</code></td></tr></tbody></table>
+   <p class="phase-left">Tests: 4725 → 18 · 9 → 9 · 1000 → 1</p></div>
+  <div class="xq"><h3>P6 Product search <span class="badge">4</span></h3><table><tbody>
+   <tr><td>06</td><td><code>Found ← FALSE</code></td></tr><tr><td>07</td><td><code>Index ← 1</code></td></tr>
+   <tr><td>08</td><td><code>WHILE Found = FALSE AND Index &lt;= 50 DO</code></td></tr><tr><td>18</td><td><code>OUTPUT "Found at position ", Index</code></td></tr></tbody></table>
+   <p class="phase-left">Tests: P137 → 37 · P101 → 1 · P150 → 50 · X999 → Not found</p></div>
+</section>
+
+<section class="card" id="extra">
+  <h2>Common misconceptions</h2>
+  <table><tbody>
+  <tr><td>Only the line number is given</td><td>The question asks for a correction too, and each mark needs both.</td></tr>
+  <tr><td>Correction gives only part of the statement</td><td>"Names[Counter]" or "change to 0" is risky. Write the full statement.</td></tr>
+  <tr><td>Correct lines "corrected"</td><td>e.g. Shortest ← 500 or Counter ← Counter − 1. Trace them before changing them.</td></tr>
+  <tr><td>DIV / MOD mixed up</td><td>DIV = whole minutes; MOD = seconds left over.</td></tr>
+  <tr><td>Highest/lowest starting values</td><td>Highest starts low; Lowest starts high, or at the first value once it has been input.</td></tr></tbody></table>
+  <h2 style="margin-top:20px">Homework (15 min)</h2>
+  <p>Finish any exam question you didn't complete, and do the <b>question bank</b> (section 6, 23 marks). Then write your own 10-line algorithm with <b>three</b> deliberate errors of different types, plus a mark scheme, for a partner to solve next lesson.</p>
+</section>
+</main>
+
+<script>
+const phases=[{id:'p1',name:'Starter: What kind of error?',m:4,type:'Card sort',grp:'Individual',c:'#0ea5e9'},
+{id:'p2',name:'Checklist + worked example',m:7,type:'Direct instruction + run',grp:'Whole class',c:'#6366f1'},
+{id:'p3',name:'A: Bug hunt',m:6,type:'Debugging',grp:'Pairs',c:'#8b5cf6'},
+{id:'p4',name:'B: Would it get the mark?',m:4,type:'Judge answers',grp:'Pairs',c:'#a855f7'},
+{id:'p5',name:'Exam questions',m:34,type:'Exam practice (auto-marked)',grp:'Individual, exam conditions',c:'#f97316'},
+{id:'p6',name:'Exit + reflect',m:5,type:'Assessment',grp:'Individual',c:'#22c55e'}];
+const TOTAL=60*60;
+let starts=[],acc=0;phases.forEach(p=>{starts.push(acc);acc+=p.m*60;});
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+document.getElementById('flowTable').innerHTML=phases.map((p,i)=>`<tr><td>${starts[i]/60}–${(starts[i]+p.m*60)/60} min</td><td><a href="#${p.id}">${p.name}</a></td><td>${p.type}</td><td>${p.grp}</td></tr>`).join('');
+const track=document.getElementById('track');
+track.innerHTML=phases.map((p,i)=>`<div title="${p.name} (${p.m} min)" style="width:${p.m/60*100}%;background:${p.c}" data-i="${i}"></div>`).join('');
+let elapsed=0,running=false,timer=null,last=null,lastPhase=-1;
+try{const s=JSON.parse(localStorage.getItem('er0478_teacher_timer')||'null');if(s)elapsed=s.e;}catch(e){}
+function save(){try{localStorage.setItem('er0478_teacher_timer',JSON.stringify({e:elapsed}));}catch(e){}}
+function current(){for(let i=phases.length-1;i>=0;i--) if(elapsed>=starts[i]) return i; return 0;}
+function render(){
+  document.getElementById('clock').textContent=fmt(TOTAL-elapsed);
+  const i=current(),p=phases[i];
+  if(elapsed>=TOTAL){document.getElementById('phaseNow').textContent='Lesson complete';document.getElementById('phaseLeft').textContent='';}
+  else{document.getElementById('phaseNow').textContent=(i+1)+'. '+p.name;
+    document.getElementById('phaseLeft').textContent='· '+fmt(starts[i]+p.m*60-elapsed)+' left in this phase';}
+  [...track.children].forEach((d,k)=>d.className=k<i?'past':k===i&&elapsed>0?'now':'');
+  document.querySelectorAll('section.phase').forEach(s=>s.classList.toggle('now',elapsed>0&&s.id===p.id&&elapsed<TOTAL));
+}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.25);}catch(e){}}
+function tick(){const now=Date.now();elapsed+=(now-last)/1000;last=now;
+  if(elapsed>=TOTAL){elapsed=TOTAL;stop();}
+  const i=current(); if(i!==lastPhase&&running){lastPhase=i;beep();}
+  render();save();}
+function start(){running=true;last=Date.now();lastPhase=current();timer=setInterval(tick,250);document.getElementById('startBtn').textContent='⏸ Pause';}
+function stop(){running=false;clearInterval(timer);document.getElementById('startBtn').textContent='▶ Start';}
+document.getElementById('startBtn').onclick=()=>running?stop():start();
+document.getElementById('resetBtn').onclick=()=>{stop();elapsed=0;save();render();};
+track.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;elapsed=starts[+i];lastPhase=+i;save();render();
+  document.getElementById(phases[+i].id).scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('printBtn').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);print();};
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+render();
+</script>
+</body>
+</html>
