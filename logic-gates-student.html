@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Gates &amp; Truth Tables – Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#ffffff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;
+  --brand:#2563eb;--brand-soft:#eaf1ff;--ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;
+  --warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0f766e,#7c3aed);color:#fff;padding:28px 16px 22px;position:relative}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.92}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.theme-toggle{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav.steps a{flex:none;text-decoration:none;color:var(--muted);background:var(--chip);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+nav.steps a.done{background:var(--ok-soft);color:var(--ok)}
+nav.steps a.done::before{content:"✓ "}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 22px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.lead{color:var(--muted);margin:4px 0 16px}
+.task{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:12px 0}
+.task b{color:var(--brand)}
+pre.code,textarea.code{font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px;margin:0;overflow:auto;white-space:pre;tab-size:3}
+textarea.code{width:100%;min-height:240px;border:2px solid transparent;resize:vertical;outline:none}
+textarea.code:focus{border-color:var(--brand)}
+textarea.inputs{width:100%;min-height:120px;font:14px/1.6 "JetBrains Mono",monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.rgrid{display:grid;grid-template-columns:1fr 200px;gap:12px}
+@media (max-width:760px){.rgrid{grid-template-columns:1fr}}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.out{font:14px/1.5 "JetBrains Mono",monospace;background:var(--chip);border-radius:10px;padding:12px;min-height:56px;white-space:pre-wrap;margin:0}
+.fb{border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.warn{background:var(--warn-soft);color:var(--warn)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left}
+th{background:var(--chip);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+input.cell{width:100%;min-width:56px;font:15px "JetBrains Mono",monospace;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+input.cell.right{background:var(--ok-soft);border-color:var(--ok)}
+input.cell.wrong{background:var(--bad-soft);border-color:var(--bad)}
+select{font:inherit;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.scen{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+@media (max-width:560px){.scen{grid-template-columns:1fr}}
+.scen.right{border-color:var(--ok);background:var(--ok-soft)}
+.scen.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.rltp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.letter{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer;transition:transform .15s}
+.letter:hover{transform:translateY(-2px)}
+.letter .big{font-size:30px;font-weight:800;color:var(--brand);line-height:1}
+.letter .nm{font-weight:700;margin-top:4px}
+.letter .ex{font-size:13px;color:var(--muted);margin-top:4px;display:none}
+.letter.open .ex{display:block}
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:640px){.vv{grid-template-columns:1fr}}
+.vv div{border-radius:12px;padding:12px 14px}
+.vv .a{background:var(--brand-soft)}.vv .b{background:var(--warn-soft)}
+.vv h4{margin:0 0 6px}
+.vv ul{margin:0;padding-left:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.isbn{display:grid;grid-template-columns:repeat(9,minmax(46px,1fr)) ;gap:6px;overflow-x:auto}
+.chal{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.chal h3{margin:0 0 4px}
+.badge{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--chip);color:var(--muted)}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding:3px 0}
+.checks li::before{content:"○ ";color:var(--muted)}
+.checks li.y::before{content:"✓ ";color:var(--ok);font-weight:800}
+.checks li.n::before{content:"✗ ";color:var(--bad);font-weight:800}
+.model{display:none;margin-top:10px}
+.model.show{display:block}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input{margin-right:8px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lights{display:flex;gap:6px}
+.lights button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;opacity:.35}
+.lights button.on{opacity:1;border-color:var(--ink)}
+.lights .r{background:#ef4444}.lights .a{background:#f59e0b}.lights .g{background:#22c55e}
+textarea.note{width:100%;min-height:70px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+.ms{display:none;margin-top:10px}
+.ms.show{display:block}
+.ms label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.ms input{margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rule{background:var(--warn-soft);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.rule b{color:var(--warn)}
+.grid2>*{min-width:0}
+table.grid2d{width:auto;min-width:100%}
+table.grid2d td{text-align:center;font:600 18px "JetBrains Mono",monospace;min-width:64px;height:52px;position:relative;transition:background .15s}
+table.grid2d th{text-align:center;text-transform:none;letter-spacing:0;font-size:13px}
+table.grid2d td.pick{cursor:pointer}
+table.grid2d td.pick:hover{background:var(--brand-soft)}
+table.grid2d td.hit{background:var(--ok-soft);color:var(--ok)}
+table.grid2d td.miss{background:var(--bad-soft);color:var(--bad)}
+table.grid2d td.seen{background:var(--brand-soft)}
+table.grid2d td.now{background:var(--brand);color:#fff}
+table.grid2d td[data-n]::after{content:attr(data-n);position:absolute;top:3px;right:5px;font:600 10px Inter,sans-serif;opacity:.7}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.card2{font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--brand-soft);color:var(--ink);height:78px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card2 .pos{font-size:11px;color:var(--muted)}
+.card2 .v{font:700 22px "JetBrains Mono",monospace}
+.card2.up{background:var(--card)}
+.card2.hit{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:190px;padding:10px;background:var(--chip);border-radius:12px;margin-bottom:10px}
+.bar{flex:1;background:var(--brand);border-radius:8px 8px 4px 4px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;color:#fff;font:700 15px "JetBrains Mono",monospace;padding-top:4px;position:relative;transition:height .25s}
+.bar small{position:absolute;bottom:-18px;color:var(--muted);font:600 11px Inter,sans-serif}
+.bar.cmp{background:#f59e0b}.bar.swap{background:#ef4444}.bar.final{background:var(--ok)}
+.bars{margin-bottom:26px}
+.bugcode{font:14px/1.5 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.bl{display:flex;color:var(--code-ink);cursor:pointer;padding:1px 12px;white-space:pre}
+.bl:hover{background:rgba(255,255,255,.06)}
+.bl .ln{width:28px;color:#64748b;flex:none}
+.bl.sel{background:rgba(250,204,21,.22)}
+.bl.hit{background:rgba(74,222,128,.25)}
+.bl.miss{background:rgba(251,146,60,.28)}
+.bl.missed{outline:2px dashed #4ade80;outline-offset:-2px}
+@media (max-width:560px){.cards{grid-template-columns:repeat(5,1fr);gap:5px}.card2{height:64px}.card2 .v{font-size:17px}}
+.vv>*{min-width:0}
+.vv pre.code{font-size:12.5px}
+.stepcode{font:14px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.sl{display:flex;color:var(--code-ink);padding:1px 12px;white-space:pre;border-left:4px solid transparent}
+.sl .ln{width:26px;color:#64748b;flex:none}
+.sl.sub{background:rgba(99,102,241,.10)}
+.sl.on{background:rgba(250,204,21,.28);border-left-color:#facc15}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 16px}
+.howto div{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.howto span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:12px;margin-right:6px}
+details.qblock{border:2px solid var(--brand);border-radius:14px;padding:12px 14px;margin:14px 0}
+details.qblock+details.qblock{border-color:var(--warn)}
+details.qblock>summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none}
+details.qblock>summary::-webkit-details-marker{display:none}
+details.qblock>summary::before{content:"▸";font-size:18px;color:var(--muted);transition:transform .15s}
+details.qblock[open]>summary::before{transform:rotate(90deg)}
+.qtitle{font-weight:800;font-size:18px;flex:1;min-width:200px}
+.badge.big{font-size:15px;padding:4px 10px;background:var(--brand);color:#fff}
+table.dt td,table.dt th{padding:6px 8px;font-size:14px}
+.marktable{background:var(--chip);border-radius:12px;padding:10px 12px;margin:12px 0}
+.marktable table{margin-top:6px}
+.marktable td,.marktable th{padding:5px 8px;font-size:14px;background:var(--card)}
+.marktable tr.full td{background:var(--ok-soft)}
+.marktable tr.part td{background:var(--warn-soft)}
+.marktable tfoot td{font-weight:800}
+.parthead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.skill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--brand-soft);color:var(--brand)}
+.skill.w{background:var(--warn-soft);color:var(--warn)}
+.todo1{font-size:14px;color:var(--muted);margin:0}
+.todo1 b{color:var(--ink)}
+.svgwrap{overflow-x:auto;max-width:100%;padding:4px 0}
+.svgwrap svg{display:block;max-width:100%;height:auto}
+.svgwrap.mini svg{transform-origin:left top}
+.circ .gl{font:800 9px Inter,sans-serif;fill:var(--ink);pointer-events:none}
+.circ .gl.gn{font-size:8px}
+.circ .il{font:800 14px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.circ .ol{font:800 15px "JetBrains Mono",monospace;fill:var(--ink)}
+.circ .wv{font:800 11px "JetBrains Mono",monospace;fill:var(--ok)}
+.circ .inpin.tog{cursor:pointer}
+.circ .inpin.tog:hover rect{stroke:var(--brand);stroke-width:2}
+table.tt{width:auto;border-collapse:collapse}
+table.tt th,table.tt td{text-align:center;min-width:42px;padding:5px 8px;font:600 15px "JetBrains Mono",monospace}
+table.tt th.oc{background:var(--brand-soft);color:var(--brand);font-family:Inter,sans-serif;font-size:13px;text-transform:none;letter-spacing:0}
+table.tt tr.hl td{background:#fde68a;color:#1b1f2a}
+table.tt.sm th,table.tt.sm td{min-width:30px;padding:2px 6px;font-size:13px}
+.bit{width:40px;height:32px;border:2px dashed var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:800 16px "JetBrains Mono",monospace;cursor:pointer}
+.bit:not(:empty){border-style:solid;border-color:var(--brand)}
+.bit.right{background:var(--ok-soft);border-color:var(--ok)}
+.bit.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.bit:disabled{cursor:default}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.idc{border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.idc.right{border-color:var(--ok);background:var(--ok-soft)}
+.idc.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.idc select{width:100%}
+.swbox{border:1px solid var(--line);border-radius:12px;padding:12px}
+.swbox h4{margin:0 0 6px;font-size:15px}
+svg.sw{width:100%;max-width:300px;height:auto}
+svg.sw .sl{font:800 13px Inter,sans-serif;fill:var(--muted)}
+.btn.ghost.on{background:var(--ok-soft);color:var(--ok)}
+table.sumt th,table.sumt td{text-align:center;font-family:"JetBrains Mono",monospace}
+.gatecard{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+input.cell.expr{font:600 15px "JetBrains Mono",monospace}
+@media (max-width:560px){table.tt th,table.tt td{min-width:30px;padding:3px 4px;font-size:13px}table.tt th.oc{font-size:11px}.bit{width:27px;height:28px;font-size:14px}table.tt th .small{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">◐ Theme</button>
+  <div class="wrap">
+    <span class="tag">IGCSE 0478 · Paper 1</span><span class="tag">60 minutes</span><span class="tag">Boolean logic</span>
+    <h1>Logic Gates &amp; Truth Tables</h1>
+    <p>Every decision a computer makes comes down to tiny switches called <b>logic gates</b>. Today you'll flip them, recognise all six, trace circuits, turn real situations into logic expressions and answer exam questions.</p>
+  </div>
+</header>
+
+<nav class="steps"><div class="wrap" id="stepNav"></div></nav>
+
+<main class="wrap">
+
+<!-- 1 STARTER -->
+<section class="card" id="s1" data-title="Switches">
+  <div class="sec-head"><div class="num">1</div><h2>Starter: Switches and a lamp</h2><span class="time">5 min</span></div>
+  <p class="lead">Two circuits, each with two switches and a lamp. Click the switches. When does each lamp light up?</p>
+  <div class="grid2">
+    <div class="swbox"><h4>Circuit 1: switches one after the other (in series)</h4>
+      <svg viewBox="0 0 260 90" class="sw"><path d="M10 45 H60 M110 45 H150 M200 45 H230" stroke="var(--ink)" stroke-width="3"/><line id="s1A" x1="60" y1="45" x2="105" y2="25" stroke="var(--ink)" stroke-width="3"/><line id="s1B" x1="150" y1="45" x2="195" y2="25" stroke="var(--ink)" stroke-width="3"/>
+        <text x="80" y="75" class="sl">A</text><text x="170" y="75" class="sl">B</text><circle id="l1" cx="240" cy="45" r="14" fill="var(--chip)" stroke="var(--ink)" stroke-width="2"/></svg>
+      <div class="row"><button class="btn ghost" data-sw="1A">Switch A: OFF</button><button class="btn ghost" data-sw="1B">Switch B: OFF</button></div></div>
+    <div class="swbox"><h4>Circuit 2: switches side by side (in parallel)</h4>
+      <svg viewBox="0 0 260 90" class="sw"><path d="M10 45 H50 V20 H80 M125 20 H170 V45 M50 45 V70 H80 M125 70 H170 V45 H226" fill="none" stroke="var(--ink)" stroke-width="3"/><line id="s2A" x1="80" y1="20" x2="120" y2="4" stroke="var(--ink)" stroke-width="3"/><line id="s2B" x1="80" y1="70" x2="120" y2="54" stroke="var(--ink)" stroke-width="3"/>
+        <text x="96" y="40" class="sl">A</text><text x="96" y="88" class="sl">B</text><circle id="l2" cx="240" cy="45" r="14" fill="var(--chip)" stroke="var(--ink)" stroke-width="2"/></svg>
+      <div class="row"><button class="btn ghost" data-sw="2A">Switch A: OFF</button><button class="btn ghost" data-sw="2B">Switch B: OFF</button></div></div>
+  </div>
+  <div class="q">
+    <p>Circuit 1 lamp is on when… <select id="st1"><option>—</option><option>A AND B are both on</option><option>A OR B (or both) is on</option><option>only one switch is on</option></select></p>
+    <p>Circuit 2 lamp is on when… <select id="st2"><option>—</option><option>A AND B are both on</option><option>A OR B (or both) is on</option><option>only one switch is on</option></select></p>
+    <div class="row"><button class="btn" id="stCheck">Check</button></div><div class="fb" id="stFb"></div>
+  </div>
+  <div class="rule"><b>Key idea:</b> in logic, <b>1</b> means on / true and <b>0</b> means off / false. A <b>logic gate</b> takes one or two inputs (0 or 1) and gives one output (0 or 1).</div>
+</section>
+
+<!-- 2 GATES -->
+<section class="card" id="s2" data-title="6 gates">
+  <div class="sec-head"><div class="num">2</div><h2>The six logic gates</h2><span class="time">10 min</span></div>
+  <p class="lead">Pick a gate, then <b>click the input boxes</b> on the circuit to change A and B. Watch the output and the highlighted row in the truth table. Try every gate.</p>
+  <div class="tabs" id="gateTabs"></div>
+  <div class="gatecard">
+    <div class="grid2">
+      <div><div id="gateSvg" class="svgwrap"></div><p id="gateDesc" style="margin:8px 0 0"></p><p class="small" id="gateTip"></p></div>
+      <div><div id="gateTT"></div><p class="small" style="margin-top:6px">Expression: <code id="gateExpr"></code></p></div>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:14px"><table class="sumt"><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th></tr></thead><tbody id="sumT"></tbody></table></div>
+  <div class="rules" style="margin-top:12px">
+    <div class="rule"><b>NOT</b> flips the input. It is the only gate with one input.</div>
+    <div class="rule"><b>NAND</b> and <b>NOR</b> = AND / OR followed by NOT. The small circle (bubble) means NOT.</div>
+    <div class="rule"><b>XOR</b> (exclusive OR) = 1 when the inputs are <b>different</b>.</div>
+    <div class="rule"><b>Truth table rows</b> count up in binary: 00, 01, 10, 11 (and 000 … 111 for 3 inputs = 8 rows).</div>
+  </div>
+</section>
+
+<!-- 3 GATE ID -->
+<section class="card" id="s3" data-title="Name it">
+  <div class="sec-head"><div class="num">3</div><h2>Activity A: Name that gate</h2><span class="time">5 min</span></div>
+  <p class="lead">Part 1: name each gate from its <b>symbol</b>. Part 2: name each gate from its <b>truth table</b> output.</p>
+  <div class="idgrid" id="idSym"></div>
+  <div class="idgrid" id="idTT" style="margin-top:12px"></div>
+  <div class="row"><button class="btn" id="idCheck">Check all 12</button></div>
+  <div class="fb" id="idFb"></div>
+</section>
+
+<!-- 4 TRACE -->
+<section class="card" id="s4" data-title="Trace">
+  <div class="sec-head"><div class="num">4</div><h2>Activity B: Trace a circuit</h2><span class="time">8 min</span></div>
+  <p class="lead">Circuit: <code>X = (A AND B) OR NOT C</code>. Work out the middle values <b>P</b> and <b>Q</b> first. They make the output much easier.</p>
+  <div class="grid2">
+    <div><div id="trCirc" class="svgwrap"></div><p class="small">P is the AND output, Q is the NOT output. <b>Predict each row first</b>, then click A, B, C on the circuit to check any row you're unsure of.</p></div>
+    <div><div id="trTT"></div><div class="row"><button class="btn" id="trCheck">Check table</button><button class="btn ghost" id="trReset">Clear</button></div><div class="fb" id="trFb"></div></div>
+  </div>
+  <p class="small">Click a cell to enter 0, click again to change it to 1.</p>
+</section>
+
+<!-- 5 EXPRESSIONS -->
+<section class="card" id="s5" data-title="Expressions">
+  <div class="sec-head"><div class="num">5</div><h2>Activity C: Circuits ↔ expressions</h2><span class="time">7 min</span></div>
+  <p class="lead">Type logic expressions using <code>AND</code> <code>OR</code> <code>NOT</code> <code>NAND</code> <code>NOR</code> <code>XOR</code> and brackets. Your expression is <b>drawn as a circuit</b> and checked by comparing truth tables, so any correct version is accepted.</p>
+  <div id="exprTasks"></div>
+  <div class="rule"><b>Writing tips:</b> always use brackets to show which gate comes first, e.g. <code>(A AND B) OR C</code>. Put NOT right in front of what it flips: <code>NOT C</code> or <code>NOT (A OR B)</code>.</div>
+</section>
+
+<!-- 6 EXAM -->
+<section class="card" id="s6" data-title="Exam Qs">
+  <div class="sec-head"><div class="num">6</div><h2>Exam questions</h2><span class="time">25 min · 25 marks</span></div>
+  <p class="lead">Paper 1 style, in exam conditions. As in the exam, the circuits show <b>symbols only</b>, with no gate names. Answer every part, then press <b>Mark my answer</b> for that question.</p>
+  <div id="exam"></div>
+  <div class="marktable"><b>Your exam marks</b><table><thead><tr><th>Question</th><th>Max</th><th>You</th></tr></thead><tbody id="mt"></tbody></table></div>
+</section>
+
+<!-- 7 EXIT -->
+<section class="card" id="s7" data-title="Exit">
+  <div class="sec-head"><div class="num">7</div><h2>Exit ticket and reflect</h2><span class="time">5 min</span></div>
+  <div id="quiz"></div>
+  <div class="row"><button class="btn" id="quizSubmit">Check my answers</button></div>
+  <div class="fb" id="quizFb"></div>
+  <h3>How confident are you?</h3>
+  <div id="lights"></div>
+  <p style="margin-top:12px"><b>One thing I still find tricky:</b></p>
+  <textarea class="note" id="reflectNote" placeholder="e.g. remembering NAND vs NOR…"></textarea>
+  <div class="row"><button class="btn" id="copySummary">Copy my lesson summary for my teacher</button></div>
+  <div class="fb" id="sumFb"></div>
+</section>
+</main>
+
+<script>
+/* ================= Logic engine ================= */
+const GATES2=['AND','OR','NAND','NOR','XOR'];
+const OPF={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),XOR:(a,b)=>a^b};
+function lgParse(src){
+  let s=String(src||'').toUpperCase().replace(/^\s*[A-Z]\w*\s*=(?!=)\s*/,'');
+  s=s.replace(/[¬~!]/g,' NOT ').replace(/&/g,' AND ').replace(/\|/g,' OR ').replace(/[∧·.]/g,' AND ').replace(/[∨+]/g,' OR ').replace(/⊕/g,' XOR ');
+  const tk=s.match(/\(|\)|[A-Z][A-Z0-9]*|\S/g)||[];
+  let i=0;const peek=()=>tk[i];
+  const bad=x=>{throw new Error(x)};
+  if(!tk.length) bad('Type an expression first, e.g. X = (A AND B) OR NOT C');
+  function orE(){let a=andE();while(['OR','NOR','XOR'].includes(peek())){const op=tk[i++];a={t:op,a,b:andE()};}return a;}
+  function andE(){let a=notE();while(['AND','NAND'].includes(peek())){const op=tk[i++];a={t:op,a,b:notE()};}return a;}
+  function notE(){if(peek()==='NOT'){i++;return {t:'NOT',a:notE()};}return prim();}
+  function prim(){const x=tk[i];
+    if(x==='('){i++;const e=orE();if(peek()!==')')bad('A bracket "(" is never closed.');i++;return e;}
+    if(x&&/^[A-Z][A-Z0-9]*$/.test(x)&&!OPF[x]&&x!=='NOT'){i++;return {t:'VAR',n:x};}
+    if(x===')') bad('There is a ")" with no matching "(".');
+    if(x&&(OPF[x])) bad(`"${x}" needs an input on its left, e.g. A ${x} B.`);
+    if(x) bad(`I don't understand "${x}". Use AND, OR, NOT, NAND, NOR, XOR, brackets and letters.`);
+    bad('The expression ends too early: something is missing after the last gate.');}
+  const e=orE(); if(i<tk.length) bad(tk[i]===')'?'There is a ")" with no matching "(".':`Unexpected "${tk[i]}". Check for a missing AND/OR between two inputs.`);
+  return e;
+}
+function lgEval(n,env){switch(n.t){case 'VAR':return env[n.n]|0;case 'NOT':return 1-lgEval(n.a,env);default:return OPF[n.t](lgEval(n.a,env),lgEval(n.b,env));}}
+function lgVars(n,set=new Set()){if(n.t==='VAR')set.add(n.n);else{lgVars(n.a,set);if(n.b)lgVars(n.b,set);}return set;}
+function lgRows(vars){const rows=[];for(let k=0;k<(1<<vars.length);k++){const env={};vars.forEach((v,j)=>env[v]=(k>>(vars.length-1-j))&1);rows.push(env);}return rows;}
+function lgEquiv(a,b,vars){vars=vars||[...new Set([...lgVars(a),...lgVars(b)])].sort();return lgRows(vars).every(env=>lgEval(a,env)===lgEval(b,env));}
+function lgSubtrees(n,out=[]){out.push(n);if(n.a)lgSubtrees(n.a,out);if(n.b)lgSubtrees(n.b,out);return out;}
+function lgStr(n,top=true){if(n.t==='VAR')return n.n;if(n.t==='NOT')return 'NOT '+(n.a.t==='VAR'?n.a.n:'('+lgStr(n.a,false)+')');
+  const s=lgStr(n.a,false)+' '+n.t+' '+lgStr(n.b,false);return top?s:'('+s+')';}
+const lgCol=(expr,vars)=>lgRows(vars).map(env=>lgEval(typeof expr==='string'?lgParse(expr):expr,env));
+
+/* ================= Circuit drawing ================= */
+const GW={AND:45,NAND:53,OR:50,NOR:58,XOR:56,NOT:46};
+function gateShape(t,x,y,fill){
+  const st=`fill="${fill||'var(--card)'}" stroke="var(--ink)" stroke-width="2"`;
+  const bub=cx=>`<circle cx="${cx}" cy="${y+20}" r="4" ${st}/>`;
+  const AND=`<path d="M${x} ${y} H${x+25} A20 20 0 0 1 ${x+25} ${y+40} H${x} Z" ${st}/>`;
+  const OR=dx=>`<path d="M${x+dx} ${y} Q${x+dx+15} ${y+20} ${x+dx} ${y+40} Q${x+dx+35} ${y+40} ${x+dx+50} ${y+20} Q${x+dx+35} ${y} ${x+dx} ${y} Z" ${st}/>`;
+  switch(t){
+    case 'AND':return AND;
+    case 'NAND':return AND+bub(x+49);
+    case 'OR':return OR(0);
+    case 'NOR':return OR(0)+bub(x+54);
+    case 'XOR':return OR(6)+`<path d="M${x} ${y} Q${x+15} ${y+20} ${x} ${y+40}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    case 'NOT':return `<path d="M${x} ${y} L${x+38} ${y+20} L${x} ${y+40} Z" ${st}/>`+bub(x+42);
+  }
+}
+function lgCircuit(ast,opts){
+  opts=opts||{};const env=opts.env, out=opts.out||'X', live=!!env, showLabels=opts.gateLabels!==false;
+  const rowH=48, colW=96, labelW=34, pad=14;
+  // leaves get rows; gates get depth
+  let leaf=0;const nodes=[];
+  (function lay(n,d){n._d=d;nodes.push(n);if(n.t==='VAR'){n._y=pad+leaf*rowH+20;leaf++;return;}
+    lay(n.a,d+1);if(n.b)lay(n.b,d+1);n._y=n.b?(n.a._y+n.b._y)/2:n.a._y;})(ast,0);
+  const gates=nodes.filter(n=>n.t!=='VAR'), maxD=Math.max(0,...gates.map(g=>g._d));
+  gates.forEach(g=>{g._x=labelW+24+(maxD-g._d)*colW;});
+  const W=labelW+24+(maxD+1)*colW+40, H=Math.max(pad*2+leaf*rowH, 70);
+  const val=n=>live?lgEval(n,env):null;
+  const wc=v=>v===null?'var(--ink)':v?'var(--ok)':'var(--muted)';
+  const outPt=n=>n.t==='VAR'?[labelW,n._y]:[n._x+GW[n.t],n._y];
+  const pinX=g=>['OR','NOR','XOR'].includes(g.t)?g._x+(g.t==='XOR'?10:4):g._x;
+  let wires='',shapes='',labels='';
+  gates.forEach(g=>{
+    const kids=g.b?[g.a,g.b]:[g.a];
+    kids.forEach((k,ki)=>{
+      const [sx,sy]=outPt(k), py=g.b?(ki===0?g._y-10:g._y+10):g._y, px=pinX(g), mx=px-10-ki*6;
+      const v=val(k);
+      wires+=`<path d="M${sx} ${sy} H${Math.max(mx,sx+4)} V${py} H${px}" fill="none" stroke="${wc(v)}" stroke-width="${live&&v?3:2}"/>`;
+      if(live&&k.t!=='VAR') labels+=`<text x="${sx+4}" y="${sy-5}" class="wv">${v}</text>`;
+    });
+    shapes+=gateShape(g.t,g._x,g._y-20,live?(val(g)?'var(--ok-soft)':'var(--card)'):null);
+    if(showLabels) labels+=`<text x="${g._x+(g.t==='NOT'?4:16)}" y="${g._y+4}" class="gl${g.t==='NOT'?' gn':''}">${g.t}</text>`;
+  });
+  nodes.filter(n=>n.t==='VAR').forEach(n=>{const v=val(n);
+    labels+=`<g class="inpin${opts.toggle?' tog':''}" data-v="${n.n}"><rect x="2" y="${n._y-13}" width="${labelW-4}" height="26" rx="6" fill="${live?(v?'var(--ok-soft)':'var(--chip)'):'var(--chip)'}" stroke="${live&&v?'var(--ok)':'var(--line)'}"/>
+      <text x="${labelW/2}" y="${n._y+5}" class="il">${n.n}${live?'='+v:''}</text></g>`;});
+  const [ox,oy]=outPt(ast), ov=val(ast);
+  wires+=`<path d="M${ox} ${oy} H${W-30}" fill="none" stroke="${wc(ov)}" stroke-width="${live&&ov?3:2}"/>`;
+  labels+=`<text x="${W-26}" y="${oy+5}" class="ol">${out}${live?'='+ov:''}</text>`;
+  return `<svg class="circ" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Logic circuit for ${out} = ${lgStr(ast)}">${wires}${shapes}${labels}</svg>`;
+}
+/* interactive circuit: click input boxes to toggle */
+function lgLive(host,expr,opts){
+  opts=opts||{};const ast=typeof expr==='string'?lgParse(expr):expr;const vars=[...lgVars(ast)].sort();
+  const env=opts.env||Object.fromEntries(vars.map(v=>[v,0]));
+  const draw=()=>{host.innerHTML=lgCircuit(ast,{...opts,env,toggle:true});
+    host.querySelectorAll('.inpin').forEach(g=>g.onclick=()=>{env[g.dataset.v]^=1;draw();opts.onChange&&opts.onChange(env);});
+    opts.onChange&&opts.onChange(env);};
+  draw();return {env,draw};
+}
+/* clickable truth table */
+function lgTable(host,{vars,cols,key,store:st,given}){
+  const rows=lgRows(vars), saved=(st&&st.get('tt_'+key,null))||{};
+  host.innerHTML=`<div class="scroll"><table class="tt"><thead><tr>${vars.map(v=>`<th>${v}</th>`).join('')}${cols.map(c=>`<th class="oc">${c.name}${c.hint?`<br><span class="small">${c.hint}</span>`:''}</th>`).join('')}</tr></thead><tbody>
+   ${rows.map((env,r)=>`<tr>${vars.map(v=>`<td>${env[v]}</td>`).join('')}${cols.map((c,ci)=>`<td><button class="bit" data-r="${r}" data-c="${ci}">${saved[r+'_'+ci]??''}</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const bits=[...host.querySelectorAll('.bit')];
+  bits.forEach(b=>b.onclick=()=>{if(b.disabled)return;b.textContent=b.textContent==='0'?'1':'0';b.classList.remove('right','wrong');
+    const sv={};bits.forEach(x=>{if(x.textContent!=='')sv[x.dataset.r+'_'+x.dataset.c]=x.textContent;});st&&st.set('tt_'+key,sv);});
+  return {
+    check(){const res=cols.map((c,ci)=>{const ans=lgCol(c.expr,vars);let ok=0;
+        rows.forEach((_,r)=>{const b=host.querySelector(`.bit[data-r="${r}"][data-c="${ci}"]`);const g=b.textContent;const y=g!==''&&+g===ans[r];ok+=y;b.classList.toggle('right',y);b.classList.toggle('wrong',!y);});
+        return {name:c.name,ok,total:rows.length,marked:!!c.marked};});return res;},
+    filled(){return bits.filter(b=>b.textContent!=='').length;},
+    lock(){bits.forEach(b=>b.disabled=true);},
+    reset(){bits.forEach(b=>{b.textContent='';b.classList.remove('right','wrong');});st&&st.set('tt_'+key,{});}
+  };
+}
+
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function fb(el,type,html){el.className='fb show '+type;el.innerHTML=html;}
+const store={get(k,d){try{const v=localStorage.getItem('lg0478_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('lg0478_'+k,JSON.stringify(v));}catch(e){}}};
+const sections=[...document.querySelectorAll('section.card')];
+const done=store.get('done',{});
+function drawNav(){$('#stepNav').innerHTML=sections.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${s.dataset.title}</a>`).join('');}
+function markDone(id){done[id]=true;store.set('done',done);drawNav();}
+drawNav();
+
+/* ================= 1 Starter ================= */
+const SW={'1A':0,'1B':0,'2A':0,'2B':0};
+function drawSW(){
+  [['1A','s1A',[105,25],[110,45]],['1B','s1B',[195,25],[150+45,45]],['2A','s2A',[120,4],[125,20]],['2B','s2B',[120,54],[125,70]]].forEach(([k,id,off,on])=>{
+    const l=document.getElementById(id);l.setAttribute('x2',SW[k]?on[0]:off[0]);l.setAttribute('y2',SW[k]?on[1]:off[1]);
+    document.querySelector(`[data-sw="${k}"]`).textContent=`Switch ${k[1]}: ${SW[k]?'ON (1)':'OFF (0)'}`;
+    document.querySelector(`[data-sw="${k}"]`).classList.toggle('on',!!SW[k]);});
+  $('#l1').setAttribute('fill',SW['1A']&&SW['1B']?'#facc15':'var(--chip)');
+  $('#l2').setAttribute('fill',SW['2A']||SW['2B']?'#facc15':'var(--chip)');
+}
+document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{SW[b.dataset.sw]^=1;drawSW();});drawSW();
+$('#stCheck').onclick=()=>{const a=$('#st1').value==='A AND B are both on',b=$('#st2').value==='A OR B (or both) is on';
+  fb($('#stFb'),a&&b?'ok':'warn',a&&b?'✓ Series switches behave like an <b>AND</b> gate; parallel switches behave like an <b>OR</b> gate.':'Try every combination of the two switches: off/off, off/on, on/off, on/on.');
+  if(a&&b)markDone('s1');};
+
+/* ================= 2 Gate explorer ================= */
+const GINFO={
+ NOT:['X = NOT A','Output is the <b>opposite</b> of the input.','Memory tip: the bubble ○ means "flip it".'],
+ AND:['X = A AND B','Output is 1 only when <b>both</b> inputs are 1.','Memory tip: series switches, both must be on.'],
+ OR:['X = A OR B','Output is 1 when <b>at least one</b> input is 1.','Memory tip: parallel switches, either one will do.'],
+ NAND:['X = A NAND B','NOT AND: the <b>opposite of AND</b>. Output is 0 only when both inputs are 1.','Memory tip: AND shape + bubble.'],
+ NOR:['X = A NOR B','NOT OR: the <b>opposite of OR</b>. Output is 1 only when both inputs are 0.','Memory tip: OR shape + bubble.'],
+ XOR:['X = A XOR B','Exclusive OR: output is 1 when the inputs are <b>different</b>.','Memory tip: the extra curved line = "exclusive", one or the other but not both.']};
+let gCur='AND';const gEnv={A:0,B:0};const seenG=new Set();
+function showGate(g){
+  gCur=g;seenG.add(g);if(seenG.size===6)markDone('s2');
+  document.querySelectorAll('#gateTabs button').forEach(b=>b.classList.toggle('on',b.textContent===g));
+  const ast=g==='NOT'?{t:'NOT',a:{t:'VAR',n:'A'}}:{t:g,a:{t:'VAR',n:'A'},b:{t:'VAR',n:'B'}};
+  const vars=g==='NOT'?['A']:['A','B'];
+  const drawTT=env=>{const rows=lgRows(vars);
+    $('#gateTT').innerHTML=`<table class="tt"><thead><tr>${vars.map(v=>`<th>${v}</th>`).join('')}<th class="oc">X</th></tr></thead><tbody>${rows.map(r=>`<tr class="${vars.every(v=>r[v]===env[v])?'hl':''}">${vars.map(v=>`<td>${r[v]}</td>`).join('')}<td><b>${lgEval(ast,r)}</b></td></tr>`).join('')}</tbody></table>`;};
+  lgLive($('#gateSvg'),ast,{env:gEnv,onChange:drawTT});
+  $('#gateDesc').innerHTML=GINFO[g][1];$('#gateTip').textContent=GINFO[g][2];$('#gateExpr').textContent=GINFO[g][0];
+}
+$('#gateTabs').innerHTML=Object.keys(GINFO).map(g=>`<button>${g}</button>`).join('');
+document.querySelectorAll('#gateTabs button').forEach(b=>b.onclick=()=>showGate(b.textContent));
+showGate('AND');
+$('#sumT').innerHTML=lgRows(['A','B']).map(r=>`<tr><td>${r.A}</td><td>${r.B}</td>${['AND','OR','NAND','NOR','XOR'].map(g=>`<td>${OPF[g](r.A,r.B)}</td>`).join('')}</tr>`).join('');
+
+/* ================= 3 Gate ID ================= */
+const G6=['AND','OR','NOT','NAND','NOR','XOR'];
+const symOrder=['NOR','AND','XOR','NOT','NAND','OR'], ttOrder=['XOR','NAND','AND','NOR','OR','NOT'];
+const opts=`<option>—</option>`+G6.map(g=>`<option>${g}</option>`).join('');
+$('#idSym').innerHTML='<h4 style="grid-column:1/-1;margin:0">Part 1: symbols</h4>'+symOrder.map((g,i)=>{const ast=g==='NOT'?{t:'NOT',a:{t:'VAR',n:'A'}}:{t:g,a:{t:'VAR',n:'A'},b:{t:'VAR',n:'B'}};
+  return `<div class="idc" data-ans="${g}"><div class="svgwrap mini">${lgCircuit(ast,{gateLabels:false})}</div><select>${opts}</select></div>`;}).join('');
+$('#idTT').innerHTML='<h4 style="grid-column:1/-1;margin:0">Part 2: truth tables</h4>'+ttOrder.map(g=>{const vars=g==='NOT'?['A']:['A','B'];const ast=g==='NOT'?{t:'NOT',a:{t:'VAR',n:'A'}}:{t:g,a:{t:'VAR',n:'A'},b:{t:'VAR',n:'B'}};
+  return `<div class="idc" data-ans="${g}"><table class="tt sm"><thead><tr>${vars.map(v=>`<th>${v}</th>`).join('')}<th>X</th></tr></thead><tbody>${lgRows(vars).map(r=>`<tr>${vars.map(v=>`<td>${r[v]}</td>`).join('')}<td><b>${lgEval(ast,r)}</b></td></tr>`).join('')}</tbody></table><select>${opts}</select></div>`;}).join('');
+$('#idCheck').onclick=()=>{let ok=0;document.querySelectorAll('.idc').forEach(c=>{const y=c.querySelector('select').value===c.dataset.ans;ok+=y;c.classList.toggle('right',y);c.classList.toggle('wrong',!y);});
+  fb($('#idFb'),ok===12?'ok':'warn',`${ok}/12 correct. `+(ok===12?'You know all six gates.':'Tips: a bubble ○ = NOT · flat back = AND family · curved back = OR family · extra curve = XOR. In tables: 0001 = AND, 0111 = OR, 1110 = NAND, 1000 = NOR, 0110 = XOR.'));
+  if(ok===12)markDone('s3');};
+
+/* ================= 4 Trace ================= */
+lgLive($('#trCirc'),'(A AND B) OR NOT C');
+const trT=lgTable($('#trTT'),{vars:['A','B','C'],key:'trace',store,cols:[{name:'P',hint:'A AND B',expr:'A AND B'},{name:'Q',hint:'NOT C',expr:'NOT C'},{name:'X',hint:'P OR Q',expr:'(A AND B) OR NOT C'}]});
+$('#trCheck').onclick=()=>{const r=trT.check();const all=r.every(c=>c.ok===8);
+  fb($('#trFb'),all?'ok':'warn',r.map(c=>`${c.name}: ${c.ok}/8`).join(' · ')+(all?'<br>✓ Perfect. X is 1 whenever P or Q is 1.':'<br>Fill P and Q first; then X = 1 if P = 1 or Q = 1.'));if(all)markDone('s4');};
+$('#trReset').onclick=()=>{trT.reset();$('#trFb').className='fb';};
+
+/* ================= 5 Expressions ================= */
+const ETASKS=[
+ {id:'c1',title:'C1: Write the expression for this circuit',show:'(A OR B) AND NOT C',ans:'(A OR B) AND NOT C'},
+ {id:'c2',title:'C2: Write the expression for this circuit',show:'(A NAND B) XOR C',ans:'(A NAND B) XOR C'},
+ {id:'c3',title:'C3: From a real situation',text:'A security alarm <b>S</b> sounds when the door is open (<b>D</b> = 1) <b>and</b> the system is armed (<b>A</b> = 1), <b>or</b> when the window is broken (<b>W</b> = 1). Write the logic expression for S.',ans:'(D AND A) OR W',out:'S'}];
+$('#exprTasks').innerHTML=ETASKS.map(t=>`<div class="chal" id="${t.id}"><h3 style="margin:0 0 6px">${t.title}</h3>${t.show?`<div class="svgwrap">${lgCircuit(lgParse(t.show),{gateLabels:false})}</div>`:`<p>${t.text}</p>`}
+  <div class="row"><b>${t.out||'X'} =</b><input class="cell expr" style="flex:1;min-width:200px" placeholder="e.g. (A AND B) OR NOT C"><button class="btn">Check</button></div>
+  <div class="fb"></div><div class="svgwrap drawn"></div></div>`).join('');
+const exDone=store.get('expr',{});
+function diffRow(student,target,vars){const r=lgRows(vars).find(env=>lgEval(student,env)!==lgEval(target,env));return r?vars.map(v=>v+'='+r[v]).join(', ')+`: yours gives ${lgEval(student,r)}, but it should be ${lgEval(target,r)}`:'';}
+ETASKS.forEach(t=>{const box=$('#'+t.id),inp=box.querySelector('input'),f=box.querySelector('.fb'),dr=box.querySelector('.drawn');
+  inp.value=store.get('in_'+t.id,'');inp.oninput=()=>store.set('in_'+t.id,inp.value);
+  const go=()=>{let a;try{a=lgParse(inp.value);}catch(e){dr.innerHTML='';return fb(f,'bad','✗ '+esc(e.message));}
+    const tgt=lgParse(t.ans),vars=[...new Set([...lgVars(a),...lgVars(tgt)])].sort();
+    dr.innerHTML='<p class="small" style="margin:6px 0 2px">Your expression drawn as a circuit:</p>'+lgCircuit(a,{out:t.out||'X'});
+    const extra=[...lgVars(a)].filter(v=>!lgVars(tgt).has(v));
+    if(extra.length) return fb(f,'warn',`Your expression uses ${extra.join(', ')}, which isn't an input here. Use only ${[...lgVars(tgt)].sort().join(', ')}.`);
+    if(lgEquiv(a,tgt,vars)){fb(f,'ok','✓ Correct: it gives the same output as the target for every row of the truth table.');exDone[t.id]=1;store.set('expr',exDone);if(ETASKS.every(x=>exDone[x.id]))markDone('s5');}
+    else fb(f,'warn','Not quite. First row that differs: '+diffRow(a,tgt,vars)+'. Check your brackets and gates.');};
+  box.querySelector('.btn').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};});
+
+/* ================= 6 Exam questions ================= */
+const ex=store.get('exam',{});
+function partsScore(stud,parts){ // parts: [{expr}] each worth 1 if some subtree of stud is equivalent
+  const subs=lgSubtrees(stud);return parts.map(p=>{const pa=lgParse(p);return subs.some(s=>{const vs=[...new Set([...lgVars(s),...lgVars(pa)])].sort();return [...lgVars(s)].every(v=>lgVars(pa).has(v))&&lgEquiv(s,pa,vs);});});}
+const EXQ=[
+ {id:'Q1',marks:4,title:'Question 1',html:`<p>Complete the truth table for this logic circuit. [4]</p><div class="svgwrap">${lgCircuit(lgParse('(A AND B) OR (NOT B AND C)'),{gateLabels:false})}</div><p class="small">The working columns are optional and not marked. Only X is marked: 2 correct rows = 1 mark.</p><div id="q1tt"></div>`,
+  init(){this.tt=lgTable($('#q1tt'),{vars:['A','B','C'],key:'q1',store,cols:[{name:'Working',hint:'optional',expr:'A AND B'},{name:'Working',hint:'optional',expr:'NOT B AND C'},{name:'X',expr:'(A AND B) OR (NOT B AND C)',marked:true}]});},
+  mark(){const r=this.tt.check();const x=r[2];return {score:Math.floor(x.ok/2),detail:`X column: ${x.ok}/8 rows correct → ${Math.floor(x.ok/2)}/4`};},
+  ms:`X column, top to bottom: <code>0 1 0 0 0 1 1 1</code>. 1 mark for each 2 correct rows. Working: A AND B = 0 0 0 0 0 0 1 1; NOT B AND C = 0 1 0 0 0 1 0 0.`},
+ {id:'Q2',marks:3,title:'Question 2',html:`<p>Write the logic expression for this logic circuit. Do not simplify it. [3]</p><div class="svgwrap">${lgCircuit(lgParse('NOT (A OR B) AND (B XOR C)'),{gateLabels:false})}</div>
+   <div class="row"><b>X =</b><input class="cell expr" id="q2in" style="flex:1;min-width:200px" placeholder="type the expression"></div><div class="svgwrap" id="q2draw"></div>`,
+  init(){const i=$('#q2in');i.value=store.get('in_q2','');i.oninput=()=>{store.set('in_q2',i.value);try{$('#q2draw').innerHTML='<p class="small" style="margin:6px 0 2px">Your expression drawn:</p>'+lgCircuit(lgParse(i.value));}catch(e){$('#q2draw').innerHTML='';}};i.oninput();},
+  mark(){let a;try{a=lgParse($('#q2in').value);}catch(e){return {score:0,detail:'✗ '+esc(e.message)};}
+    const p=partsScore(a,['NOT (A OR B)','B XOR C']),whole=lgEquiv(a,lgParse('NOT (A OR B) AND (B XOR C)'),['A','B','C']);
+    const sc=(p[0]?1:0)+(p[1]?1:0)+(whole?1:0);
+    return {score:sc,detail:`NOT (A OR B) ${p[0]?'✓':'✗'} · (B XOR C) ${p[1]?'✓':'✗'} · joined with AND, whole expression correct ${whole?'✓':'✗'}`};},
+  ms:`<code>X = NOT (A OR B) AND (B XOR C)</code>. 1 mark: NOT (A OR B) · 1 mark: (B XOR C) · 1 mark: both joined by AND, giving the correct whole expression. Equivalent forms accepted, e.g. <code>(A NOR B) AND (B XOR C)</code>.`},
+ {id:'Q3',marks:7,title:'Question 3: Greenhouse fan',html:`<p>A greenhouse fan <b>F</b> is switched on by a logic circuit. The fan is on when:</p>
+   <ul><li>the temperature is high (<b>T</b> = 1) <b>and</b> the window is closed (<b>W</b> = 0)</li><li><b>or</b> the humidity is high (<b>H</b> = 1) <b>and</b> the temperature is high (<b>T</b> = 1).</li></ul>
+   <p><b>(a)</b> Write the logic expression for this problem. [3]</p>
+   <div class="row"><b>F =</b><input class="cell expr" id="q3in" style="flex:1;min-width:200px" placeholder="type the expression"></div>
+   <p><b>(b)</b> This is the logic circuit for your expression. Check that it matches the problem: in the exam you would draw it.</p><div class="svgwrap" id="q3draw"><p class="small">Your circuit appears here as you type.</p></div>
+   <p><b>(c)</b> Complete the truth table for the problem. [4]</p><div id="q3tt"></div>`,
+  init(){const i=$('#q3in');i.value=store.get('in_q3','');i.oninput=()=>{store.set('in_q3',i.value);try{$('#q3draw').innerHTML=lgCircuit(lgParse(i.value),{out:'F'});}catch(e){$('#q3draw').innerHTML=`<p class="small">${i.value.trim()?esc(e.message):'Your circuit appears here as you type.'}</p>`;}};i.oninput();
+    this.tt=lgTable($('#q3tt'),{vars:['T','W','H'],key:'q3',store,cols:[{name:'F',expr:'(T AND NOT W) OR (H AND T)',marked:true}]});},
+  mark(){let a=null,sa=0,d='';try{a=lgParse($('#q3in').value);}catch(e){d='(a) ✗ '+esc(e.message);}
+    if(a){const p=partsScore(a,['T AND NOT W','H AND T']),whole=lgEquiv(a,lgParse('(T AND NOT W) OR (H AND T)'),['H','T','W']);sa=(p[0]?1:0)+(p[1]?1:0)+(whole?1:0);
+      d=`(a) T AND NOT W ${p[0]?'✓':'✗'} · H AND T ${p[1]?'✓':'✗'} · joined with OR, whole expression correct ${whole?'✓':'✗'} → ${sa}/3`;}
+    const r=this.tt.check()[0];const sc=Math.floor(r.ok/2);return {score:sa+sc,detail:d+`<br>(c) F column ${r.ok}/8 rows → ${sc}/4`};},
+  ms:`(a) <code>F = (T AND NOT W) OR (H AND T)</code>: 1 mark each bracket, 1 mark for OR and the correct whole. (c) F, top to bottom (T W H = 000 … 111): <code>0 0 0 0 1 1 0 1</code>, 1 mark for each 2 correct rows.`},
+ {id:'Q4',marks:3,title:'Question 4',html:`<p>Identify the single logic gate described by each statement. [3]</p>
+   <div class="scen">(i) The output is 1 only when both inputs are 0. <select data-a="NOR">${opts}</select></div>
+   <div class="scen">(ii) The output is 0 only when both inputs are 1. <select data-a="NAND">${opts}</select></div>
+   <div class="scen">(iii) The output is 1 when the two inputs are different. <select data-a="XOR">${opts}</select></div>`,
+  init(){const sv=store.get('q4',{});document.querySelectorAll('#exQ4 select').forEach((s,i)=>{if(sv[i])s.value=sv[i];s.onchange=()=>{sv[i]=s.value;store.set('q4',sv);};});},
+  mark(){let sc=0;document.querySelectorAll('#exQ4 .scen').forEach(r=>{const s=r.querySelector('select'),y=s.value===s.dataset.a;sc+=y;r.className='scen '+(y?'right':'wrong');});return {score:sc,detail:`${sc}/3 correct`};},
+  ms:`(i) NOR · (ii) NAND · (iii) XOR`},
+ {id:'Q5',marks:4,title:'Question 5',html:`<p><b>(a)</b> Complete the truth table for both expressions. [3]</p><div id="q5tt"></div>
+   <p><b>(b)</b> What do you notice? Which <b>single</b> gate gives the same output? [1] <select id="q5b">${opts}</select></p>`,
+  init(){this.tt=lgTable($('#q5tt'),{vars:['A','B'],key:'q5',store,cols:[{name:'NOT (A AND B)',expr:'NOT (A AND B)',marked:true},{name:'(NOT A) OR (NOT B)',expr:'NOT A OR NOT B',marked:true}]});
+    const s=$('#q5b');s.value=store.get('q5b','—');s.onchange=()=>store.set('q5b',s.value);},
+  mark(){const r=this.tt.check();const ok=r[0].ok+r[1].ok, sa=ok===8?3:ok>=6?2:ok>=4?1:0, sb=$('#q5b').value==='NAND'?1:0;
+    return {score:sa+sb,detail:`(a) ${ok}/8 cells → ${sa}/3 · (b) ${sb?'✓ NAND':'✗'}`};},
+  ms:`(a) Both columns are <code>1 1 1 0</code>: 3 marks for all 8 cells, 2 for 6–7, 1 for 4–5. (b) The two expressions are identical; both are the same as a <b>NAND</b> gate (1).`},
+ {id:'Q6',marks:4,title:'Question 6: past paper',html:`<p>Consider the logic circuit:</p><div class="svgwrap">${lgCircuit(lgParse('(A XOR B) OR (B AND NOT C)'),{gateLabels:false})}</div>
+   <p class="small">In the exam paper, input B is drawn once and splits (the dot) to feed two gates. Here it is shown as two B inputs: it is the same B.</p>
+   <p>Complete the truth table for the given logic circuit. [4]</p><p class="small">The working columns are optional and not marked. Only X is marked: 2 correct rows = 1 mark.</p><div id="q6tt"></div>`,
+  init(){this.tt=lgTable($('#q6tt'),{vars:['A','B','C'],key:'q6',store,cols:[{name:'Working',hint:'optional',expr:'A XOR B'},{name:'Working',hint:'optional',expr:'NOT C'},{name:'Working',hint:'optional',expr:'B AND NOT C'},{name:'X',expr:'(A XOR B) OR (B AND NOT C)',marked:true}]});},
+  mark(){const x=this.tt.check()[3];return {score:Math.floor(x.ok/2),detail:`X column: ${x.ok}/8 rows correct → ${Math.floor(x.ok/2)}/4`};},
+  ms:`The circuit is <code>X = (A XOR B) OR (B AND NOT C)</code>. X, top to bottom: <code>0 0 1 1 1 1 1 0</code>. 1 mark for each 2 correct rows. Working: A XOR B = 0 0 1 1 1 1 0 0 · NOT C = 1 0 1 0 1 0 1 0 · B AND NOT C = 0 0 1 0 0 0 1 0.`}
+];
+$('#exam').innerHTML=EXQ.map(q=>`<div class="chal" id="ex${q.id}"><div class="row" style="margin:0"><h3>${q.title}</h3><span class="badge">${q.marks} marks</span></div>${q.html}
+  <div class="row"><button class="btn mark">✓ Mark my answer</button></div><div class="fb"></div><div class="model"><div class="task"><b>Mark scheme:</b> ${q.ms}</div></div></div>`).join('');
+function drawMT(){$('#mt').innerHTML=EXQ.map(q=>`<tr><td>${q.title}</td><td>${q.marks}</td><td>${ex[q.id]??'–'}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td><b>25</b></td><td><b>${EXQ.reduce((s,q)=>s+(ex[q.id]||0),0)}</b></td></tr>`;}
+EXQ.forEach(q=>{q.init();const box=$('#ex'+q.id);box.querySelector('.mark').onclick=()=>{const r=q.mark();ex[q.id]=r.score;store.set('exam',ex);drawMT();
+  fb(box.querySelector('.fb'),r.score===q.marks?'ok':'warn',`Score: ${r.score}/${q.marks}<br>${r.detail}`);box.querySelector('.model').classList.add('show');
+  if(EXQ.every(x=>ex[x.id]!==undefined))markDone('s6');};});
+drawMT();
+
+/* ================= 7 Exit ================= */
+const Q=[
+ ['Which gate outputs 1 only when <b>all</b> its inputs are 1?',['OR','AND','XOR','NOR'],1],
+ ['If A = 1, what is NOT A?',['0','1','A','2'],0],
+ ['How many rows does a truth table for <b>3</b> inputs have?',['3','6','8','9'],2],
+ ['What is the output of an XOR gate when A = 1 and B = 1?',['0','1'],0],
+ ['A NOR gate is the same as…',['an AND gate followed by a NOT gate','an OR gate followed by a NOT gate','a NOT gate followed by an OR gate','an XOR gate'],1]];
+$('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}</div>`).join('');
+$('#quizSubmit').onclick=()=>{let s=0,a=0;Q.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);if(c)a++;
+  document.querySelectorAll(`input[name=q${i}]`).forEach(r=>r.parentElement.className='opt'+(+r.value===q[2]?' right':(r.checked?' wrong':'')));if(c&&+c.value===q[2])s++;});
+  if(a<Q.length)return fb($('#quizFb'),'warn',`Answer all ${Q.length} first.`);store.set('quiz',s);fb($('#quizFb'),s>=4?'ok':'warn',`${s}/${Q.length}.`);markDone('s7');};
+const conf=store.get('conf',{});const topics=['NOT, AND, OR','NAND, NOR, XOR','Recognising symbols','3-input truth tables','Circuit → expression','Problem → expression'];
+$('#lights').innerHTML=topics.map(m=>`<div class="tl"><span>${m}</span><div class="lights" data-m="${m}"><button class="r" data-v="red" aria-label="Not yet"></button><button class="a" data-v="amber" aria-label="Getting there"></button><button class="g" data-v="green" aria-label="Confident"></button></div></div>`).join('')+'<p class="small">🔴 not yet · 🟠 getting there · 🟢 confident</p>';
+function drawLights(){document.querySelectorAll('.lights').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',conf[g.dataset.m]===b.dataset.v)));}
+document.querySelectorAll('.lights button').forEach(b=>b.onclick=()=>{conf[b.parentElement.dataset.m]=b.dataset.v;store.set('conf',conf);drawLights();});drawLights();
+$('#reflectNote').value=store.get('reflect','');$('#reflectNote').oninput=e=>store.set('reflect',e.target.value);
+$('#copySummary').onclick=()=>{const tot=EXQ.reduce((s,q)=>s+(ex[q.id]||0),0);
+  const txt=`Logic Gates & Truth Tables (0478) – lesson summary
+Exam questions: ${EXQ.map(q=>q.id+' '+(ex[q.id]??'-')+'/'+q.marks).join(', ')} (total ${tot}/25)
+Activities: gate ID ${done.s3?'✓':'–'} · trace table ${done.s4?'✓':'–'} · expressions ${Object.keys(exDone).length}/3
+Exit ticket: ${store.get('quiz','not done')}/5
+Confidence: ${topics.map(m=>m+'='+(conf[m]||'-')).join(', ')}
+Still tricky: ${$('#reflectNote').value||'-'}`;
+  const ok=()=>fb($('#sumFb'),'ok','Copied — paste it where your teacher asks.');
+  (navigator.clipboard?navigator.clipboard.writeText(txt).then(ok):Promise.reject()).catch(()=>fb($('#sumFb'),'warn','<pre style="white-space:pre-wrap;margin:0">'+esc(txt)+'</pre>'));};
+$('#themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+</script>
+</body>
+</html>

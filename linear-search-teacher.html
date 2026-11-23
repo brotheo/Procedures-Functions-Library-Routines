@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.4 Linear Search – Teacher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;--brand:#0f766e;--brand-soft:#e6f5f3;
+  --ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;--warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;padding:26px 16px 20px;position:relative}
+.hero h1{margin:6px 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.lock{background:#fde68a;color:#713f12}
+.hbtns{position:absolute;top:14px;right:16px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.timerbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.timerbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
+.clock{font:700 26px "JetBrains Mono",monospace;min-width:92px}
+.phase-now{font-weight:700}
+.phase-left{color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:8px 13px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.track{display:flex;width:100%;height:10px;border-radius:99px;overflow:hidden;background:var(--chip)}
+.track div{height:100%;border-right:2px solid var(--card);cursor:pointer;opacity:.35}
+.track div.past{opacity:.7}.track div.now{opacity:1}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}
+section.card.now{border:2px solid var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+h3{margin:18px 0 6px;font-size:16px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{margin:0}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid2 table{display:block;overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:12px 14px;background:var(--chip)}
+.box h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.box ul{margin:0;padding-left:18px}
+.say{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:10px 0}
+.say::before{content:"💬 Say: ";font-weight:700;color:var(--brand)}
+.watch{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0}
+.watch::before{content:"👀 Watch for: ";font-weight:700;color:var(--warn)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:780px){.diff{grid-template-columns:1fr}}
+.diff div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.diff b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre.code{font:13.5px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;margin:6px 0;overflow:auto;white-space:pre}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.alert{background:var(--bad-soft);border:1px solid var(--bad);color:var(--ink);border-radius:10px;padding:12px 14px;margin:12px 0}
+.alert b{color:var(--bad)}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.ans{color:var(--ok);font-weight:700}
+@media print{
+  .timerbar,.hbtns{display:none}
+  body{background:#fff;color:#000}
+  section.card{break-inside:avoid;border:1px solid #ccc}
+  details{border:0;padding:0}
+}
+.card>table{display:block;overflow-x:auto}.card{min-width:0}.xq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.xq h3{margin:0 0 6px}.badge{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:6px}.xq details summary{cursor:pointer;font-weight:700}.xq pre{max-width:100%}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hbtns"><button id="printBtn">🖨 Print</button><button id="themeBtn">◐ Theme</button></div>
+  <div class="wrap" style="padding-bottom:0">
+    <span class="tag lock">🔒 Teacher only</span><span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 min</span><span class="tag">7.4 Linear search</span>
+    <h1>Teacher Guide: Linear Search</h1>
+    <p>Ticket game, worked examples, a trace, comparison counting, a bug hunt and four auto-marked exam questions plus a written one (22 marks).</p>
+  </div>
+</header>
+
+<div class="timerbar"><div class="wrap">
+  <span class="clock" id="clock">60:00</span>
+  <div style="flex:1;min-width:200px">
+    <div><span class="phase-now" id="phaseNow">Ready</span> <span class="phase-left" id="phaseLeft"></span></div>
+    <div class="track" id="track" style="margin-top:6px"></div>
+  </div>
+  <button class="btn" id="startBtn">▶ Start</button>
+  <button class="btn ghost" id="resetBtn">↺ Reset</button>
+</div></div>
+
+<main class="wrap">
+<section class="card" id="overview">
+  <h2>Lesson overview</h2>
+  <div class="grid3">
+    <div class="box"><h4>Learning objectives</h4><ul><li>Describe how a linear search works, with its advantages and disadvantages</li><li>Write a linear search that stops when found and reports "not found"</li><li>Trace a linear search and count its comparisons</li><li>Adapt it: every match, counting, 2D arrays</li></ul></div>
+    <div class="box"><h4>Success criteria</h4><ul><li>I start at index 1 and use <code>Found = FALSE AND Index &lt;= Size</code></li><li>I only move Index on when the item isn't found</li><li>I always output "not found" when needed</li><li>I know when a FOR loop is right (every match) and when it isn't (stop when found)</li></ul></div>
+    <div class="box"><h4>Prior knowledge</h4><ul><li>1D and 2D arrays from index 1</li><li>WHILE, REPEAT, FOR</li><li>Boolean flags</li></ul><h4 style="margin-top:10px">Keywords</h4>linear search, comparison, flag, best case, worst case, unsorted</div>
+  </div>
+  <h3>Lesson flow at a glance</h3>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Phase</th><th>Activity type</th><th>Grouping</th></tr></thead><tbody id="flowTable"></tbody></table></div>
+  <p class="phase-left">The runner checks array bounds, so <code>Codes[0]</code> or <code>Codes[9]</code> stops with "Index … is outside the bounds". Exam code is marked against hidden examiner tests, and each mark point is awarded on its own.</p>
+</section>
+
+<section class="card phase" id="p1">
+  <div class="sec-head"><div class="num">1</div><h2>Starter: Find the ticket</h2><span class="time">0–5 min</span></div>
+  <p>Ten face-down tickets, three rounds. Round 2 is a trap: the ticket isn't there. "It's not here!" is refused until all 10 have been checked.</p>
+  <div class="say">How many did you turn over? What's the most you could need? (10.) How could you be sure it wasn't there? (Only by checking every one.) That's a linear search, and its worst case.</div>
+</section>
+
+<section class="card phase" id="p2">
+  <div class="sec-head"><div class="num">2</div><h2>How a linear search works</h2><span class="time">5–13 min</span></div>
+  <p>Four step cards, a pros/cons box, then three runnable tabs on <code>Codes[1:8]</code> = P10, P22, P35, P41, P56, P63, P78, P90:</p>
+  <ul><li><b>WHILE + Found flag</b>: input P56 → checks 5 → <span class="ans">found at position 5</span></li>
+    <li><b>REPEAT … UNTIL</b>: input P10 → <span class="ans">found at position 1</span> (Index starts at 0 and increases first)</li>
+    <li><b>Counting comparisons</b>: input P99 → <span class="ans">not found after 8 comparisons</span></li></ul>
+  <div class="say">The loop condition has two parts: keep going while it is <b>not found AND there are items left</b>. Lose either part and the search breaks.</div>
+</section>
+
+<section class="card phase" id="p3">
+  <div class="sec-head"><div class="num">3</div><h2>Activity A: Trace the search</h2><span class="time">13–20 min</span></div>
+  <div class="grid2"><pre class="code">// Names[1:6] = "Ali","Bea","Cai","Dev","Eve","Fin"
+Target ← "Dev"
+Index ← 0
+Found ← FALSE
+REPEAT
+   Index ← Index + 1
+   IF Names[Index] = Target THEN
+      Found ← TRUE
+   ENDIF
+UNTIL Found = TRUE OR Index = 6</pre>
+  <div><table><thead><tr><th>Pass</th><th>Index</th><th>Names[Index]</th><th>Found</th></tr></thead><tbody>
+    <tr><td>1</td><td>1</td><td>Ali</td><td>FALSE</td></tr><tr><td>2</td><td>2</td><td>Bea</td><td>FALSE</td></tr><tr><td>3</td><td>3</td><td>Cai</td><td>FALSE</td></tr><tr><td>4</td><td>4</td><td>Dev</td><td>TRUE</td></tr></tbody></table>
+    <p>OUTPUT <span class="ans">Found at 4</span> · target "Zed": <span class="ans">6 passes</span>, output <span class="ans">Not found</span></p></div></div>
+</section>
+
+<section class="card phase" id="p4">
+  <div class="sec-head"><div class="num">4</div><h2>Activity B: Count the comparisons</h2><span class="time">20–25 min</span></div>
+  <p><code>Scores</code> = 14, 7, 23, 7, 42, 18, 9, 31, 7, 26</p>
+  <table><thead><tr><th>Target</th><th>14</th><th>42</th><th>26</th><th>7</th><th>99</th><th>31</th><th>Best</th><th>Worst</th></tr></thead><tbody><tr><td>Comparisons</td><td class="ans">1</td><td class="ans">5</td><td class="ans">10</td><td class="ans">2</td><td class="ans">10</td><td class="ans">8</td><td class="ans">1</td><td class="ans">10</td></tr></tbody></table>
+  <div class="watch">7 is in the list three times. Students who answer 3 or 9 haven't noticed the search stops at the <b>first</b> match (index 2).</div>
+</section>
+
+<section class="card phase" id="p5">
+  <div class="sec-head"><div class="num">5</div><h2>Activity C: Bug hunt</h2><span class="time">25–30 min</span></div>
+  <table><thead><tr><th>Line</th><th>Bug</th><th>Fix</th><th>Runner shows</th></tr></thead><tbody>
+    <tr><td>11</td><td><code>Index ← 0</code></td><td><code>Index ← 1</code></td><td>"Index 0 is outside the bounds of Codes [1:5]"</td></tr>
+    <tr><td>13</td><td><code>Found = FALSE OR Index &lt;= 5</code></td><td><code>AND</code></td><td>After the other fixes: runs past the end</td></tr>
+    <tr><td>17</td><td>Index increases even when found</td><td>Put it in an ELSE</td><td>"Found at 5" instead of 4</td></tr></tbody></table>
+</section>
+
+<section class="card phase" id="p6">
+  <div class="sec-head"><div class="num">6</div><h2>Exam questions [22]</h2><span class="time">30–55 min</span></div>
+  <p>Exam conditions. A live "Your marks" table on the student page totals the five questions. Q4 and Q5 can be finished for homework if time is short.</p>
+  <div class="xq"><h3>Question 1: Library search <span class="badge">5 marks</span></h3><div class="qtext"><p>The titles of 8 books are stored in <code>BookTitle[1:8]</code>. Write an algorithm that:</p><ul><li>inputs a title to search for</li><li>uses a <b>linear search</b>, stopping as soon as the title is found</li><li>ignores upper and lower case, so <code>the hobbit</code> matches <code>The Hobbit</code></li><li>outputs the position if found, otherwise a "not found" message.</li></ul></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>"the hobbit" → position 3 (different case)</li><li>"DUNE" → position 1 (first item)</li><li>"Emma" → position 8 (last item)</li><li>"Matilda" → not found</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>Input of the title, with a prompt</li><li>Loop that stops when found (WHILE/REPEAT with a flag or condition)</li><li>Ignores case: UCASE/LCASE on both sides of the comparison</li><li>Correct position output for titles that are there</li><li>"Not found" message when the title is not there</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">OUTPUT "Enter the book title"
+INPUT SearchTitle
+Found ← FALSE
+Index ← 1
+WHILE Found = FALSE AND Index &lt;= 8 DO
+   IF UCASE(BookTitle[Index]) = UCASE(SearchTitle) THEN
+      Found ← TRUE
+   ELSE
+      Index ← Index + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT "Found at position ", Index
+ELSE
+   OUTPUT SearchTitle, " not found"
+ENDIF</pre></details><p class="phase-left">"Stopping as soon as it is found" rules out a plain FOR loop: that would lose a mark.</p></div></div></div>
+<div class="xq"><h3>Question 2: Every position <span class="badge">4 marks</span></h3><div class="qtext"><p><code>Reading[1:12]</code> holds 12 rainfall readings. Write an algorithm that inputs a value and outputs <b>every</b> position where that value appears, one per line. If it doesn't appear at all, output <code>Not found</code>.</p></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>12 → positions 2, 4, 7, 11</li><li>7 → positions 3, 9</li><li>6 → Not found</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>Loop visits all 12 elements (must NOT stop at the first match)</li><li>Outputs the index each time Reading[Index] = the value</li><li>Flag or counter records whether any match was found</li><li>"Not found" only when there are no matches</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">OUTPUT "Enter the value to find"
+INPUT Value
+Count ← 0
+FOR Index ← 1 TO 12
+   IF Reading[Index] = Value THEN
+      OUTPUT Index
+      Count ← Count + 1
+   ENDIF
+NEXT Index
+IF Count = 0 THEN
+   OUTPUT "Not found"
+ENDIF</pre></details><p class="phase-left">Contrast with Q1: to find <b>every</b> match, the search must check every element.</p></div></div></div>
+<div class="xq"><h3>Question 3: Count the comparisons <span class="badge">3 marks</span></h3><div class="qtext"><p><code>ID[1:10]</code> holds 10 student ID numbers. Write a linear search that inputs an ID and outputs how many comparisons it made, e.g. <code>Found after 5 comparisons</code> or <code>Not found after 10 comparisons</code>. It must stop when the ID is found.</p></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>105 → found after 1 comparison</li><li>377 → found after 5 comparisons</li><li>999 → not found after 10 comparisons</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>Counter starts at 0 and increases once per comparison</li><li>Stops when found (count is 1 and 5, not always 10)</li><li>Correct "not found" output with 10 comparisons</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">OUTPUT "Enter the student ID"
+INPUT Target
+Found ← FALSE
+Index ← 1
+Count ← 0
+WHILE Found = FALSE AND Index &lt;= 10 DO
+   Count ← Count + 1
+   IF ID[Index] = Target THEN
+      Found ← TRUE
+   ELSE
+      Index ← Index + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT "Found after ", Count, " comparisons"
+ELSE
+   OUTPUT "Not found after ", Count, " comparisons"
+ENDIF</pre></details></div></div></div>
+<div class="xq"><h3>Question 4: Seat finder (2D array) <span class="badge">6 marks</span></h3><div class="qtext"><p>A theatre stores bookings in <code>Seat[1:4, 1:5]</code>: 4 rows of 5 seats. Each element holds a name, or <code>""</code> if the seat is empty. Write an algorithm that:</p><ul><li>inputs a name</li><li>searches row by row, seat by seat, and <b>stops as soon as the name is found</b></li><li>outputs the row and seat, e.g. <code>Row 2, Seat 3</code>, or <code>No booking</code> if the name isn't there.</li></ul></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>Fay → Row 2, Seat 3</li><li>Ama → Row 1, Seat 1</li><li>Ned → Row 4, Seat 5</li><li>Zara → No booking</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>Input of the name, with a prompt</li><li>Nested loops over rows and seats</li><li>Compares Seat[Row, Col] with the name</li><li>Stops when found (flag in both loop conditions)</li><li>Correct row and seat output (tests 1–3)</li><li>"No booking" when the name is not there</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">OUTPUT "Enter the name"
+INPUT Name
+Found ← FALSE
+Row ← 1
+WHILE Found = FALSE AND Row &lt;= 4 DO
+   Col ← 1
+   WHILE Found = FALSE AND Col &lt;= 5 DO
+      IF Seat[Row, Col] = Name THEN
+         Found ← TRUE
+      ELSE
+         Col ← Col + 1
+      ENDIF
+   ENDWHILE
+   IF Found = FALSE THEN
+      Row ← Row + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT "Row ", Row, ", Seat ", Col
+ELSE
+   OUTPUT "No booking"
+ENDIF</pre></details><p class="phase-left">Both loops need the Found flag in their condition. Only increase Row if the name was not found in that row.</p></div></div></div>
+<div class="xq"><h3>Question 5: Describe the algorithm <span class="badge">4 marks</span></h3><div class="qtext"><p>(a) Describe how a linear search finds an item in an array. [3]</p><p>(b) Give <b>one</b> disadvantage of using a linear search on a very large array. [1]</p></div>
+<div class="grid2"><div>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>(a) Starts at the first element / index 1 (1)</li><li>(a) Compares each element with the search item in turn / one at a time (1)</li><li>(a) Stops when the item is found, or reaches the end and reports "not found" (1)</li><li>(b) It can be slow: it may have to check every element / the item may be near the end or missing (1)</li></ol><p class="phase-left">Max 3 for (a) and 1 for (b).</p></div>
+<div></div></div></div>
+  <div class="diff"><div><b>Support</b>Q1, Q3 and Q5 only; allow the section 2 tabs to stay open.</div><div><b>Stretch</b>Q4 with REPEAT loops, then: "make Q1 output how many comparisons it made".</div></div>
+</section>
+
+<section class="card phase" id="p7">
+  <div class="sec-head"><div class="num">7</div><h2>Exit ticket and reflect</h2><span class="time">55–60 min</span></div>
+  <table><tbody><tr><td>1 Starts at…</td><td class="ans">the first element</td></tr><tr><td>2 Needs sorted data?</td><td class="ans">No</td></tr>
+    <tr><td>3 Max comparisons for 50 items</td><td class="ans">50</td></tr><tr><td>4 Correct loop condition</td><td class="ans">Found = FALSE AND Index &lt;= 8</td></tr><tr><td>5 To output every position…</td><td class="ans">check every element</td></tr></tbody></table>
+  <p>Students copy a summary with every exam mark (out of 22), the exit ticket and their confidence ratings.</p>
+</section>
+
+<section class="card" id="extra">
+  <h2>Common misconceptions</h2>
+  <table><tbody><tr><td>Linear search needs sorted data</td><td>No. That's binary search, which isn't on 0478.</td></tr>
+    <tr><td>FOR loop for "stop when found"</td><td>A FOR loop always runs to the end and loses the stopping mark.</td></tr>
+    <tr><td>OR instead of AND in the condition</td><td>It must keep going only while both parts are true.</td></tr>
+    <tr><td>Index increased after the match</td><td>Put <code>Index ← Index + 1</code> in the ELSE.</td></tr>
+    <tr><td>No "not found" output</td><td>Every search question has two outcomes; always test with a missing value.</td></tr>
+    <tr><td>Case-sensitive comparison of names</td><td>Use UCASE/LCASE on <b>both</b> sides.</td></tr></tbody></table>
+  <h2 style="margin-top:20px">Homework (15 min)</h2>
+  <p>Finish any exam question you didn't complete. Then write, from memory on paper, a linear search for a name in <code>Student[1:30]</code> that outputs the position or "not found", and trace it for a name at position 3.</p>
+</section>
+</main>
+
+<script>
+const phases=[{id:'p1',name:'Starter: Find the ticket',m:5,type:'Card search game',grp:'Individual',c:'#0ea5e9'},
+{id:'p2',name:'How it works',m:8,type:'Direct instruction + run',grp:'Whole class',c:'#6366f1'},
+{id:'p3',name:'A: Trace',m:7,type:'Trace table',grp:'Pairs',c:'#8b5cf6'},
+{id:'p4',name:'B: Comparisons',m:5,type:'Prediction',grp:'Pairs',c:'#a855f7'},
+{id:'p5',name:'C: Bug hunt',m:5,type:'Debugging',grp:'Pairs',c:'#ec4899'},
+{id:'p6',name:'Exam questions',m:25,type:'Exam practice (auto-marked)',grp:'Individual, exam conditions',c:'#f97316'},
+{id:'p7',name:'Exit + reflect',m:5,type:'Assessment',grp:'Individual',c:'#22c55e'}];
+const TOTAL=60*60;
+let starts=[],acc=0;phases.forEach(p=>{starts.push(acc);acc+=p.m*60;});
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+document.getElementById('flowTable').innerHTML=phases.map((p,i)=>`<tr><td>${starts[i]/60}–${(starts[i]+p.m*60)/60} min</td><td><a href="#${p.id}">${p.name}</a></td><td>${p.type}</td><td>${p.grp}</td></tr>`).join('');
+const track=document.getElementById('track');
+track.innerHTML=phases.map((p,i)=>`<div title="${p.name} (${p.m} min)" style="width:${p.m/60*100}%;background:${p.c}" data-i="${i}"></div>`).join('');
+let elapsed=0,running=false,timer=null,last=null,lastPhase=-1;
+try{const s=JSON.parse(localStorage.getItem('ls0478_teacher_timer')||'null');if(s)elapsed=s.e;}catch(e){}
+function save(){try{localStorage.setItem('ls0478_teacher_timer',JSON.stringify({e:elapsed}));}catch(e){}}
+function current(){for(let i=phases.length-1;i>=0;i--) if(elapsed>=starts[i]) return i; return 0;}
+function render(){
+  document.getElementById('clock').textContent=fmt(TOTAL-elapsed);
+  const i=current(),p=phases[i];
+  if(elapsed>=TOTAL){document.getElementById('phaseNow').textContent='Lesson complete';document.getElementById('phaseLeft').textContent='';}
+  else{document.getElementById('phaseNow').textContent=(i+1)+'. '+p.name;
+    document.getElementById('phaseLeft').textContent='· '+fmt(starts[i]+p.m*60-elapsed)+' left in this phase';}
+  [...track.children].forEach((d,k)=>d.className=k<i?'past':k===i&&elapsed>0?'now':'');
+  document.querySelectorAll('section.phase').forEach(s=>s.classList.toggle('now',elapsed>0&&s.id===p.id&&elapsed<TOTAL));
+}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.25);}catch(e){}}
+function tick(){const now=Date.now();elapsed+=(now-last)/1000;last=now;
+  if(elapsed>=TOTAL){elapsed=TOTAL;stop();}
+  const i=current(); if(i!==lastPhase&&running){lastPhase=i;beep();}
+  render();save();}
+function start(){running=true;last=Date.now();lastPhase=current();timer=setInterval(tick,250);document.getElementById('startBtn').textContent='⏸ Pause';}
+function stop(){running=false;clearInterval(timer);document.getElementById('startBtn').textContent='▶ Start';}
+document.getElementById('startBtn').onclick=()=>running?stop():start();
+document.getElementById('resetBtn').onclick=()=>{stop();elapsed=0;save();render();};
+track.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;elapsed=starts[+i];lastPhase=+i;save();render();
+  document.getElementById(phases[+i].id).scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('printBtn').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);print();};
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.4 Linear Search – Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#ffffff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;
+  --brand:#2563eb;--brand-soft:#eaf1ff;--ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;
+  --warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;
+  --brand:#7aa7ff;--brand-soft:#1b2846;--ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;
+  --warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0369a1,#059669);color:#fff;padding:28px 16px 22px;position:relative}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.92}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.theme-toggle{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav.steps a{flex:none;text-decoration:none;color:var(--muted);background:var(--chip);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+nav.steps a.done{background:var(--ok-soft);color:var(--ok)}
+nav.steps a.done::before{content:"✓ "}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 22px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.lead{color:var(--muted);margin:4px 0 16px}
+.task{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:12px 0}
+.task b{color:var(--brand)}
+pre.code,textarea.code{font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px;margin:0;overflow:auto;white-space:pre;tab-size:3}
+textarea.code{width:100%;min-height:240px;border:2px solid transparent;resize:vertical;outline:none}
+textarea.code:focus{border-color:var(--brand)}
+textarea.inputs{width:100%;min-height:120px;font:14px/1.6 "JetBrains Mono",monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.rgrid{display:grid;grid-template-columns:1fr 200px;gap:12px}
+@media (max-width:760px){.rgrid{grid-template-columns:1fr}}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.out{font:14px/1.5 "JetBrains Mono",monospace;background:var(--chip);border-radius:10px;padding:12px;min-height:56px;white-space:pre-wrap;margin:0}
+.fb{border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.warn{background:var(--warn-soft);color:var(--warn)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left}
+th{background:var(--chip);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+input.cell{width:100%;min-width:56px;font:15px "JetBrains Mono",monospace;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+input.cell.right{background:var(--ok-soft);border-color:var(--ok)}
+input.cell.wrong{background:var(--bad-soft);border-color:var(--bad)}
+select{font:inherit;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.scen{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+@media (max-width:560px){.scen{grid-template-columns:1fr}}
+.scen.right{border-color:var(--ok);background:var(--ok-soft)}
+.scen.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.rltp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.letter{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer;transition:transform .15s}
+.letter:hover{transform:translateY(-2px)}
+.letter .big{font-size:30px;font-weight:800;color:var(--brand);line-height:1}
+.letter .nm{font-weight:700;margin-top:4px}
+.letter .ex{font-size:13px;color:var(--muted);margin-top:4px;display:none}
+.letter.open .ex{display:block}
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:640px){.vv{grid-template-columns:1fr}}
+.vv div{border-radius:12px;padding:12px 14px}
+.vv .a{background:var(--brand-soft)}.vv .b{background:var(--warn-soft)}
+.vv h4{margin:0 0 6px}
+.vv ul{margin:0;padding-left:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.isbn{display:grid;grid-template-columns:repeat(9,minmax(46px,1fr)) ;gap:6px;overflow-x:auto}
+.chal{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.chal h3{margin:0 0 4px}
+.badge{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--chip);color:var(--muted)}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding:3px 0}
+.checks li::before{content:"○ ";color:var(--muted)}
+.checks li.y::before{content:"✓ ";color:var(--ok);font-weight:800}
+.checks li.n::before{content:"✗ ";color:var(--bad);font-weight:800}
+.model{display:none;margin-top:10px}
+.model.show{display:block}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input{margin-right:8px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lights{display:flex;gap:6px}
+.lights button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;opacity:.35}
+.lights button.on{opacity:1;border-color:var(--ink)}
+.lights .r{background:#ef4444}.lights .a{background:#f59e0b}.lights .g{background:#22c55e}
+textarea.note{width:100%;min-height:70px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+.ms{display:none;margin-top:10px}
+.ms.show{display:block}
+.ms label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.ms input{margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rule{background:var(--warn-soft);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.rule b{color:var(--warn)}
+.grid2>*{min-width:0}
+table.grid2d{width:auto;min-width:100%}
+table.grid2d td{text-align:center;font:600 18px "JetBrains Mono",monospace;min-width:64px;height:52px;position:relative;transition:background .15s}
+table.grid2d th{text-align:center;text-transform:none;letter-spacing:0;font-size:13px}
+table.grid2d td.pick{cursor:pointer}
+table.grid2d td.pick:hover{background:var(--brand-soft)}
+table.grid2d td.hit{background:var(--ok-soft);color:var(--ok)}
+table.grid2d td.miss{background:var(--bad-soft);color:var(--bad)}
+table.grid2d td.seen{background:var(--brand-soft)}
+table.grid2d td.now{background:var(--brand);color:#fff}
+table.grid2d td[data-n]::after{content:attr(data-n);position:absolute;top:3px;right:5px;font:600 10px Inter,sans-serif;opacity:.7}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.card2{font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--brand-soft);color:var(--ink);height:78px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card2 .pos{font-size:11px;color:var(--muted)}
+.card2 .v{font:700 22px "JetBrains Mono",monospace}
+.card2.up{background:var(--card)}
+.card2.hit{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:190px;padding:10px;background:var(--chip);border-radius:12px;margin-bottom:10px}
+.bar{flex:1;background:var(--brand);border-radius:8px 8px 4px 4px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;color:#fff;font:700 15px "JetBrains Mono",monospace;padding-top:4px;position:relative;transition:height .25s}
+.bar small{position:absolute;bottom:-18px;color:var(--muted);font:600 11px Inter,sans-serif}
+.bar.cmp{background:#f59e0b}.bar.swap{background:#ef4444}.bar.final{background:var(--ok)}
+.bars{margin-bottom:26px}
+.bugcode{font:14px/1.5 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.bl{display:flex;color:var(--code-ink);cursor:pointer;padding:1px 12px;white-space:pre}
+.bl:hover{background:rgba(255,255,255,.06)}
+.bl .ln{width:28px;color:#64748b;flex:none}
+.bl.sel{background:rgba(250,204,21,.22)}
+.bl.hit{background:rgba(74,222,128,.25)}
+.bl.miss{background:rgba(251,146,60,.28)}
+.bl.missed{outline:2px dashed #4ade80;outline-offset:-2px}
+@media (max-width:560px){.cards{grid-template-columns:repeat(5,1fr);gap:5px}.card2{height:64px}.card2 .v{font-size:17px}}
+.vv>*{min-width:0}
+.vv pre.code{font-size:12.5px}
+.stepcode{font:14px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow:auto}
+.sl{display:flex;color:var(--code-ink);padding:1px 12px;white-space:pre;border-left:4px solid transparent}
+.sl .ln{width:26px;color:#64748b;flex:none}
+.sl.sub{background:rgba(99,102,241,.10)}
+.sl.on{background:rgba(250,204,21,.28);border-left-color:#facc15}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 16px}
+.howto div{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.howto span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:12px;margin-right:6px}
+details.qblock{border:2px solid var(--brand);border-radius:14px;padding:12px 14px;margin:14px 0}
+details.qblock+details.qblock{border-color:var(--warn)}
+details.qblock>summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none}
+details.qblock>summary::-webkit-details-marker{display:none}
+details.qblock>summary::before{content:"▸";font-size:18px;color:var(--muted);transition:transform .15s}
+details.qblock[open]>summary::before{transform:rotate(90deg)}
+.qtitle{font-weight:800;font-size:18px;flex:1;min-width:200px}
+.badge.big{font-size:15px;padding:4px 10px;background:var(--brand);color:#fff}
+table.dt td,table.dt th{padding:6px 8px;font-size:14px}
+.marktable{background:var(--chip);border-radius:12px;padding:10px 12px;margin:12px 0}
+.marktable table{margin-top:6px}
+.marktable td,.marktable th{padding:5px 8px;font-size:14px;background:var(--card)}
+.marktable tr.full td{background:var(--ok-soft)}
+.marktable tr.part td{background:var(--warn-soft)}
+.marktable tfoot td{font-weight:800}
+.parthead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.skill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--brand-soft);color:var(--brand)}
+.skill.w{background:var(--warn-soft);color:var(--warn)}
+.todo1{font-size:14px;color:var(--muted);margin:0}
+.todo1 b{color:var(--ink)}
+table.arr th,table.arr td{text-align:center;font-family:"JetBrains Mono",monospace;padding:6px 8px}
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
+.cmpc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.swapgame{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0}
+.scard{width:52px;height:64px;border-radius:10px;background:var(--brand-soft);border:2px solid var(--brand);display:grid;place-items:center;font:800 22px "JetBrains Mono",monospace;color:var(--ink);transition:transform .2s}
+.scard.ok{background:var(--ok-soft);border-color:var(--ok)}
+.swapbtn{border:0;background:var(--chip);color:var(--ink);border-radius:8px;padding:6px 6px;cursor:pointer;font-size:15px}
+.swapbtn:hover{background:var(--warn-soft)}
+@media (max-width:560px){.swapgame{gap:2px}.scard{width:32px;height:48px;font-size:16px;border-radius:8px}.swapbtn{padding:4px 1px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">◐ Theme</button>
+  <div class="wrap">
+    <span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 minutes</span><span class="tag">7.4 Standard methods</span>
+    <h1>7.4 Linear Search</h1>
+    <p>How does a computer find one item in a list? It checks every item in turn, from the start, until it finds it or runs out. Today you'll play it, write it three ways, trace it, count its comparisons, fix it, and answer exam questions on it.</p>
+  </div>
+</header>
+<nav class="steps"><div class="wrap" id="stepNav"></div></nav>
+<main class="wrap">
+
+<section class="card" id="s1" data-title="Starter">
+  <div class="sec-head"><div class="num">1</div><h2>Starter: Find the ticket</h2><span class="time">5 min</span></div>
+  <p class="lead">Ten face-down tickets. Click to turn them over until you find the target number. A computer can only look at <b>one item at a time</b>. Three rounds: one of them is a trap.</p>
+  <div class="row"><span class="badge" id="gRound">Round 1 of 3</span><b id="gPrompt" style="font-size:18px"></b><span class="small" id="gFlips"></span></div>
+  <div class="cards" id="gCards"></div>
+  <div class="row"><button class="btn ghost" id="gNotHere">It's not here!</button><button class="btn" id="gNext" disabled>Next round ▶</button></div>
+  <div class="fb" id="gFb"></div>
+</section>
+
+<section class="card" id="s2" data-title="Learn">
+  <div class="sec-head"><div class="num">2</div><h2>How a linear search works</h2><span class="time">8 min</span></div>
+  <div class="howto">
+    <div><span>1</span>Start at the <b>first</b> element (index 1).</div>
+    <div><span>2</span><b>Compare</b> it with the item you're searching for.</div>
+    <div><span>3</span>If they match, <b>stop</b>: it's found at this index.</div>
+    <div><span>4</span>Otherwise move to the <b>next</b> element and repeat until the end. If you reach the end, output <b>"not found"</b>.</div>
+  </div>
+  <div class="vv">
+    <div class="a"><h4>Advantages</h4><ul><li>Simple to write</li><li>Works on <b>unsorted</b> data</li><li>Fine for small lists</li></ul></div>
+    <div class="b"><h4>Disadvantages</h4><ul><li>Slow for large lists</li><li>Worst case: checks <b>every</b> item (n comparisons for n items)</li><li>"Not found" always takes the longest</li></ul></div>
+  </div>
+  <div class="task"><b>Run all three tabs.</b> Try the inputs <code>P56</code>, <code>P10</code> (first) and <code>P99</code> (not there). How many items does each version check?</div>
+  <div class="tabs" id="tabsL"></div>
+  <div id="runL"></div>
+</section>
+
+<section class="card" id="s3" data-title="Trace">
+  <div class="sec-head"><div class="num">3</div><h2>Activity A: Trace the search</h2><span class="time">7 min</span></div>
+  <p class="lead">Fill in one row for each pass of the REPEAT loop, with the values at the <b>end</b> of that pass.</p>
+  <div class="grid2"><pre class="code" id="trSrc"></pre><div><div id="trHost"></div><div class="row"><button class="btn" id="trCheck">Check</button></div><div class="fb" id="trFb"></div></div></div>
+</section>
+
+<section class="card" id="s4" data-title="Comparisons">
+  <div class="sec-head"><div class="num">4</div><h2>Activity B: Count the comparisons</h2><span class="time">5 min</span></div>
+  <p class="lead">A comparison is one check of <code>Scores[Index] = Target</code>. The search stops at the <b>first</b> match. How many comparisons does each search make?</p>
+  <div class="scroll"><table class="arr"><thead><tr><th>Index</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><th>Scores</th><td>14</td><td>7</td><td>23</td><td>7</td><td>42</td><td>18</td><td>9</td><td>31</td><td>7</td><td>26</td></tr></tbody></table></div>
+  <div id="cmpHost" class="cmpgrid"></div>
+  <div class="row"><button class="btn" id="cmpCheck">Check</button></div><div class="fb" id="cmpFb"></div>
+</section>
+
+<section class="card" id="s5" data-title="Debug">
+  <div class="sec-head"><div class="num">5</div><h2>Activity C: Bug hunt</h2><span class="time">5 min</span></div>
+  <p class="lead">This search should output <code>Found at 4</code>. It has <b>three</b> bugs. Click them, then fix the code in the editor.</p>
+  <div id="bugHost"></div><h3>Fix it</h3><div id="fixHost"></div>
+</section>
+
+<section class="card" id="s6" data-title="Exam Qs">
+  <div class="sec-head"><div class="num">6</div><h2>Exam questions</h2><span class="time">25 min · 22 marks</span></div>
+  <p class="lead">Exam conditions. Code questions are run against the examiner's own test data, and each mark point is awarded on its own, so a partial answer still scores. The written question is self-marked against the mark scheme.</p>
+  <div class="marktable"><b>Your marks</b><table><thead><tr><th>Question</th><th>Max</th><th>You</th></tr></thead><tbody id="mt"></tbody></table></div>
+  <div id="exam"></div>
+</section>
+
+<section class="card" id="s7" data-title="Exit">
+  <div class="sec-head"><div class="num">7</div><h2>Exit ticket and reflect</h2><span class="time">5 min</span></div>
+  <div id="quiz"></div><div class="row"><button class="btn" id="quizSubmit">Check my answers</button></div><div class="fb" id="quizFb"></div>
+  <h3>How confident are you?</h3><div id="lights"></div>
+  <p style="margin-top:12px"><b>One thing I still find tricky:</b></p><textarea class="note" id="reflectNote" placeholder="e.g. why the loop needs AND…"></textarea>
+  <div class="row"><button class="btn" id="copySummary">Copy my lesson summary for my teacher</button></div><div class="fb" id="sumFb"></div>
+</section>
+</main>
+<script>
+
+
+/* ================= Cambridge 0478 pseudocode interpreter (with subroutines + test inputs) ================= */
+const BUILTINS = {
+  ROUND:(x,n)=>{n=n||0;const f=Math.pow(10,n);return Math.round(x*f)/f;},
+  LENGTH:s=>String(s).length, UCASE:s=>String(s).toUpperCase(), LCASE:s=>String(s).toLowerCase(),
+  SUBSTRING:(s,a,l)=>String(s).substr(a-1,l), INT:x=>Math.trunc(x), RANDOM:()=>Math.random(),
+  DIV:(a,b)=>Math.trunc(a/b), MOD:(a,b)=>a%b
+};
+function transpile(src){
+  const vars=new Set(), types={}, body=[], warnings=[], localsOf={};
+  const lines=src.replace(/\r/g,'').split('\n');
+  // pre-scan for subroutine names
+  const procs=new Set(), funcs=new Set();
+  lines.forEach(l=>{const t=l.replace(/\/\/.*$/,'').trim();let m;
+    if(m=t.match(/^PROCEDURE\s+(\w+)/i)) procs.add(m[1]);
+    if(m=t.match(/^FUNCTION\s+(\w+)/i)) funcs.add(m[1]);});
+  let cur=null;   // current subroutine {name,kind,local:Set,line}
+  const caseStack=[];
+  const isLocal=v=>cur&&cur.local.has(v);
+  const addVar=v=>{ if(!isLocal(v)) vars.add(v); };
+  lines.forEach((raw,n)=>{
+    const strs=[];
+    let line=raw.replace(/"[^"]*"|'[^']*'/g,m=>{strs.push(m);return '§'+(strs.length-1)+'§';});
+    line=line.replace(/\/\/.*$/,'').trim();
+    if(!line) return;
+    const L='Line '+(n+1)+': ';
+    if(/^(try|except)\b/.test(line)) throw new Error(L+'try/except is Python. In 0478, check each character with SUBSTRING instead.');
+    if(/\.\s*(strip|isdigit|isnumeric|isalpha|upper|lower|append)\s*\(/.test(line)) throw new Error(L+'that is a Python method. Use 0478 functions: LENGTH, SUBSTRING, UCASE, LCASE.');
+    if(/^def\s+\w+/.test(line)) throw new Error(L+'"def" is Python. In 0478 write PROCEDURE Name(...) … ENDPROCEDURE, or FUNCTION Name(...) RETURNS type … ENDFUNCTION.');
+    if(/^(for|if|while|elif|else)\b.*:\s*$/.test(line) || /^print\s*\(/.test(line))
+      throw new Error(L+'this looks like Python. Write it in 0478 pseudocode (e.g. FOR … NEXT, IF … THEN … ENDIF, OUTPUT).');
+    if(/==/.test(line)) warnings.push(L+'Paper 2 uses = for comparison, not ==.');
+    const restore=s=>s.replace(/§(\d+)§/g,(_,i)=>strs[+i]);
+    const idx=s=>s.replace(/\[([^\[\]]+?),([^\[\]]+?)\]/g,'[$1][$2]');
+    const E=e=>{
+      procs.forEach(p=>{ if(new RegExp('\\b'+p+'\\b').test(e)) throw new Error(L+p+' is a PROCEDURE, so it does not return a value. Run it on its own line with CALL '+p+'(…). Only a FUNCTION can be used in an expression.'); });
+      if(/\bCALL\b/i.test(e)) throw new Error(L+'CALL can only start a line, to run a procedure. To use a function\'s value write e.g. Result ← Name(…).');
+      e=idx(e);
+      e=e.replace(/&/g,' +""+ ');
+      e=e.replace(/<>/g,' != ').replace(/([^<>!=])=(?!=)/g,'$1 == ');
+      e=e.replace(/\bAND\b/g,' && ').replace(/\bOR\b/g,' || ').replace(/\bNOT\b/g,' !')
+         .replace(/\bTRUE\b/g,'true').replace(/\bFALSE\b/g,'false');
+      const term='([\\w.]+(?:\\[[^\\]]*\\])*|\\([^()]*\\))';
+      e=e.replace(new RegExp(term+'\\s+DIV\\s+'+term,'g'),'DIV($1,$2)')
+         .replace(new RegExp(term+'\\s+MOD\\s+'+term,'g'),'MOD($1,$2)');
+      return e;
+    };
+    const params=(ps,kind,name)=>{
+      ps=(ps||'').trim(); if(!ps) return [];
+      return ps.split(',').map(p=>{p=p.trim().replace(/^(BYVAL|BYREF)\s+/i,'');
+        const mm=p.match(/^(\w+)\s*:\s*(\w+)$/);
+        if(!mm){ if(/^\w+$/.test(p)){ warnings.push(L+'parameter "'+p+'" has no data type. Cambridge expects e.g. '+p+' : STRING.'); return [p,'']; }
+          throw new Error(L+'I can\'t read the parameter "'+p+'". Write it as Name : TYPE, e.g. Age : INTEGER.'); }
+        return [mm[1],mm[2].toUpperCase()];});
+    };
+    let pre='';
+    if(caseStack.length&&!/^(ENDCASE\b|CASE\s+OF\b|DECLARE\b|CONSTANT\b)/i.test(line)){
+      const cm=line.match(/^(OTHERWISE|[^:←]+?)\s*:\s*(.*)$/i);
+      if(cm){ const v=caseStack[caseStack.length-1].v;
+        if(/^OTHERWISE$/i.test(cm[1].trim())){ if(caseStack[caseStack.length-1].other) throw new Error(L+'a CASE can only have one OTHERWISE.'); caseStack[caseStack.length-1].other=true; pre='}else{'; }
+        else { if(caseStack[caseStack.length-1].other) throw new Error(L+'OTHERWISE must be the last option in a CASE.');
+          pre='}else if('+cm[1].split(',').map(x=>{const r=x.trim().match(/^(.+?)\s+TO\s+(.+)$/i);return r?`(${v}>=(${E(r[1])})&&${v}<=(${E(r[2])}))`:`${v}==(${E(x.trim())})`;}).join('||')+'){'; }
+        line=cm[2].trim();
+        if(!line){ body.push(restore(pre)); return; } }
+      else if(!caseStack[caseStack.length-1].seen) throw new Error(L+'inside CASE OF, each option must start with a value and a colon, e.g.  1 : OUTPUT "Monday"');
+      caseStack[caseStack.length-1].seen=true;
+    }
+    let m, js;
+    if(m=line.match(/^CASE\s+OF\s+(.+)$/i)){ const v='__c'+n; vars.add(v); caseStack.push({v,other:false,seen:false}); js=v+'=('+E(m[1])+');if(false){'; }
+    else if(/^ENDCASE$/i.test(line)){ if(!caseStack.length) throw new Error(L+'ENDCASE without a matching CASE OF.'); caseStack.pop(); js='}'; }
+    else if(/^CASE\b/i.test(line)) throw new Error(L+'write it as CASE OF Variable (Cambridge 0478 needs the word OF).');
+    else if(m=line.match(/^PROCEDURE\s+(\w+)\s*(?:\((.*)\))?\s*(.*)$/i)){
+      if(cur) throw new Error(L+'a new PROCEDURE starts before '+cur.kind+' '+cur.name+' has ended. Close it with END'+cur.kind+' first.');
+      if(/RETURNS/i.test(m[3])) throw new Error(L+'a PROCEDURE does not return a value, so it has no RETURNS. Use FUNCTION '+m[1]+'(…) RETURNS type if it must give back a value.');
+      const ps=params(m[2],'PROCEDURE',m[1]);
+      cur={name:m[1],kind:'PROCEDURE',local:new Set(ps.map(p=>p[0])),line:n+1}; localsOf[m[1]]=cur.local;
+      ps.forEach(p=>types[m[1]+'.'+p[0]]=p[1]);
+      js=`function ${m[1]}(${ps.map(p=>p[0]).join(',')}){if(arguments.length!==${ps.length})throw new Error('CALL ${m[1]} must give ${ps.length} argument${ps.length===1?'':'s'} (the procedure has ${ps.length} parameter${ps.length===1?'':'s'}) but it was given '+arguments.length+'.');`;
+    }
+    else if(m=line.match(/^FUNCTION\s+(\w+)\s*(?:\((.*)\))?\s*(.*)$/i)){
+      if(cur) throw new Error(L+'a new FUNCTION starts before '+cur.kind+' '+cur.name+' has ended. Close it with END'+cur.kind+' first.');
+      const rt=(m[3].match(/^RETURNS\s+(\w+)$/i)||[])[1];
+      if(!rt) throw new Error(L+'a FUNCTION header must state the type it returns, e.g. FUNCTION '+m[1]+'(…) RETURNS INTEGER.');
+      const ps=params(m[2],'FUNCTION',m[1]);
+      cur={name:m[1],kind:'FUNCTION',local:new Set(ps.map(p=>p[0])),line:n+1,rt:rt.toUpperCase()}; localsOf[m[1]]=cur.local;
+      js=`function ${m[1]}(${ps.map(p=>p[0]).join(',')}){if(arguments.length!==${ps.length})throw new Error('${m[1]} must be given ${ps.length} argument${ps.length===1?'':'s'} (the function has ${ps.length} parameter${ps.length===1?'':'s'}) but it was given '+arguments.length+'.');`;
+    }
+    else if(/^ENDPROCEDURE$/i.test(line)){ if(!cur||cur.kind!=='PROCEDURE') throw new Error(L+'ENDPROCEDURE without a matching PROCEDURE'+(cur?' (you are inside FUNCTION '+cur.name+': use ENDFUNCTION)':'')+'.'); cur=null; js='}'; }
+    else if(/^ENDFUNCTION$/i.test(line)){ if(!cur||cur.kind!=='FUNCTION') throw new Error(L+'ENDFUNCTION without a matching FUNCTION'+(cur?' (you are inside PROCEDURE '+cur.name+': use ENDPROCEDURE)':'')+'.');
+      js=`throw new Error('FUNCTION ${cur.name} reached ENDFUNCTION without a RETURN. A function must RETURN a value.');}`; cur=null; }
+    else if(m=line.match(/^RETURN\b\s*(.*)$/i)){
+      if(!cur) throw new Error(L+'RETURN can only be used inside a FUNCTION.');
+      if(cur.kind==='PROCEDURE') throw new Error(L+'RETURN is used inside PROCEDURE '+cur.name+'. Procedures don\'t return values. Use OUTPUT, or make it a FUNCTION … RETURNS type.');
+      if(!m[1]) throw new Error(L+'RETURN needs a value, e.g. RETURN Total.');
+      js='return ('+E(m[1])+');';
+    }
+    else if(m=line.match(/^CALL\s+(\w+)\s*(?:\((.*)\))?\s*$/i)){
+      if(funcs.has(m[1])) throw new Error(L+m[1]+' is a FUNCTION, so don\'t use CALL. Use its value: Result ← '+m[1]+'(…), or OUTPUT '+m[1]+'(…).');
+      if(!procs.has(m[1])) throw new Error(L+'there is no PROCEDURE called '+m[1]+' (check the spelling and capital letters).');
+      js=m[1]+'('+(m[2]?E(m[2]):'')+');';
+    }
+    else if(m=line.match(/^DECLARE\s+(.+?)\s*:\s*(.+)$/i)){
+      const isArr=/^ARRAY/i.test(m[2]); const dims=(m[2].match(/\[(.*?)\]/)||['',''])[1];
+      const ty=(m[2].match(/(INTEGER|REAL|STRING|CHAR|BOOLEAN|DATE)\s*$/i)||['',''])[1].toUpperCase();
+      const bnds=isArr?dims.split(',').map(d=>d.split(':').map(x=>'('+E(x.trim())+')')):null;
+      js=m[1].split(',').map(s=>s.trim()).map(nm=>{types[nm]=ty;
+        const init=isArr?'__arr("'+nm+'",['+bnds[0].join(',')+']'+(bnds[1]?',['+bnds[1].join(',')+']':'')+')':'undefined';
+        if(cur){cur.local.add(nm);return 'var '+nm+'='+init+';';}
+        vars.add(nm);return nm+'='+init+';';}).join('');
+    } else if(m=line.match(/^CONSTANT\s+(\w+)\s*(?:←|<-|=)\s*(.+)$/i)){ addVar(m[1]); js=m[1]+'='+E(m[2])+';'; }
+    else if(m=line.match(/^FOR\s+(\w+)\s*(?:←|<-)\s*(.+?)\s+TO\s+(.+?)(?:\s+STEP\s+(.+))?$/i)){
+      const v=m[1]; addVar(v); vars.add('__s'+n); vars.add('__e'+n);
+      js=`for(${v}=(${E(m[2])}),__s${n}=(${m[4]?E(m[4]):1}),__e${n}=(${E(m[3])});__s${n}>0?${v}<=__e${n}:${v}>=__e${n};${v}+=__s${n}){__g();`;
+    }
+    else if(/^NEXT\b/i.test(line)) js='}';
+    else if(m=line.match(/^IF\s+(.+?)(?:\s+THEN)?$/i)) js='if('+E(m[1])+'){';
+    else if(/^THEN$/i.test(line)) js='';
+    else if(/^ELSE$/i.test(line)) js='}else{';
+    else if(/^ENDIF$/i.test(line)) js='}';
+    else if(m=line.match(/^WHILE\s+(.+?)(?:\s+DO)?$/i)) js='while('+E(m[1])+'){__g();';
+    else if(/^ENDWHILE$/i.test(line)) js='}';
+    else if(/^REPEAT$/i.test(line)) js='do{__g();';
+    else if(m=line.match(/^UNTIL\s+(.+)$/i)) js='}while(!('+E(m[1])+'));';
+    else if(m=line.match(/^(?:OUTPUT|PRINT)\s+(.+)$/i)) js='__out('+E(m[1])+');';
+    else if(m=line.match(/^INPUT\s+(.+)$/i)){ const t=idx(m[1].trim()); const base=t.split('[')[0]; if(/^\w+$/.test(t)) addVar(t);
+      js=t+'=__in("'+t+'","'+(types[base]||'')+'");'; }
+    else if(m=line.match(/^(.+?)\s*(?:←|<-)\s*(.+)$/)){ const t=idx(m[1].trim()); let pre='';
+      if(procs.has(t)||funcs.has(t)) throw new Error(L+t+' is a subroutine name, so it can\'t be assigned a value'+(funcs.has(t)?'. Inside a function use RETURN to give back a value.':'.'));
+      if(/^\w+$/.test(t)) addVar(t);
+      else { const b=(t.match(/^(\w+)\[/)||[])[1]; if(b&&!vars.has(b)&&!isLocal(b)){ vars.add(b); pre='if(typeof '+b+'!=="object"||'+b+'===null)'+b+'={};'; } }
+      js=pre+t+'='+E(m[2])+';'; }
+    else if(m=line.match(/^(\w+)\s*\(.*\)$/)){
+      const shown=restore(line);
+      if(procs.has(m[1])) throw new Error(L+'to run the procedure '+m[1]+' write CALL '+shown+'.');
+      if(funcs.has(m[1])) throw new Error(L+m[1]+' is a FUNCTION. Its returned value must be used, e.g. Result ← '+shown+' or OUTPUT '+shown+'.');
+      throw new Error(L+'I don\'t understand "'+raw.trim()+'"');
+    }
+    else throw new Error(L+'I don\'t understand "'+raw.trim()+'"');
+    body.push(restore(pre+js));
+  });
+  if(caseStack.length) throw new Error('A CASE OF has no ENDCASE.');
+  if(cur) throw new Error(cur.kind+' '+cur.name+' (line '+cur.line+') has no END'+cur.kind+'.');
+  return {code:(vars.size?'var '+[...vars].join(',')+';':'')+body.join('\n'), warnings, localsOf, procs, funcs};
+}
+function runPseudo(src, inputs){
+  const out=[], queue=(inputs||[]).slice(); let t;
+  try{ t=transpile(src); }catch(e){ return {ok:false,out:'',err:e.message,warnings:[],left:queue.length}; }
+  const fmt=v=>v===true?'TRUE':v===false?'FALSE':v===undefined?'(no value)':String(v);
+  const __out=(...a)=>out.push(a.map(fmt).join(''));
+  const __in=(name,type)=>{
+    if(!queue.length) throw new Error('INPUT '+name+' ran but there are no more test inputs — add another line to the Test inputs box.');
+    const v=queue.shift(); out.push('> '+(v===''?'(blank)':v));
+    if(type==='INTEGER'){ if(!/^\s*-?\d+\s*$/.test(v)) throw new Error('Type error: "'+v+'" is not an INTEGER.'); return parseInt(v,10); }
+    if(type==='REAL'){ if(v.trim()===''||isNaN(v)) throw new Error('Type error: "'+v+'" is not a REAL number.'); return Number(v); }
+    if(type==='STRING'||type==='CHAR') return v;
+    return (v.trim()!==''&&!isNaN(v))?Number(v):v;
+  };
+  const __arr=(name,b1,b2)=>{
+    const chk=(k,b,label)=>{if(typeof k==='string'&&/^-?\d+(\.\d+)?$/.test(k)){const n=+k;if(n<b[0]||n>b[1]||n%1!==0)throw new Error('Index '+n+' is outside the bounds of '+label+' ['+b[0]+':'+b[1]+'].');}};
+    const mk=(b,inner,label)=>new Proxy({},{get(o,k){chk(k,b,label);if(inner&&typeof k==='string'&&!(k in o)&&/^-?\d/.test(k))o[k]=inner(+k);return o[k];},set(o,k,v){chk(k,b,label);o[k]=v;return true;}});
+    return b2?mk(b1,r=>mk(b2,null,name+'['+r+', …]'),name):mk(b1,null,name);};
+  const __arr2=()=>new Proxy({},{get:(o,k)=>(k in o)?o[k]:(o[k]={})});
+  let c=0; const __g=()=>{ if(++c>200000) throw new Error('Your loop ran more than 200,000 times — check the loop condition.'); };
+  try{
+    const names=Object.keys(BUILTINS);
+    new Function('__out','__in','__arr2','__arr','__g',...names,t.code)(__out,__in,__arr2,__arr,__g,...names.map(k=>BUILTINS[k]));
+  }catch(e){
+    let msg=e.message;
+    if(e instanceof SyntaxError) msg='Structure error — check every FOR has a NEXT, every IF has an ENDIF, every REPEAT has an UNTIL, every WHILE has an ENDWHILE, and every PROCEDURE/FUNCTION has its END, and every CASE OF has its ENDCASE.';
+    else if(e instanceof RangeError) msg='The program called a subroutine over and over without stopping. Does a subroutine CALL itself?';
+    else if(e instanceof TypeError&&/undefined|null/.test(msg)) msg='An array was used before it was declared, or an index is outside its bounds.';
+    else if(e instanceof ReferenceError){ const v=e.message.replace(' is not defined','');
+      const owner=Object.keys(t.localsOf).find(k=>t.localsOf[k].has(v));
+      msg=owner?`${v} is a LOCAL variable of ${owner}: it only exists inside that subroutine, so it can't be used here. Return it from a FUNCTION, or make it a global variable.`
+               :'A variable or function is used before it exists: '+v+' (check spelling and capital letters).'; }
+    return {ok:false,out:out.join('\n'),err:msg,warnings:t.warnings,left:queue.length};
+  }
+  const o=out.join('\n');
+  if(/NaN|\(no value\)/.test(o)) t.warnings.push('A variable was used before it was given a value — did you forget to initialise it?');
+  return {ok:true,out:o,err:null,warnings:t.warnings,left:queue.length};
+}
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function fb(el,type,html){el.className='fb show '+type; el.innerHTML=html;}
+const store={get(k,d){try{const v=localStorage.getItem('ls0478_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('ls0478_'+k,JSON.stringify(v));}catch(e){}}};
+const norm=s=>String(s).trim().split('\n').map(x=>x.trim()).join('\n');
+function tabKey(e){
+  if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;
+    t.value=t.value.slice(0,s)+'   '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+3;}
+}
+function makeRunner(host,{start,expect,onRun,key,inputs}){
+  const hasIn=inputs!==undefined;
+  host.innerHTML=`<div class="${hasIn?'rgrid':''}"><textarea class="code" spellcheck="false"></textarea>
+    ${hasIn?'<div><div class="small" style="margin-bottom:4px"><b>Test inputs</b> (one per line)</div><textarea class="inputs" spellcheck="false"></textarea></div>':''}</div>
+    <div class="row"><button class="btn run">▶ Run</button><button class="btn ghost reset">Reset</button>
+    ${expect!==undefined?`<span class="small">Expected output: <code>${esc(expect).replace(/\n/g,' ↵ ')}</code></span>`:''}</div>
+    <pre class="out">Output appears here</pre><div class="fb"></div>`;
+  const ta=host.querySelector('textarea.code'), it=host.querySelector('textarea.inputs'), out=host.querySelector('.out'), f=host.querySelector('.fb');
+  ta.value=key?store.get('code_'+key,start):start;
+  if(it) it.value=inputs;
+  ta.addEventListener('keydown',tabKey);
+  ta.addEventListener('input',()=>key&&store.set('code_'+key,ta.value));
+  host.querySelector('.reset').onclick=()=>{ta.value=start;if(it)it.value=inputs;key&&store.set('code_'+key,start);out.textContent='Output appears here';f.className='fb';};
+  host.querySelector('.run').onclick=()=>{
+    const ins=it&&it.value.length?it.value.replace(/\r/g,'').split('\n'):[];
+    const r=runPseudo(ta.value,ins);
+    out.textContent=((r.out||'')+(r.err?'\n⚠ '+r.err:'')).trim() || '(no output — did you forget OUTPUT?)';
+    const correct=r.ok && expect!==undefined && norm(r.out)===norm(expect);
+    const w=r.warnings.length?'<br>'+r.warnings.map(esc).join('<br>'):'';
+    if(!r.ok) fb(f,'bad','✗ Your code did not run, so it would score 0. '+esc(r.err)+w);
+    else if(expect===undefined) w?fb(f,'warn',w.slice(4)):(f.className='fb');
+    else if(correct) fb(f,'ok','✓ Runs and gives the correct output.'+w);
+    else fb(f,'warn','Runs, but the output doesn\'t match the expected output yet.'+w);
+    onRun&&onRun(r,correct,ta.value,ins);
+  };
+}
+
+
+
+
+
+
+
+
+
+
+/* ================= Progress nav ================= */
+const sections=[...document.querySelectorAll('section.card')];
+const done=store.get('done',{});
+function drawNav(){$('#stepNav').innerHTML=sections.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${s.dataset.title}</a>`).join('');}
+function markDone(id){done[id]=true;store.set('done',done);drawNav();}
+drawNav();
+
+/* ================= Widgets ================= */
+function tabbed(tabsSel,hostSel,examples,onAll){
+  const ran=new Set();
+  const show=name=>{document.querySelectorAll(tabsSel+' button').forEach(b=>b.classList.toggle('on',b.textContent===name));
+    makeRunner($(hostSel),{start:examples[name].code,inputs:examples[name].inputs,onRun:()=>{ran.add(name);if(ran.size>=Object.keys(examples).length&&onAll)onAll();}});};
+  $(tabsSel).innerHTML=Object.keys(examples).map(k=>`<button>${k}</button>`).join('');
+  document.querySelectorAll(tabsSel+' button').forEach(b=>b.onclick=()=>show(b.textContent));
+  show(Object.keys(examples)[0]);
+}
+/* trace table with typed cells: rows = [[...answers]], headers */
+function traceTable(host,{headers,rows,key,extra}){
+  const sv=store.get('tr_'+key,{});
+  $(host).innerHTML=`<div class="scroll"><table><thead><tr><th>Pass</th>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,ri)=>`<tr><td>${ri+1}</td>${r.map((_,ci)=>`<td><input class="cell tc" data-k="${ri}_${ci}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`+
+    (extra||[]).map((e,i)=>`<div class="row"><label>${e[0]} <input class="cell tcx" data-x="${i}" style="width:${e[2]||120}px"></label></div>`).join('');
+  const all=[...document.querySelectorAll(host+' input')];
+  all.forEach(el=>{const k=el.dataset.k??('x'+el.dataset.x);el.value=sv[k]||'';el.oninput=()=>{sv[k]=el.value;store.set('tr_'+key,sv);};});
+  const nz=v=>String(v).trim().replace(/^["']|["']$/g,'').toLowerCase().replace(/\s+/g,' ');
+  return {check(){let ok=0,tot=0;
+    document.querySelectorAll(host+' input.tc').forEach(el=>{const [r,c]=el.dataset.k.split('_').map(Number);tot++;const y=nz(el.value)===nz(rows[r][c]);ok+=y;el.className='cell tc '+(y?'right':'wrong');});
+    document.querySelectorAll(host+' input.tcx').forEach(el=>{const e=extra[+el.dataset.x];tot++;const y=[].concat(e[1]).some(a=>nz(el.value)===nz(a));ok+=y;el.className='cell tcx '+(y?'right':'wrong');});
+    return {ok,tot};}};
+}
+function bugHunt({host,src,bugs,alias,why,fixHost,expect,key,doneId}){
+  const sel=new Set();alias=alias||{};
+  $(host).innerHTML=`<div class="bugcode">${src.split('\n').map((l,i)=>`<div class="bl" data-n="${i+1}"><span class="ln">${i+1}</span>${esc(l)}</div>`).join('')}</div>
+    <div class="row"><button class="btn bchk">Check my ${bugs.length} lines</button><span class="small bcnt">0 selected</span></div><div class="fb" data-bfb></div>`;
+  const box=$(host);
+  box.querySelectorAll('.bl').forEach(el=>el.onclick=()=>{const n=+el.dataset.n;sel.has(n)?sel.delete(n):sel.add(n);el.className='bl'+(sel.has(n)?' sel':'');box.querySelector('.bcnt').textContent=sel.size+' selected';});
+  box.querySelector('.bchk').onclick=()=>{
+    if(sel.size!==bugs.length) return fb(box.querySelector('[data-bfb]'),'warn',`Select exactly ${bugs.length} lines.`);
+    const canon=n=>alias[n]||n, hits=new Set([...sel].map(canon).filter(n=>bugs.includes(n)));
+    const isBug=n=>bugs.includes(canon(n));
+    box.querySelectorAll('.bl').forEach(el=>{const n=+el.dataset.n;el.className='bl'+(sel.has(n)?(isBug(n)?' hit':' miss'):(isBug(n)&&!hits.has(canon(n))?' missed':''));});
+    fb(box.querySelector('[data-bfb]'),hits.size===bugs.length?'ok':'warn',`${hits.size}/${bugs.length} bugs found.<br>`+(hits.size===bugs.length?bugs.map(n=>why[n]).join('<br>'):'Dashed outlines show bugs you missed. Run the code below: the error message is a clue.'));
+  };
+  makeRunner($(fixHost),{start:src,expect,key,onRun:(r,ok)=>ok&&doneId&&markDone(doneId)});
+}
+
+/* ================= Exam-question engine ================= */
+const after=c=>c.split('// Your code below')[1]??c;
+const TL=r=>r.out.split('\n').filter(l=>l.startsWith('#T|')).map(l=>l.slice(3));
+const ML=r=>r.out.split('\n').filter(l=>!l.startsWith('#T|')&&!l.startsWith('> ')&&l.trim());
+const lastMsg=r=>{const m=ML(r);return m[m.length-1]||'';};
+const hasNum=(l,n)=>new RegExp('(^|[^\\d.])'+String(n).replace('.','\\.')+'(?![\\d])').test(l);
+const numsIn=lines=>{const a=[];lines.forEach(l=>(l.match(/-?\d+(\.\d+)?/g)||[]).forEach(x=>a.push(+x)));return a;};
+const inOrder=(lines,nums)=>{let k=0;for(const x of numsIn(lines)){if(k<nums.length&&x===nums[k])k++;}return k===nums.length;};
+const afterInputs=r=>{const L=r.out.split('\n');let li=-1;L.forEach((l,i)=>{if(l.startsWith('> '))li=i;});return L.slice(li+1).filter(l=>l.trim()&&!l.startsWith('#T|'));};
+const loops=c=>(after(c).match(/^\s*(FOR|WHILE|REPEAT)\b/gim)||[]).length;
+const adj=(a,op)=>new RegExp(a+'\\[\\s*(\\w+)\\s*\\]\\s*'+op+'\\s*'+a+'\\[\\s*\\1\\s*\\+\\s*1\\s*\\]|'+a+'\\[\\s*(\\w+)\\s*\\+\\s*1\\s*\\]\\s*'+(op==='>'?'<':'>')+'\\s*'+a+'\\[\\s*\\2\\s*\\]');
+const tempSwap=a=>new RegExp('(\\w+)\\s*(←|<-)\\s*'+a+'\\[\\s*\\w+\\s*(\\+\\s*1\\s*)?\\][\\s\\S]*?'+a+'\\[[^\\]]+\\]\\s*(←|<-)\\s*\\1\\b');
+const flagInside=c=>{const a=after(c),rp=a.search(/^\s*(REPEAT|WHILE)\b/im),f=a.search(/Swap\w*\s*(←|<-)\s*FALSE/i);return rp>=0&&f>rp;};
+const passesOK=c=>(flagInside(c)&&/Swap\w*\s*(←|<-)\s*TRUE/i.test(c))||(after(c).match(/^\s*FOR\b/gim)||[]).length>=2;
+const notFound=r=>/not\s*(been\s*)?found|not in|no booking|isn'?t (in|there)|does not exist|doesn'?t exist|none/i.test(lastMsg(r));
+const foundAt=n=>r=>{const l=lastMsg(r);return hasNum(l,n)&&!/not|none/i.test(l)&&!ML(r).some(x=>/not\s*found/i.test(x));};
+const chScore=store.get('ch',{});
+function examQ(host,c){
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="ch${c.id}">
+  <div class="row" style="margin:0"><h3>${c.title}</h3><span class="badge">${c.marks} mark${c.marks>1?'s':''}</span></div>
+  <div class="q" style="border-color:var(--brand)">${c.q}</div>
+  <div class="${c.inputs!==undefined?'rgrid':''}"><textarea class="code" spellcheck="false" style="min-height:${c.h||230}px"></textarea>
+   ${c.inputs!==undefined?'<div><div class="small" style="margin-bottom:4px"><b>Test inputs</b> (one per line)</div><textarea class="inputs" spellcheck="false"></textarea></div>':''}</div>
+  <div class="row"><button class="btn ghost run">▶ Run</button><button class="btn mark">✓ Mark my answer</button><button class="btn ghost reset">Reset</button></div>
+  <pre class="out">Output appears here</pre><div class="fb"></div>
+  <b>Examiner tests</b><ul class="checks tests">${c.tests.map((t,j)=>`<li data-t="${j}">${t.d}</li>`).join('')}</ul>
+  <b>Mark points</b> <span class="small">(1 mark each, max ${c.marks})</span><ul class="checks pts">${c.points.map((p,j)=>`<li data-k="${j}">${p[0]}</li>`).join('')}</ul>
+  <div class="row"><button class="btn ghost showModel" disabled>Show model answer</button><span class="small">unlocks after you mark your answer</span></div>
+  <div class="model"><pre class="code">${esc(c.model)}</pre>${c.tip?`<div class="task">${c.tip}</div>`:''}</div></div>`);
+  const box=document.getElementById('ch'+c.id), ta=box.querySelector('textarea.code'), it=box.querySelector('textarea.inputs'),
+        out=box.querySelector('.out'), f=box.querySelector('.fb'), btn=box.querySelector('.showModel');
+  ta.value=store.get('code_'+c.id,c.start); if(it) it.value=c.inputs;
+  ta.addEventListener('keydown',tabKey); ta.addEventListener('input',()=>store.set('code_'+c.id,ta.value));
+  box.querySelector('.reset').onclick=()=>{ta.value=c.start;if(it)it.value=c.inputs;store.set('code_'+c.id,c.start);out.textContent='Output appears here';f.className='fb';box.querySelectorAll('.checks li').forEach(l=>l.className='');};
+  box.querySelector('.run').onclick=()=>{const r=runPseudo(ta.value,it&&it.value.length?it.value.replace(/\r/g,'').split('\n'):[]);
+    out.textContent=((r.out||'')+(r.err?'\n⚠ '+r.err:'')).trim()||'(no output — did you forget OUTPUT?)';
+    if(!r.ok) fb(f,'bad','✗ Your code did not run. '+esc(r.err)); else f.className='fb';};
+  box.querySelector('.mark').onclick=()=>{
+    btn.disabled=false;
+    const blank=ta.value.trim()===c.start.trim();
+    const res=c.tests.map(t=>{const r=runPseudo(ta.value+(t.h?'\n'+t.h:''),t.in||[]);return {r,ok:!blank&&r.ok&&(t.h||r.left===0)&&t.ok(r)};});
+    const R=res.map(x=>x.ok);
+    res.forEach((x,j)=>box.querySelector(`[data-t="${j}"]`).className=x.ok?'y':'n');
+    const pts=c.points.map(p=>{try{return !blank&&!!p[1](ta.value,R,res);}catch(e){return false;}});
+    pts.forEach((y,j)=>box.querySelector(`[data-k="${j}"]`).className=y?'y':'n');
+    const sc=Math.min(c.marks,pts.filter(Boolean).length); chScore[c.id]=sc; store.set('ch',chScore);
+    const broken=res.find(x=>!x.r.ok), unused=res.some(x=>x.r.ok&&x.r.left>0);
+    fb(f,sc===c.marks?'ok':'warn',`Score: ${sc}/${c.marks}. Tests passed: ${R.filter(Boolean).length}/${R.length}.`+
+      (blank?'<br>You haven\'t written anything yet.':'')+
+      (broken&&!blank?'<br>⚠ A test did not run: '+esc(broken.r.err):'')+(unused?'<br>Some inputs were left unused: does your program ask for every input?':''));
+    c.after&&c.after();refreshMT&&refreshMT();
+  };
+  btn.onclick=()=>box.querySelector('.model').classList.toggle('show');
+}
+function written(host,{id,q,marks,minWords,points,note}){
+  $(host).insertAdjacentHTML('beforeend',`<div class="chal" id="w${id}">
+    <div class="row" style="margin:0"><h3>${q.title}</h3><span class="badge">${marks} mark${marks>1?'s':''}</span></div>
+    <div class="q" style="border-color:var(--brand)">${q.text}</div>
+    <textarea class="note" style="min-height:110px" placeholder="Write your answer as you would on paper…"></textarea>
+    <div class="row"><button class="btn reveal" disabled>Mark it with the mark scheme</button><span class="small wc"></span></div>
+    <div class="ms"><p><b>Tick each point your answer clearly makes</b> (max ${marks}):</p>${points.map(p=>`<label><input type="checkbox"> ${p}</label>`).join('')}${note?`<p class="small">${note}</p>`:''}<div class="fb"></div></div></div>`);
+  const box=document.getElementById('w'+id), ta=box.querySelector('textarea'), rv=box.querySelector('.reveal'), wc=box.querySelector('.wc'), ms=box.querySelector('.ms');
+  ta.value=store.get('w_'+id,'');
+  const upd=()=>{const n=(ta.value.match(/\S+/g)||[]).length;wc.textContent=n<minWords?`${n} words — write at least ${minWords} first`:`${n} words`;rv.disabled=n<minWords;};
+  ta.oninput=()=>{store.set('w_'+id,ta.value);upd();};upd();
+  rv.onclick=()=>ms.classList.add('show');
+  ms.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const n=Math.min(marks,[...ms.querySelectorAll('input')].filter(x=>x.checked).length);
+    chScore['w'+id]=n;store.set('ch',chScore);fb(ms.querySelector('.fb'),n===marks?'ok':'warn',`You award yourself ${n}/${marks}.`);refreshMT&&refreshMT();});
+}
+let refreshMT=null;
+function markTable(sel,parts){ // parts: [[key,label,max]]
+  refreshMT=()=>{const tot=parts.reduce((s,[k])=>s+(chScore[k]||0),0),max=parts.reduce((s,p)=>s+p[2],0);
+    $(sel).innerHTML=parts.map(([k,l,m])=>{const v=chScore[k];return `<tr class="${v===undefined?'':v>=m?'full':'part'}"><td>${l}</td><td>${m}</td><td>${v??'–'}</td></tr>`;}).join('')+`<tr><td><b>Total</b></td><td><b>${max}</b></td><td><b>${tot}</b></td></tr>`;};
+  refreshMT();
+}
+function quiz(Q,host,btn,fbSel,doneId){
+  $(host).innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}</div>`).join('');
+  $(btn).onclick=()=>{let s=0,a=0;Q.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);if(c)a++;
+    document.querySelectorAll(`input[name=q${i}]`).forEach(r=>r.parentElement.className='opt'+(+r.value===q[2]?' right':(r.checked?' wrong':'')));if(c&&+c.value===q[2])s++;});
+    if(a<Q.length)return fb($(fbSel),'warn',`Answer all ${Q.length} first.`);store.set('quiz',s);fb($(fbSel),s>=Q.length-1?'ok':'warn',`${s}/${Q.length}.`);doneId&&markDone(doneId);};
+}
+function reflect(topics,summaryFn){
+  const conf=store.get('conf',{});
+  $('#lights').innerHTML=topics.map(m=>`<div class="tl"><span>${m}</span><div class="lights" data-m="${m}"><button class="r" data-v="red" aria-label="Not yet"></button><button class="a" data-v="amber" aria-label="Getting there"></button><button class="g" data-v="green" aria-label="Confident"></button></div></div>`).join('')+'<p class="small">🔴 not yet · 🟠 getting there · 🟢 confident</p>';
+  const draw=()=>document.querySelectorAll('.lights').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',conf[g.dataset.m]===b.dataset.v)));
+  document.querySelectorAll('.lights button').forEach(b=>b.onclick=()=>{conf[b.parentElement.dataset.m]=b.dataset.v;store.set('conf',conf);draw();});draw();
+  $('#reflectNote').value=store.get('reflect','');$('#reflectNote').oninput=e=>store.set('reflect',e.target.value);
+  $('#copySummary').onclick=()=>{const txt=summaryFn()+`\nExit ticket: ${store.get('quiz','not done')}\nConfidence: ${topics.map(m=>m+'='+(conf[m]||'-')).join(', ')}\nStill tricky: ${$('#reflectNote').value||'-'}`;
+    const ok=()=>fb($('#sumFb'),'ok','Copied — paste it where your teacher asks.');
+    (navigator.clipboard?navigator.clipboard.writeText(txt).then(ok):Promise.reject()).catch(()=>fb($('#sumFb'),'warn','<pre style="white-space:pre-wrap;margin:0">'+esc(txt)+'</pre>'));};
+}
+$('#themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+
+
+/* ===== 1 Starter ===== */
+let gRound=0,gFlips=0,gTarget,gVals,gOver=false;const PRESENT=[true,false,true];
+function gNew(){gFlips=0;gOver=false;const pool=[...Array(99).keys()].map(x=>x+1).sort(()=>Math.random()-.5);
+  gVals=pool.slice(0,10);gTarget=PRESENT[gRound]?gVals[Math.floor(Math.random()*10)]:pool[10];
+  $('#gRound').textContent=`Round ${gRound+1} of 3`;$('#gPrompt').textContent=`Find ticket ${gTarget}`;$('#gFlips').textContent='';
+  $('#gCards').innerHTML=gVals.map((v,i)=>`<button class="card2" data-i="${i}"><span class="pos">[${i+1}]</span><span class="v">?</span></button>`).join('');
+  $('#gNext').disabled=true;$('#gFb').className='fb';
+  document.querySelectorAll('.card2').forEach(c=>c.onclick=()=>{if(gOver||c.classList.contains('up'))return;
+    c.classList.add('up');c.querySelector('.v').textContent=gVals[c.dataset.i];gFlips++;$('#gFlips').textContent=`${gFlips} comparison${gFlips>1?'s':''}`;
+    if(gVals[c.dataset.i]===gTarget){c.classList.add('hit');gEnd(`✓ Found at position ${+c.dataset.i+1}. A linear search always starts at [1], so it would need exactly ${+c.dataset.i+1} comparison${+c.dataset.i?'s':''}.`,'ok');}
+    else if(gFlips===10)gEnd(`All 10 checked: ${gTarget} isn't here. To prove something is <b>not</b> in a list, a linear search must check <b>every</b> item. That's the worst case: 10 comparisons.`,'warn');});}
+function gEnd(m,t){gOver=true;fb($('#gFb'),t,m);$('#gNext').disabled=gRound===2;if(gRound===2)markDone('s1');}
+$('#gNotHere').onclick=()=>{if(gOver)return;fb($('#gFb'),'bad',`You can't be sure yet: ${10-gFlips} ticket(s) unchecked. A computer has no shortcut either.`);};
+$('#gNext').onclick=()=>{gRound++;gNew();};gNew();
+
+/* ===== 2 Learn ===== */
+const CODES=`Codes[1] ← "P10"
+Codes[2] ← "P22"
+Codes[3] ← "P35"
+Codes[4] ← "P41"
+Codes[5] ← "P56"
+Codes[6] ← "P63"
+Codes[7] ← "P78"
+Codes[8] ← "P90"
+`;
+const DECL='DECLARE Codes : ARRAY[1:8] OF STRING\nDECLARE Target : STRING\nDECLARE Index : INTEGER\nDECLARE Found : BOOLEAN\n';
+tabbed('#tabsL','#runL',{
+'WHILE + Found flag':{inputs:'P56',code:DECL+CODES+`OUTPUT "Enter the product code"
+INPUT Target
+Found ← FALSE
+Index ← 1
+WHILE Found = FALSE AND Index <= 8 DO
+   OUTPUT "Checking ", Codes[Index]
+   IF Codes[Index] = Target THEN
+      Found ← TRUE
+   ELSE
+      Index ← Index + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT Target, " found at position ", Index
+ELSE
+   OUTPUT Target, " not found"
+ENDIF`},
+'REPEAT … UNTIL':{inputs:'P10',code:DECL+CODES+`OUTPUT "Enter the product code"
+INPUT Target
+Found ← FALSE
+Index ← 0
+REPEAT
+   Index ← Index + 1
+   OUTPUT "Checking ", Codes[Index]
+   IF Codes[Index] = Target THEN
+      Found ← TRUE
+   ENDIF
+UNTIL Found = TRUE OR Index = 8
+IF Found = TRUE THEN
+   OUTPUT Target, " found at position ", Index
+ELSE
+   OUTPUT Target, " not found"
+ENDIF`},
+'Counting comparisons':{inputs:'P99',code:DECL+'DECLARE Comparisons : INTEGER\n'+CODES+`OUTPUT "Enter the product code"
+INPUT Target
+Found ← FALSE
+Index ← 1
+Comparisons ← 0
+WHILE Found = FALSE AND Index <= 8 DO
+   Comparisons ← Comparisons + 1
+   IF Codes[Index] = Target THEN
+      Found ← TRUE
+   ELSE
+      Index ← Index + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT "Found at position ", Index, " after ", Comparisons, " comparisons"
+ELSE
+   OUTPUT "Not found after ", Comparisons, " comparisons"
+ENDIF`}},()=>markDone('s2'));
+
+/* ===== 3 Trace ===== */
+$('#trSrc').textContent=`// Names[1:6] holds "Ali", "Bea", "Cai",
+//                  "Dev", "Eve", "Fin"
+Target ← "Dev"
+Index ← 0
+Found ← FALSE
+REPEAT
+   Index ← Index + 1
+   IF Names[Index] = Target THEN
+      Found ← TRUE
+   ENDIF
+UNTIL Found = TRUE OR Index = 6
+IF Found = TRUE THEN
+   OUTPUT "Found at ", Index
+ELSE
+   OUTPUT "Not found"
+ENDIF`;
+const TR=traceTable('#trHost',{key:'tr',headers:['Index','Names[Index]','Found'],rows:[['1','Ali','FALSE'],['2','Bea','FALSE'],['3','Cai','FALSE'],['4','Dev','TRUE']],
+  extra:[['OUTPUT','Found at 4',160],['If Target were "Zed", how many passes?','6',60],['…and the OUTPUT?','Not found',140]]});
+$('#trCheck').onclick=()=>{const r=TR.check();fb($('#trFb'),r.ok===r.tot?'ok':'warn',`${r.ok}/${r.tot} correct.`+(r.ok===r.tot?' The loop stops as soon as Found becomes TRUE. For "Zed" it stops because Index reaches 6.':' Tip: Index goes up at the <b>start</b> of each pass. The UNTIL condition is checked at the end of each pass.'));if(r.ok===r.tot)markDone('s3');};
+
+/* ===== 4 Comparisons ===== */
+const CMP=[['14','1'],['42','5'],['26','10'],['7','2'],['99','10'],['31','8']];
+$('#cmpHost').innerHTML=CMP.map((c,i)=>`<label class="cmpc">Target <b>${c[0]}</b>: <input class="cell" data-i="${i}" style="width:60px"> comparisons</label>`).join('')+
+  `<label class="cmpc">Best case for this list: <input class="cell" data-i="6" style="width:60px"></label><label class="cmpc">Worst case for this list: <input class="cell" data-i="7" style="width:60px"></label>`;
+const CMPA=[...CMP.map(c=>c[1]),'1','10'];
+$('#cmpCheck').onclick=()=>{let ok=0;document.querySelectorAll('#cmpHost input').forEach(el=>{const y=el.value.trim()===CMPA[el.dataset.i];ok+=y;el.className='cell '+(y?'right':'wrong');});
+  fb($('#cmpFb'),ok===8?'ok':'warn',`${ok}/8. `+(ok===8?'Notice: 7 appears three times, but the search stops at the first one (index 2). A target that isn\'t there always costs the most: every item is checked.':'Count from index 1 up to the first match. If it isn\'t in the list, every element is compared.'));if(ok===8)markDone('s4');};
+
+/* ===== 5 Bug hunt ===== */
+bugHunt({host:'#bugHost',fixHost:'#fixHost',key:'fix',doneId:'s5',expect:'Found at 4',bugs:[11,13,17],
+ src:`DECLARE Codes : ARRAY[1:5] OF STRING
+DECLARE Index : INTEGER
+DECLARE Found : BOOLEAN
+DECLARE Target : STRING
+Codes[1] ← "K1"
+Codes[2] ← "K2"
+Codes[3] ← "K3"
+Codes[4] ← "K4"
+Codes[5] ← "K5"
+Target ← "K4"
+Index ← 0
+Found ← FALSE
+WHILE Found = FALSE OR Index <= 5 DO
+   IF Codes[Index] = Target THEN
+      Found ← TRUE
+   ENDIF
+   Index ← Index + 1
+ENDWHILE
+OUTPUT "Found at ", Index`,
+ why:{11:'Line 11: <code>Index ← 0</code>, but the array starts at 1, so <code>Codes[0]</code> is out of bounds. Use <code>Index ← 1</code>.',
+  13:'Line 13: <code>OR</code> should be <code>AND</code>. The loop must keep going only while it is not found <b>and</b> there are items left.',
+  17:'Line 17: Index increases even after the item is found, so it outputs 5. Put it in an <code>ELSE</code>, or subtract 1 at the end.'}});
+
+/* ===== 6 Exam ===== */
+const TITLES=['Dune','Holes','The Hobbit','Wonder','Coraline','Skellig','Hatchet','Emma'];
+const READ=[5,12,7,12,3,9,12,4,7,1,12,8];
+const IDS=[105,231,118,402,377,256,190,333,421,268];
+const SEATS=[['Ama','','Ben','Cyd','Dan'],['','Eko','Fay','','Gil'],['Hal','Ivy','','Jon',''],['Kim','','Lux','Max','Ned']];
+markTable('#mt',[['L1','Q1 Library search',5],['L2','Q2 Every position',4],['L3','Q3 Comparisons',3],['L4','Q4 Seat finder (2D)',6],['wL5','Q5 Describe linear search',4]]);
+examQ('#exam',{id:'L1',marks:5,title:'Question 1: Library search',
+  q:`<p>The titles of 8 books are stored in <code>BookTitle[1:8]</code>. Write an algorithm that:</p><ul><li>inputs a title to search for</li><li>uses a <b>linear search</b>, stopping as soon as the title is found</li><li>ignores upper and lower case, so <code>the hobbit</code> matches <code>The Hobbit</code></li><li>outputs the position if found, otherwise a "not found" message.</li></ul>`,
+  start:'DECLARE BookTitle : ARRAY[1:8] OF STRING\n'+TITLES.map((t,i)=>`BookTitle[${i+1}] ← "${t}"`).join('\n')+'\n// Your code below\n',inputs:'the hobbit',h:300,
+  tests:[{in:['the hobbit'],ok:foundAt(3),d:'"the hobbit" → position 3 (different case)'},{in:['DUNE'],ok:foundAt(1),d:'"DUNE" → position 1 (first item)'},
+         {in:['Emma'],ok:foundAt(8),d:'"Emma" → position 8 (last item)'},{in:['Matilda'],ok:notFound,d:'"Matilda" → not found'}],
+  points:[['Input of the title, with a prompt',c=>/OUTPUT[^\n]*\n\s*INPUT\s+\w+/i.test(after(c))],
+    ['Loop that stops when found (WHILE/REPEAT with a flag or condition)',c=>/^\s*(WHILE|UNTIL)\b[^\n]*(Found|BookTitle|=\s*TRUE|=\s*FALSE)/im.test(after(c))],
+    ['Ignores case: UCASE/LCASE on both sides of the comparison',(c,R)=>/(UCASE|LCASE)\s*\(/i.test(after(c))&&R[0]&&R[1]],
+    ['Correct position output for titles that are there',(c,R)=>R[0]&&R[1]&&R[2]],
+    ['"Not found" message when the title is not there',(c,R)=>R[3]]],
+  model:`OUTPUT "Enter the book title"
+INPUT SearchTitle
+Found ← FALSE
+Index ← 1
+WHILE Found = FALSE AND Index <= 8 DO
+   IF UCASE(BookTitle[Index]) = UCASE(SearchTitle) THEN
+      Found ← TRUE
+   ELSE
+      Index ← Index + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT "Found at position ", Index
+ELSE
+   OUTPUT SearchTitle, " not found"
+ENDIF`,tip:'"Stopping as soon as it is found" rules out a plain FOR loop: that would lose a mark.'});
+const posOK=(want)=>r=>{const t=afterInputs(r).filter(l=>!/enter|type|input/i.test(l));return !t.some(l=>/not\s*found|none/i.test(l))&&JSON.stringify(numsIn(t))===JSON.stringify(want);};
+examQ('#exam',{id:'L2',marks:4,title:'Question 2: Every position',
+  q:`<p><code>Reading[1:12]</code> holds 12 rainfall readings. Write an algorithm that inputs a value and outputs <b>every</b> position where that value appears, one per line. If it doesn't appear at all, output <code>Not found</code>.</p>`,
+  start:'DECLARE Reading : ARRAY[1:12] OF INTEGER\n'+READ.map((v,i)=>`Reading[${i+1}] ← ${v}`).join('\n')+'\n// Your code below\n',inputs:'12',h:300,
+  tests:[{in:['12'],ok:posOK([2,4,7,11]),d:'12 → positions 2, 4, 7, 11'},{in:['7'],ok:posOK([3,9]),d:'7 → positions 3, 9'},{in:['6'],ok:notFound,d:'6 → Not found'}],
+  points:[['Loop visits all 12 elements (must NOT stop at the first match)',c=>/FOR\s+\w+\s*(←|<-)\s*1\s+TO\s+12\b/i.test(after(c))],
+    ['Outputs the index each time Reading[Index] = the value',(c,R)=>R[0]&&R[1]],
+    ['Flag or counter records whether any match was found',c=>/(\w+)\s*(←|<-)\s*(TRUE|\1\s*\+\s*1)/i.test(after(c))],
+    ['"Not found" only when there are no matches',(c,R)=>R[2]&&R[0]]],
+  model:`OUTPUT "Enter the value to find"
+INPUT Value
+Count ← 0
+FOR Index ← 1 TO 12
+   IF Reading[Index] = Value THEN
+      OUTPUT Index
+      Count ← Count + 1
+   ENDIF
+NEXT Index
+IF Count = 0 THEN
+   OUTPUT "Not found"
+ENDIF`,tip:'Contrast with Q1: to find <b>every</b> match, the search must check every element.'});
+examQ('#exam',{id:'L3',marks:3,title:'Question 3: Count the comparisons',
+  q:`<p><code>ID[1:10]</code> holds 10 student ID numbers. Write a linear search that inputs an ID and outputs how many comparisons it made, e.g. <code>Found after 5 comparisons</code> or <code>Not found after 10 comparisons</code>. It must stop when the ID is found.</p>`,
+  start:'DECLARE ID : ARRAY[1:10] OF INTEGER\n'+IDS.map((v,i)=>`ID[${i+1}] ← ${v}`).join('\n')+'\n// Your code below\n',inputs:'377',h:300,
+  tests:[{in:['105'],ok:r=>/found/i.test(lastMsg(r))&&!/not/i.test(lastMsg(r))&&hasNum(lastMsg(r),1),d:'105 → found after 1 comparison'},
+         {in:['377'],ok:r=>!/not/i.test(lastMsg(r))&&hasNum(lastMsg(r),5),d:'377 → found after 5 comparisons'},
+         {in:['999'],ok:r=>/not/i.test(lastMsg(r))&&hasNum(lastMsg(r),10),d:'999 → not found after 10 comparisons'}],
+  points:[['Counter starts at 0 and increases once per comparison',c=>/(\w+)\s*(←|<-)\s*0\s*$/m.test(after(c))&&/(\w+)\s*(←|<-)\s*\1\s*\+\s*1/.test(after(c))],
+    ['Stops when found (count is 1 and 5, not always 10)',(c,R)=>R[0]&&R[1]],
+    ['Correct "not found" output with 10 comparisons',(c,R)=>R[2]]],
+  model:`OUTPUT "Enter the student ID"
+INPUT Target
+Found ← FALSE
+Index ← 1
+Count ← 0
+WHILE Found = FALSE AND Index <= 10 DO
+   Count ← Count + 1
+   IF ID[Index] = Target THEN
+      Found ← TRUE
+   ELSE
+      Index ← Index + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT "Found after ", Count, " comparisons"
+ELSE
+   OUTPUT "Not found after ", Count, " comparisons"
+ENDIF`});
+examQ('#exam',{id:'L4',marks:6,title:'Question 4: Seat finder (2D array)',
+  q:`<p>A theatre stores bookings in <code>Seat[1:4, 1:5]</code>: 4 rows of 5 seats. Each element holds a name, or <code>""</code> if the seat is empty. Write an algorithm that:</p><ul><li>inputs a name</li><li>searches row by row, seat by seat, and <b>stops as soon as the name is found</b></li><li>outputs the row and seat, e.g. <code>Row 2, Seat 3</code>, or <code>No booking</code> if the name isn't there.</li></ul>`,
+  start:'DECLARE Seat : ARRAY[1:4, 1:5] OF STRING\n'+SEATS.map((r,i)=>r.map((n,j)=>`Seat[${i+1}, ${j+1}] ← "${n}"`).join('\n')).join('\n')+'\n// Your code below\n',inputs:'Fay',h:340,
+  tests:[{in:['Fay'],ok:r=>{const l=lastMsg(r);return /row/i.test(l)&&inOrder([l],[2,3])&&!/no /i.test(l);},d:'Fay → Row 2, Seat 3'},
+         {in:['Ama'],ok:r=>{const l=lastMsg(r);return inOrder([l],[1,1])&&!/no /i.test(l);},d:'Ama → Row 1, Seat 1'},
+         {in:['Ned'],ok:r=>{const l=lastMsg(r);return inOrder([l],[4,5])&&!/no /i.test(l);},d:'Ned → Row 4, Seat 5'},
+         {in:['Zara'],ok:r=>/no booking|not found|not booked/i.test(lastMsg(r)),d:'Zara → No booking'}],
+  points:[['Input of the name, with a prompt',c=>/OUTPUT[^\n]*\n\s*INPUT\s+\w+/i.test(after(c))],
+    ['Nested loops over rows and seats',c=>loops(c)>=2&&/Seat\[\s*\w+\s*,\s*\w+\s*\]/.test(after(c))],
+    ['Compares Seat[Row, Col] with the name',c=>/Seat\[\s*\w+\s*,\s*\w+\s*\]\s*=\s*\w+|\w+\s*=\s*Seat\[/.test(after(c))],
+    ['Stops when found (flag in both loop conditions)',c=>(after(c).match(/^\s*(WHILE|UNTIL)\b[^\n]*(Found|=\s*FALSE|=\s*TRUE)/gim)||[]).length>=2],
+    ['Correct row and seat output (tests 1–3)',(c,R)=>R[0]&&R[1]&&R[2]],
+    ['"No booking" when the name is not there',(c,R)=>R[3]]],
+  model:`OUTPUT "Enter the name"
+INPUT Name
+Found ← FALSE
+Row ← 1
+WHILE Found = FALSE AND Row <= 4 DO
+   Col ← 1
+   WHILE Found = FALSE AND Col <= 5 DO
+      IF Seat[Row, Col] = Name THEN
+         Found ← TRUE
+      ELSE
+         Col ← Col + 1
+      ENDIF
+   ENDWHILE
+   IF Found = FALSE THEN
+      Row ← Row + 1
+   ENDIF
+ENDWHILE
+IF Found = TRUE THEN
+   OUTPUT "Row ", Row, ", Seat ", Col
+ELSE
+   OUTPUT "No booking"
+ENDIF`,tip:'Both loops need the Found flag in their condition. Only increase Row if the name was not found in that row.'});
+written('#exam',{id:'L5',marks:4,minWords:25,q:{title:'Question 5: Describe the algorithm',text:'<p>(a) Describe how a linear search finds an item in an array. [3]</p><p>(b) Give <b>one</b> disadvantage of using a linear search on a very large array. [1]</p>'},
+  points:['(a) Starts at the first element / index 1 (1)','(a) Compares each element with the search item in turn / one at a time (1)','(a) Stops when the item is found, or reaches the end and reports "not found" (1)','(b) It can be slow: it may have to check every element / the item may be near the end or missing (1)'],
+  note:'Max 3 for (a) and 1 for (b).'});
+
+/* ===== 7 Exit ===== */
+quiz([
+ ['A linear search starts checking at…',['the middle element','the first element','the last element','a random element'],1],
+ ['Does a linear search need the data to be sorted?',['Yes, always','No, it works on unsorted data','Only for numbers','Only for strings'],1],
+ ['What is the most comparisons needed to search 50 items?',['1','25','49','50'],3],
+ ['Which loop condition stops a linear search correctly?',['WHILE Found = FALSE OR Index &lt;= 8','WHILE Found = FALSE AND Index &lt;= 8','WHILE Found = TRUE AND Index &lt;= 8','WHILE Index &gt; 8'],1],
+ ['To output <b>every</b> position of a value, you should…',['stop at the first match','check every element','sort the array first','start from the end'],1]],'#quiz','#quizSubmit','#quizFb','s7');
+reflect(['The search steps','WHILE + Found flag','"Not found" output','Counting comparisons','Every-match searches','2D searches'],()=>{
+  const parts=[['L1',5],['L2',4],['L3',3],['L4',6],['wL5',4]];
+  return `7.4 Linear Search (0478) – lesson summary\nExam questions: ${parts.map(([k,m])=>k.replace('w','')+' '+(chScore[k]??'-')+'/'+m).join(', ')} (total ${parts.reduce((s,[k])=>s+(chScore[k]||0),0)}/22)`;});
+</script>
+</body>
+</html>

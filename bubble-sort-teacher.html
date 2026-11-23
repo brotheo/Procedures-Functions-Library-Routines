@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.4 Bubble Sort – Teacher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--muted:#5d6475;--line:#e3e6ee;--brand:#0f766e;--brand-soft:#e6f5f3;
+  --ok:#15803d;--ok-soft:#e8f7ee;--bad:#c2410c;--bad-soft:#fff1e8;--warn:#a16207;--warn-soft:#fff8db;--code-bg:#0f172a;--code-ink:#e2e8f0;--chip:#f1f3f8;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}}
+:root[data-theme="dark"]{
+  --bg:#0d1017;--card:#161a24;--ink:#e7e9ef;--muted:#9aa2b5;--line:#2a3040;--brand:#2dd4bf;--brand-soft:#11302c;
+  --ok:#4ade80;--ok-soft:#12291b;--bad:#fb923c;--bad-soft:#2d1a0e;--warn:#facc15;--warn-soft:#2b2610;--code-bg:#0a0d14;--chip:#1f2430;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;padding:26px 16px 20px;position:relative}
+.hero h1{margin:6px 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-.02em}
+.hero p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-right:6px}
+.lock{background:#fde68a;color:#713f12}
+.hbtns{position:absolute;top:14px;right:16px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.timerbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.timerbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
+.clock{font:700 26px "JetBrains Mono",monospace;min-width:92px}
+.phase-now{font-weight:700}
+.phase-left{color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:8px 13px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.track{display:flex;width:100%;height:10px;border-radius:99px;overflow:hidden;background:var(--chip)}
+.track div{height:100%;border-right:2px solid var(--card);cursor:pointer;opacity:.35}
+.track div.past{opacity:.7}.track div.now{opacity:1}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}
+section.card.now{border:2px solid var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+h3{margin:18px 0 6px;font-size:16px}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{margin:0}
+.num{background:var(--brand);color:#fff;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+.time{margin-left:auto;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid2 table{display:block;overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:12px 14px;background:var(--chip)}
+.box h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.box ul{margin:0;padding-left:18px}
+.say{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:10px 0}
+.say::before{content:"💬 Say: ";font-weight:700;color:var(--brand)}
+.watch{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0}
+.watch::before{content:"👀 Watch for: ";font-weight:700;color:var(--warn)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:780px){.diff{grid-template-columns:1fr}}
+.diff div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.diff b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre.code{font:13.5px/1.6 "JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;margin:6px 0;overflow:auto;white-space:pre}
+code{font-family:"JetBrains Mono",monospace;background:var(--chip);border-radius:5px;padding:1px 5px;font-size:.92em}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.alert{background:var(--bad-soft);border:1px solid var(--bad);color:var(--ink);border-radius:10px;padding:12px 14px;margin:12px 0}
+.alert b{color:var(--bad)}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.ans{color:var(--ok);font-weight:700}
+@media print{
+  .timerbar,.hbtns{display:none}
+  body{background:#fff;color:#000}
+  section.card{break-inside:avoid;border:1px solid #ccc}
+  details{border:0;padding:0}
+}
+.card>table{display:block;overflow-x:auto}.card{min-width:0}.xq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.xq h3{margin:0 0 6px}.badge{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:6px}.xq details summary{cursor:pointer;font-weight:700}.xq pre{max-width:100%}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hbtns"><button id="printBtn">🖨 Print</button><button id="themeBtn">◐ Theme</button></div>
+  <div class="wrap" style="padding-bottom:0">
+    <span class="tag lock">🔒 Teacher only</span><span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 min</span><span class="tag">7.4 Bubble sort</span>
+    <h1>Teacher Guide: Bubble Sort</h1>
+    <p>Swap game, bar visualiser, a pass-by-pass trace, sorting words, a bug hunt and four auto-marked exam questions plus a written one (22 marks).</p>
+  </div>
+</header>
+
+<div class="timerbar"><div class="wrap">
+  <span class="clock" id="clock">60:00</span>
+  <div style="flex:1;min-width:200px">
+    <div><span class="phase-now" id="phaseNow">Ready</span> <span class="phase-left" id="phaseLeft"></span></div>
+    <div class="track" id="track" style="margin-top:6px"></div>
+  </div>
+  <button class="btn" id="startBtn">▶ Start</button>
+  <button class="btn ghost" id="resetBtn">↺ Reset</button>
+</div></div>
+
+<main class="wrap">
+<section class="card" id="overview">
+  <h2>Lesson overview</h2>
+  <div class="grid3">
+    <div class="box"><h4>Learning objectives</h4><ul><li>Describe how a bubble sort works</li><li>Show the state of an array after each pass</li><li>Write a bubble sort with a Swapped flag, ascending or descending</li><li>Sort strings and parallel arrays; explain efficiency</li></ul></div>
+    <div class="box"><h4>Success criteria</h4><ul><li>I compare <code>A[i]</code> with <code>A[i + 1]</code>, with i up to Size − 1</li><li>I swap with Temp in the right order</li><li>I reset Swapped at the start of every pass</li><li>I can explain why the flag saves time</li></ul></div>
+    <div class="box"><h4>Prior knowledge</h4><ul><li>1D arrays, FOR and REPEAT</li><li>Boolean flags</li><li>String comparison</li></ul><h4 style="margin-top:10px">Keywords</h4>bubble sort, pass, adjacent, swap, temporary variable, flag, ascending, descending</div>
+  </div>
+  <h3>Lesson flow at a glance</h3>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Phase</th><th>Activity type</th><th>Grouping</th></tr></thead><tbody id="flowTable"></tbody></table></div>
+  <p class="phase-left">The runner checks array bounds, so <code>A[Index + 1]</code> on the last element stops with "Index 7 is outside the bounds". A Swapped flag that is never reset is caught as "loop ran more than 200,000 times". Exam code is marked against hidden examiner tests, and each mark point is awarded on its own.</p>
+</section>
+
+<section class="card phase" id="p1">
+  <div class="sec-head"><div class="num">1</div><h2>Starter: Neighbours only</h2><span class="time">0–5 min</span></div>
+  <p>Cards <code>7 3 9 1 5 8</code>; students may only swap neighbours. The minimum is <span class="ans">7 swaps</span> (the number of out-of-order pairs), and bubble sort makes exactly 7 swaps on this data.</p>
+  <div class="say">Who sorted it in 7? Did anyone make an unnecessary swap? A bubble sort never does: it only swaps a pair that is in the wrong order.</div>
+</section>
+
+<section class="card phase" id="p2">
+  <div class="sec-head"><div class="num">2</div><h2>How a bubble sort works</h2><span class="time">5–15 min</span></div>
+  <p>Bar animation of <code>8 3 6 1 9 4</code> (amber = comparing, red = swapping, green = final place), then four runnable tabs on <code>29 11 47 5 38 20 14</code>:</p>
+  <ul><li><b>Nested FOR</b>: always <span class="ans">6 passes</span></li><li><b>Swapped flag</b>: <span class="ans">5 passes</span> (pass 5 makes no swaps)</li>
+    <li><b>Flag + shorter passes</b>: <span class="ans">5 passes</span>, but each pass compares one fewer pair</li><li><b>Why Temp?</b> Without it: A = 9, B = 9. With it: A = 9, B = 5.</li></ul>
+  <div class="say">After pass 1 the biggest value is at the end, in its final place. That's why each later pass can stop one element earlier.</div>
+</section>
+
+<section class="card phase" id="p3">
+  <div class="sec-head"><div class="num">3</div><h2>Activity A: Pass by pass</h2><span class="time">15–23 min</span></div>
+  <table><thead><tr><th>After</th><th>[1]</th><th>[2]</th><th>[3]</th><th>[4]</th><th>[5]</th><th>[6]</th><th>Swaps</th></tr></thead><tbody>
+    <tr><th>Start</th><td>8</td><td>3</td><td>6</td><td>1</td><td>9</td><td>4</td><td>–</td></tr>
+    <tr><th>Pass 1</th><td>3</td><td>6</td><td>1</td><td>8</td><td>4</td><td>9</td><td class="ans">4</td></tr>
+    <tr><th>Pass 2</th><td>3</td><td>1</td><td>6</td><td>4</td><td>8</td><td>9</td><td class="ans">2</td></tr>
+    <tr><th>Pass 3</th><td>1</td><td>3</td><td>4</td><td>6</td><td>8</td><td>9</td><td class="ans">2</td></tr>
+    <tr><th>Pass 4</th><td>1</td><td>3</td><td>4</td><td>6</td><td>8</td><td>9</td><td class="ans">0</td></tr></tbody></table>
+  <p>Total passes <span class="ans">4</span>. Pass 3 already sorts the list, but the algorithm only knows that after pass 4 makes no swaps.</p>
+  <div class="watch">In pass 1, students often stop the 8 at the 9 and forget that the 9 then swaps with the 4.</div>
+</section>
+
+<section class="card phase" id="p4">
+  <div class="sec-head"><div class="num">4</div><h2>Activity B: Sorting words</h2><span class="time">23–28 min</span></div>
+  <p><code>Mia, Ali, Zoe, Ben, Kai</code> after pass 1 → <span class="ans">Ali, Mia, Ben, Kai, Zoe</span>; <span class="ans">Zoe</span> is in its final place. The runnable program shows passes 1–3 (sorted after pass 2, confirmed by pass 3).</p>
+  <div class="watch">Capitals sort before lowercase (<code>"Zebra" &lt; "apple"</code>). Mention UCASE for case-insensitive sorting.</div>
+</section>
+
+<section class="card phase" id="p5">
+  <div class="sec-head"><div class="num">5</div><h2>Activity C: Bug hunt</h2><span class="time">28–33 min</span></div>
+  <table><thead><tr><th>Line</th><th>Bug</th><th>Fix</th></tr></thead><tbody>
+    <tr><td>13</td><td><code>FOR Index ← 1 TO 6</code></td><td><code>TO 5</code>; the runner shows "Index 7 is outside the bounds of Marks [1:6]"</td></tr>
+    <tr><td>14</td><td><code>&lt;</code> sorts descending</td><td><code>&gt;</code> for ascending</td></tr>
+    <tr><td>16–17</td><td>Swap lines in the wrong order (a value is lost)</td><td><code>Marks[Index] ← Marks[Index + 1]</code> then <code>Marks[Index + 1] ← Temp</code></td></tr></tbody></table>
+  <p>Fixed output: <span class="ans">12 21 33 45 78 90</span>. Clicking either line 16 or line 17 counts.</p>
+</section>
+
+<section class="card phase" id="p6">
+  <div class="sec-head"><div class="num">6</div><h2>Exam questions [22]</h2><span class="time">33–55 min</span></div>
+  <p>Exam conditions. A live "Your marks" table on the student page totals the five questions. Q3 and Q4 can be finished for homework if time is short.</p>
+  <div class="xq"><h3>Question 1: Highest first <span class="badge">4 marks</span></h3><div class="qtext"><p><code>Score[1:7]</code> holds 7 game scores. Write a bubble sort that puts them into <b>descending</b> order (highest first), then outputs them one per line.</p></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>Outputs 95, 89, 74, 61, 56, 33, 12</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>Compares neighbours for descending order: Score[Index] &lt; Score[Index + 1]</li><li>Swaps using a temporary variable</li><li>Repeats passes until sorted (Swapped flag, or nested loops)</li><li>Correct sorted output</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">REPEAT
+   Swapped ← FALSE
+   FOR Index ← 1 TO 6
+      IF Score[Index] &lt; Score[Index + 1] THEN
+         Temp ← Score[Index]
+         Score[Index] ← Score[Index + 1]
+         Score[Index + 1] ← Temp
+         Swapped ← TRUE
+      ENDIF
+   NEXT Index
+UNTIL Swapped = FALSE
+FOR Index ← 1 TO 7
+   OUTPUT Score[Index]
+NEXT Index</pre></details></div></div></div>
+<div class="xq"><h3>Question 2: Alphabetical names <span class="badge">5 marks</span></h3><div class="qtext"><p><code>Name[1:6]</code> holds 6 names. Write a bubble sort that uses a <b>Swapped flag</b> to put the names into alphabetical order, stopping as soon as a pass makes no swaps. Output the sorted names one per line.</p></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>Outputs Amina, Bruno, Chen, Lena, Tariq, Yasmin</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>Compares neighbouring names: Name[Index] &gt; Name[Index + 1]</li><li>Swaps the strings using a temporary variable</li><li>Swapped set to FALSE at the start of every pass</li><li>Swapped set to TRUE on a swap, and the loop stops when it stays FALSE</li><li>Correct alphabetical output</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">REPEAT
+   Swapped ← FALSE
+   FOR Index ← 1 TO 5
+      IF Name[Index] &gt; Name[Index + 1] THEN
+         Temp ← Name[Index]
+         Name[Index] ← Name[Index + 1]
+         Name[Index + 1] ← Temp
+         Swapped ← TRUE
+      ENDIF
+   NEXT Index
+UNTIL Swapped = FALSE
+FOR Index ← 1 TO 6
+   OUTPUT Name[Index]
+NEXT Index</pre></details></div></div></div>
+<div class="xq"><h3>Question 3: Products by price <span class="badge">6 marks</span></h3><div class="qtext"><p>A shop stores product names in <code>Product[1:5]</code> and prices in <code>Price[1:5]</code>; <code>Price[1]</code> is the price of <code>Product[1]</code>, and so on. Write an algorithm that:</p><ul><li>uses a bubble sort to put the prices into <b>ascending</b> order</li><li>keeps every product name with its price</li><li>outputs each product and price, e.g. <code>Ruler: 0.8</code>.</li></ul></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>Ruler 0.8, Pen 1.5, Glue 2.25, Book 12.5, Bag 24</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>Compares neighbouring prices for ascending order</li><li>Prices swapped using a temporary variable</li><li>Product names swapped at the same time</li><li>Passes repeated until sorted</li><li>Correct order output</li><li>Each line shows the product and its price</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">REPEAT
+   Swapped ← FALSE
+   FOR Index ← 1 TO 4
+      IF Price[Index] &gt; Price[Index + 1] THEN
+         TempPrice ← Price[Index]
+         Price[Index] ← Price[Index + 1]
+         Price[Index + 1] ← TempPrice
+         TempName ← Product[Index]
+         Product[Index] ← Product[Index + 1]
+         Product[Index + 1] ← TempName
+         Swapped ← TRUE
+      ENDIF
+   NEXT Index
+UNTIL Swapped = FALSE
+FOR Index ← 1 TO 5
+   OUTPUT Product[Index], ": ", Price[Index]
+NEXT Index</pre></details><p class="phase-left">With parallel arrays, every swap must happen in <b>both</b> arrays, or the names end up next to the wrong prices.</p></div></div></div>
+<div class="xq"><h3>Question 4: How efficient is it? <span class="badge">4 marks</span></h3><div class="qtext"><p><code>Data[1:8]</code> is <b>nearly sorted</b>: 2, 4, 6, 8, 10, 12, 16, 14. Write a bubble sort with a Swapped flag where <b>every pass compares all 7 pairs</b>. Count the passes and the comparisons, and after sorting output <code>Passes: …</code> then <code>Comparisons: …</code>.</p></div>
+<div class="grid2"><div><p><b>Examiner tests</b></p><ul><li>Passes: 2 and Comparisons: 14</li></ul>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>A pass counter increases once per pass</li><li>A comparison counter increases inside the inner loop</li><li>Swapped flag stops the sort after the first pass with no swaps (2 passes)</li><li>Correct comparison count (14)</li></ol></div>
+<div><details><summary>Model answer</summary><pre class="code">Passes ← 0
+Comparisons ← 0
+REPEAT
+   Swapped ← FALSE
+   Passes ← Passes + 1
+   FOR Index ← 1 TO 7
+      Comparisons ← Comparisons + 1
+      IF Data[Index] &gt; Data[Index + 1] THEN
+         Temp ← Data[Index]
+         Data[Index] ← Data[Index + 1]
+         Data[Index + 1] ← Temp
+         Swapped ← TRUE
+      ENDIF
+   NEXT Index
+UNTIL Swapped = FALSE
+OUTPUT "Passes: ", Passes
+OUTPUT "Comparisons: ", Comparisons</pre></details><p class="phase-left">Pass 1 swaps 16 and 14; pass 2 makes no swaps, so it stops. Without the flag the nested-FOR version always does 7 passes = 49 comparisons.</p></div></div></div>
+<div class="xq"><h3>Question 5: Describe the algorithm <span class="badge">3 marks</span></h3><div class="qtext"><p>(a) Describe how a bubble sort puts the values in an array into ascending order. [2]</p><p>(b) Explain how using a flag (Swapped) can make a bubble sort more efficient. [1]</p></div>
+<div class="grid2"><div>
+<p><b>Mark scheme</b> (1 mark per point)</p><ol><li>(a) Compares each pair of neighbouring (adjacent) values in turn, and swaps them if the first is larger (1)</li><li>(a) Repeats passes through the array until a pass makes no swaps / until it is sorted (1)</li><li>(b) The flag records whether any swap happened; if a pass makes no swaps the sort stops early, so no unnecessary passes are made (1)</li></ol><p class="phase-left">Max 2 for (a) and 1 for (b).</p></div>
+<div></div></div></div>
+  <div class="diff"><div><b>Support</b>Q1, Q2 and Q5; allow the section 2 tabs to stay open.</div><div><b>Stretch</b>Q3 with shorter passes (<code>Last</code>), then Q4: how many comparisons with shorter passes? (7 + 6 = 13.)</div></div>
+</section>
+
+<section class="card phase" id="p7">
+  <div class="sec-head"><div class="num">7</div><h2>Exit ticket and reflect</h2><span class="time">55–60 min</span></div>
+  <table><tbody><tr><td>1 A bubble sort compares…</td><td class="ans">each pair of neighbouring values</td></tr><tr><td>2 After pass 1 (ascending)</td><td class="ans">the largest is at the end</td></tr>
+    <tr><td>3 Why Temp?</td><td class="ans">otherwise one value is overwritten</td></tr><tr><td>4 With a flag it stops when…</td><td class="ans">a pass makes no swaps</td></tr><tr><td>5 For descending, change…</td><td class="ans">&gt; to &lt;</td></tr></tbody></table>
+</section>
+
+<section class="card" id="extra">
+  <h2>Common misconceptions</h2>
+  <table><tbody><tr><td>Inner loop to Size</td><td>Compares the last element with one past the end: loop to Size − 1.</td></tr>
+    <tr><td>Swap without Temp, or in the wrong order</td><td>Run the "Why Temp?" tab.</td></tr>
+    <tr><td>Swapped reset outside the REPEAT</td><td>It must be reset at the start of every pass, or the loop never ends.</td></tr>
+    <tr><td>"It's sorted, so it stops"</td><td>It stops only after a pass with no swaps, which is always one extra pass.</td></tr>
+    <tr><td>Parallel arrays: only one swapped</td><td>Every swap must happen in both arrays.</td></tr></tbody></table>
+  <h2 style="margin-top:20px">Homework (15 min)</h2>
+  <p>Show the state of <code>15, 4, 22, 9, 3</code> after each pass of an ascending bubble sort, and the swaps in each pass. Answer: pass 1 → 4 15 9 3 22 (3 swaps) · pass 2 → 4 9 3 15 22 (2) · pass 3 → 4 3 9 15 22 (1) · pass 4 → 3 4 9 15 22 (1) · pass 5 → no swaps.</p>
+</section>
+</main>
+
+<script>
+const phases=[{id:'p1',name:'Starter: Neighbours only',m:5,type:'Card swap game',grp:'Individual',c:'#0ea5e9'},
+{id:'p2',name:'How it works',m:10,type:'Visualiser + run',grp:'Whole class',c:'#6366f1'},
+{id:'p3',name:'A: Pass by pass',m:8,type:'Pass trace',grp:'Pairs',c:'#8b5cf6'},
+{id:'p4',name:'B: Sorting words',m:5,type:'Trace + run',grp:'Pairs',c:'#a855f7'},
+{id:'p5',name:'C: Bug hunt',m:5,type:'Debugging',grp:'Pairs',c:'#ec4899'},
+{id:'p6',name:'Exam questions',m:22,type:'Exam practice (auto-marked)',grp:'Individual, exam conditions',c:'#f97316'},
+{id:'p7',name:'Exit + reflect',m:5,type:'Assessment',grp:'Individual',c:'#22c55e'}];
+const TOTAL=60*60;
+let starts=[],acc=0;phases.forEach(p=>{starts.push(acc);acc+=p.m*60;});
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+document.getElementById('flowTable').innerHTML=phases.map((p,i)=>`<tr><td>${starts[i]/60}–${(starts[i]+p.m*60)/60} min</td><td><a href="#${p.id}">${p.name}</a></td><td>${p.type}</td><td>${p.grp}</td></tr>`).join('');
+const track=document.getElementById('track');
+track.innerHTML=phases.map((p,i)=>`<div title="${p.name} (${p.m} min)" style="width:${p.m/60*100}%;background:${p.c}" data-i="${i}"></div>`).join('');
+let elapsed=0,running=false,timer=null,last=null,lastPhase=-1;
+try{const s=JSON.parse(localStorage.getItem('bs0478_teacher_timer')||'null');if(s)elapsed=s.e;}catch(e){}
+function save(){try{localStorage.setItem('bs0478_teacher_timer',JSON.stringify({e:elapsed}));}catch(e){}}
+function current(){for(let i=phases.length-1;i>=0;i--) if(elapsed>=starts[i]) return i; return 0;}
+function render(){
+  document.getElementById('clock').textContent=fmt(TOTAL-elapsed);
+  const i=current(),p=phases[i];
+  if(elapsed>=TOTAL){document.getElementById('phaseNow').textContent='Lesson complete';document.getElementById('phaseLeft').textContent='';}
+  else{document.getElementById('phaseNow').textContent=(i+1)+'. '+p.name;
+    document.getElementById('phaseLeft').textContent='· '+fmt(starts[i]+p.m*60-elapsed)+' left in this phase';}
+  [...track.children].forEach((d,k)=>d.className=k<i?'past':k===i&&elapsed>0?'now':'');
+  document.querySelectorAll('section.phase').forEach(s=>s.classList.toggle('now',elapsed>0&&s.id===p.id&&elapsed<TOTAL));
+}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.25);}catch(e){}}
+function tick(){const now=Date.now();elapsed+=(now-last)/1000;last=now;
+  if(elapsed>=TOTAL){elapsed=TOTAL;stop();}
+  const i=current(); if(i!==lastPhase&&running){lastPhase=i;beep();}
+  render();save();}
+function start(){running=true;last=Date.now();lastPhase=current();timer=setInterval(tick,250);document.getElementById('startBtn').textContent='⏸ Pause';}
+function stop(){running=false;clearInterval(timer);document.getElementById('startBtn').textContent='▶ Start';}
+document.getElementById('startBtn').onclick=()=>running?stop():start();
+document.getElementById('resetBtn').onclick=()=>{stop();elapsed=0;save();render();};
+track.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;elapsed=starts[+i];lastPhase=+i;save();render();
+  document.getElementById(phases[+i].id).scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('printBtn').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);print();};
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+render();
+</script>
+</body>
+</html>
