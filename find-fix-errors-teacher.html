@@ -77,7 +77,42 @@ details summary{cursor:pointer;font-weight:600}
   section.card{break-inside:avoid;border:1px solid #ccc}
   details{border:0;padding:0}
 }
-.card>table{display:block;overflow-x:auto}.card{min-width:0}.xq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.xq h3{margin:0 0 6px}.badge{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:6px}.xq details summary{cursor:pointer;font-weight:700}.xq pre{max-width:100%}
+.card>table{display:block;overflow-x:auto}.card{min-width:0}.xq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.xq h3{margin:0 0 6px}.badge{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:6px}.xq pre{max-width:100%}.xq table{display:block;overflow-x:auto}
+.credit{text-align:center;padding:22px 16px 90px;color:var(--muted);font:500 13px "JetBrains Mono",ui-monospace,monospace;border-top:1px dashed var(--line);margin-top:10px}
+.credit b{color:var(--ink);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hl,#fde047) 60%,transparent) 60%)}
+.hero .by{display:inline-block;margin-top:10px;font:600 13px "JetBrains Mono",ui-monospace,monospace;opacity:.85}
+/* ===== Bug Lab theme ===== */
+:root{--bg:#f4f1e8;--card:#fffdf8;--ink:#1f1b16;--muted:#6b6457;--line:#e2d9c6;--brand:#0f766e;--brand-soft:#e0f1ee;--ok:#15803d;--ok-soft:#e6f5e9;--bad:#dc2626;--bad-soft:#fdecec;--warn:#b45309;--warn-soft:#fdf0d9;--code-bg:#15171c;--code-ink:#ebe7dc;--chip:#eee7d8;--hl:#fde047;--shadow:#1f1b1622;--grid:#1f1b160d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a21;--ink:#ece8dd;--muted:#a39d8f;--line:#2c303a;--brand:#2dd4bf;--brand-soft:#12312d;--ok:#4ade80;--ok-soft:#11281a;--bad:#f87171;--bad-soft:#2d1515;--warn:#fbbf24;--warn-soft:#2c230e;--code-bg:#0a0c10;--code-ink:#e8e4d8;--chip:#1f232c;--hl:#facc15;--shadow:#00000066;--grid:#ffffff08}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#171a21;--ink:#ece8dd;--muted:#a39d8f;--line:#2c303a;--brand:#2dd4bf;--brand-soft:#12312d;--ok:#4ade80;--ok-soft:#11281a;--bad:#f87171;--bad-soft:#2d1515;--warn:#fbbf24;--warn-soft:#2c230e;--code-bg:#0a0c10;--code-ink:#e8e4d8;--chip:#1f232c;--hl:#facc15;--shadow:#00000066;--grid:#ffffff08}
+body{background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 28px}
+header.hero{background:#111318 !important;color:#e9e6dc;border-bottom:4px solid var(--hl);overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#2dd4bf14 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,#2dd4bf10 1px,transparent 1px) 0 0/22px 100%;pointer-events:none}
+header.hero::after{content:"🐞";position:absolute;right:22px;bottom:-14px;font-size:96px;opacity:.13;transform:rotate(-18deg);pointer-events:none}
+.hero h1{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.03em}
+.hero h1::after{content:"_";color:var(--hl);animation:blink 1s steps(1) infinite;margin-left:4px}
+@keyframes blink{50%{opacity:0}}
+.hero .tag{background:transparent;border:1px solid #2dd4bf66;color:#5eead4;font-family:"JetBrains Mono",monospace;border-radius:4px}
+.hero .tag::before{content:"// ";opacity:.6}
+.theme-toggle,.hbtns button{background:#ffffff14 !important;border:1px solid #ffffff2a !important;border-radius:6px !important}
+nav.steps{background:var(--bg);border-bottom:2px solid var(--ink)}
+nav.steps a{border-radius:6px 6px 0 0;font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--chip);border:1px solid var(--line);border-bottom:0}
+nav.steps a.done{background:var(--ok-soft);color:var(--ok)}
+section.card{border-radius:6px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--shadow)}
+:root[data-theme="dark"] section.card{border-color:var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section.card{border-color:var(--line)}}
+.sec-head h2::before{content:"// ";color:var(--brand);font-family:"JetBrains Mono",monospace;font-weight:500}
+.num{background:var(--hl);color:#1f1b16;border-radius:4px;font-family:"JetBrains Mono",monospace;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--shadow)}
+.time{border-radius:4px;font-family:"JetBrains Mono",monospace;font-weight:600}
+.lead b,.q.intro b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hl) 55%,transparent) 62%)}
+.btn{border-radius:6px;box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.ghost{border:1px solid var(--line)}
+.chal{border-radius:6px;border:1px solid var(--line);border-top:5px solid var(--brand);background:var(--card)}
+.task{border-radius:4px}
+.fb{border-radius:4px}
+.badge{border-radius:4px;font-family:"JetBrains Mono",monospace}
+.marktable table{font-family:"JetBrains Mono",monospace;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -86,8 +121,9 @@ details summary{cursor:pointer;font-weight:600}
   <div class="wrap" style="padding-bottom:0">
     <span class="tag lock">🔒 Teacher only</span><span class="tag">IGCSE 0478 · Paper 2</span><span class="tag">60 min</span><span class="tag">Algorithm design · Errors</span>
     <h1>Teacher Guide: Find and Fix the Errors</h1>
-    <p>12-card error-type starter, a six-point checklist, a bug hunt, "would it get the mark?" and five past-paper find-and-fix questions with auto-marking and test runs (35 marks), plus a 23-mark question bank.</p>
+    <p>Bug-triage starter game, a six-point checklist, a bug hunt, "would it get the mark?", seven past-paper questions with auto-marking and test runs (59 marks), a 27-mark question bank, 23 marks of past-paper practice, and a 📊 strength tracker for every student.</p>
   </div>
+  <div class="by">Developed by Teacher Theo</div>
 </header>
 
 <div class="timerbar"><div class="wrap">
@@ -110,29 +146,33 @@ details summary{cursor:pointer;font-weight:600}
   </div>
   <h3>Lesson flow at a glance</h3>
   <div class="scroll"><table><thead><tr><th>Time</th><th>Phase</th><th>Activity type</th><th>Grouping</th></tr></thead><tbody id="flowTable"></tbody></table></div>
+  <p class="phase-left">Sections 6 (question bank) and 7 (past paper practice) are not timed. Use them for extension or homework.</p>
   <h3>Before the lesson</h3>
-  <ul><li>The five exam questions are the past-paper questions you supplied. Students type the line number and the correction, and the page marks each row: ✓ 1 mark, "right line but correction not accepted", or "no error on that line". For lines that are a common false alarm, it explains why the line is correct.</li>
-  <li><b>▶ Run with my accepted fixes</b> applies only the corrections that scored, then runs the code on hidden test data (500 heights, 250 runners, 1000 accounts). Students see the remaining errors as real symptoms.</li>
+  <ul><li>The seven exam questions (section 5) are past-paper questions. Students type the line number and the correction, and the page marks each row: ✓ 1 mark, "right line but correction not accepted", or "no error on that line". For lines that are a common false alarm, it explains why the line is correct.</li>
+  <li><b>▶ Run with my accepted fixes</b> applies only the corrections that scored, then runs the code on hidden test data (500 heights, 250 runners, 1000 accounts, 1000 numbers, 200 names). Students see the remaining errors as real symptoms.</li>
   <li>The marking accepts the standard forms of each correction. If a student's wording is a valid alternative that the page rejects, use your judgement and award the mark.</li>
+  <li><b>📊 Strength tracker.</b> Every error a student finds or misses is tagged with a skill, as is every question they mark and every starter bug. There are 11 skills: data types, starting values, INPUT/OUTPUT, calculations, loops &amp; conditions, variables &amp; indexes, statement order, writing corrections, writing code, reading &amp; explaining, and testing &amp; validation. Students open it with the <b>📊 My strengths</b> button at any time. It labels each skill <i>Strong</i> (80%+), <i>Developing</i> or <i>Focus</i>, gives a tip for each focus skill, and links to the questions where they lost marks. The profile also appears in the Exit section, and the copied lesson summary includes it, so you can see each student's strengths.</li>
   <li>Every find-and-fix question has a <b>💡 Hint</b> button that lists the types of error (e.g. "1 data type, 1 starting value…"). It's useful for support without giving the lines away.</li>
   <li>The runner now enforces types: a decimal assigned to an INTEGER, or a STRING passed to DIV or MOD, is reported as a type error.</li></ul>
 </section>
 
 <section class="card phase" id="p1">
-  <div class="sec-head"><div class="num">1</div><h2>Starter: What kind of error?</h2><span class="time">0–4 min</span></div>
-  <table><thead><tr><th>Card</th><th>Type</th><th>Correction</th></tr></thead><tbody>
-  <tr><td>Names … OF INTEGER</td><td class="ans">Data type</td><td>OF STRING</td></tr>
-  <tr><td>Total ← 1</td><td class="ans">Start value</td><td>Total ← 0</td></tr>
-  <tr><td>INPUT Marks[Index]</td><td class="ans">Variable / index</td><td>Marks[Count]</td></tr>
-  <tr><td>Average ← Count / Total</td><td class="ans">Calculation</td><td>Total / Count</td></tr>
-  <tr><td>OUTPUT Password</td><td class="ans">INPUT / OUTPUT</td><td>INPUT Password</td></tr>
-  <tr><td>WHILE Number = -1</td><td class="ans">Loop / condition</td><td>Number &lt;&gt; -1</td></tr>
-  <tr><td>Highest ← 9999</td><td class="ans">Start value</td><td>Highest ← -1</td></tr>
-  <tr><td>Secs ← DIV(Time, 60)</td><td class="ans">Calculation</td><td>MOD(Time, 60)</td></tr>
-  <tr><td>IF Mark &gt; 50 (50 or more)</td><td class="ans">Loop / condition</td><td>IF Mark &gt;= 50</td></tr>
-  <tr><td>FOR Count ← 1 TO 99 (100 values)</td><td class="ans">Loop / condition</td><td>TO 100</td></tr>
-  <tr><td>DECLARE Average : INTEGER</td><td class="ans">Data type</td><td>REAL</td></tr>
-  <tr><td>OUTPUT Names[Counter] after the loop</td><td class="ans">Variable / index</td><td>Names[Index]</td></tr></tbody></table>
+  <div class="sec-head"><div class="num">1</div><h2>Starter: Bug triage</h2><span class="time">0–4 min</span></div>
+  <p>A timed game. Students get <b>10 bugs</b>, chosen at random from 12, one at a time. For each one they <b>tap the buggy line</b> (1 point), then <b>name the error type</b> (1 point). Three fully correct in a row starts a 🔥 streak, and each bug in a streak earns +1 bonus. The end screen shows bugs squashed, points, best streak and time. Replaying gives a new set of bugs, and the best score is saved.</p>
+  <table><thead><tr><th>Bug</th><th>Line</th><th>Type</th><th>Fix</th></tr></thead><tbody>
+  <tr><td>Names of 30 students</td><td>1</td><td class="ans">Data type</td><td>OF STRING</td></tr>
+  <tr><td>Add up 10 prices</td><td>1</td><td class="ans">Start value</td><td>Total ← 0</td></tr>
+  <tr><td>Input 30 marks</td><td>3</td><td class="ans">Variable / index</td><td>INPUT Marks[Count]</td></tr>
+  <tr><td>Average of 10 numbers</td><td>3</td><td class="ans">Calculation</td><td>Total / Count</td></tr>
+  <tr><td>Type in a password</td><td>2</td><td class="ans">INPUT / OUTPUT</td><td>INPUT Password</td></tr>
+  <tr><td>Add numbers until −1</td><td>3</td><td class="ans">Loop / condition</td><td>WHILE Number &lt;&gt; -1</td></tr>
+  <tr><td>Highest of 20 scores</td><td>1</td><td class="ans">Start value</td><td>Highest ← -1</td></tr>
+  <tr><td>Minutes and seconds</td><td>2</td><td class="ans">Calculation</td><td>Secs ← MOD(Time, 60)</td></tr>
+  <tr><td>Marks of 50 or more</td><td>3</td><td class="ans">Loop / condition</td><td>IF Mark[Count] &gt;= 50</td></tr>
+  <tr><td>Shortest person's name</td><td>8</td><td class="ans">Variable / index</td><td>OUTPUT Names[Index]</td></tr>
+  <tr><td>Average to 2 d.p.</td><td>2</td><td class="ans">Data type</td><td>DECLARE Average : REAL</td></tr>
+  <tr><td>Input 100 values</td><td>1</td><td class="ans">Loop / condition</td><td>FOR Count ← 1 TO 100</td></tr></tbody></table>
+  <div class="say">Ask who got the best streak. Which type of bug caught out the most people? That's the one to watch for in the exam questions.</div>
 </section>
 
 <section class="card phase" id="p2">
@@ -163,10 +203,10 @@ details summary{cursor:pointer;font-weight:600}
 </section>
 
 <section class="card phase" id="p5">
-  <div class="sec-head"><div class="num">5</div><h2>Exam questions [35]</h2><span class="time">21–55 min</span></div>
-  <p>Exam conditions. Students who finish early can "Run with my accepted fixes" on every question. If time is short, set Q5 for homework.</p>
+  <div class="sec-head"><div class="num">5</div><h2>Exam questions [59]</h2><span class="time">21–55 min</span></div>
+  <p>Exam conditions. Students who finish early can "Run with my accepted fixes" on every question. If time is short, set Q5–Q7 for homework. The old Average question is now P7 in the question bank.</p>
 
-  <div class="xq"><h3>Q1 Heights <span class="badge">5 + 2 + 4</span></h3>
+  <div class="xq"><h3>Q1 Heights: (a) 5 errors, (b) round the average, (c) tallest person <span class="badge">5 + 2 + 4</span></h3>
   <table><thead><tr><th>Line</th><th>Correction</th></tr></thead><tbody>
   <tr><td>01</td><td><code>DECLARE Names : ARRAY[1:500] OF STRING</code></td></tr><tr><td>09</td><td><code>Total ← 0</code></td></tr>
   <tr><td>11</td><td><code>INPUT Names[Counter]</code></td></tr><tr><td>13</td><td><code>Total ← Total + Heights[Counter]</code></td></tr>
@@ -175,7 +215,7 @@ details summary{cursor:pointer;font-weight:600}
   <p><b>(c)</b> [4] Declare <code>Tallest : REAL</code> · <code>Tallest ← 0</code> before the loop · in the loop <code>IF Heights[Counter] &gt; Tallest THEN Tallest ← Heights[Counter]</code> · after the loop <code>OUTPUT "The tallest height is ", Tallest</code>.</p>
   <div class="watch">False alarms: line 07 <code>Shortest ← 500</code> and line 08 <code>Index ← 0</code> are both correct. Running the fixed code shows an average of 172.1567999…, which is a good lead-in to part (b).</div></div>
 
-  <div class="xq"><h3>Q2 Guessing game <span class="badge">4 + 2</span></h3>
+  <div class="xq"><h3>Q2 Guessing game: (a) 4 errors, (b) maintainable programs <span class="badge">4 + 2</span></h3>
   <table><tbody>
   <tr><td>02</td><td><code>N ← ROUND(RANDOM() * 99, 0) + 1</code></td></tr>
   <tr><td>12</td><td><code>OUTPUT "The number is higher than your guess"</code></td></tr>
@@ -184,7 +224,7 @@ details summary{cursor:pointer;font-weight:600}
   <p><b>(b)</b> One method (meaningful identifiers, comments, indentation or constants), plus an example from this algorithm, e.g. rename G → Guess and N → RandomNumber.</p>
   <p class="phase-left">The test run fixes RANDOM() at 0.2, so N = ROUND(19.8, 0) + 1 = 21. With the line 02 bug, N = 20.8, and the guess of 21 never matches.</p></div>
 
-  <div class="xq"><h3>Q3 Race times <span class="badge">4 + 4 + 1</span></h3>
+  <div class="xq"><h3>Q3 Race times: (a) 4 errors, (b)(i) validate the time, (b)(ii) where it goes <span class="badge">4 + 4 + 1</span></h3>
   <table><tbody>
   <tr><td>05</td><td><code>DECLARE RunTime : INTEGER</code></td></tr><tr><td>11</td><td><code>INPUT RunTime</code></td></tr>
   <tr><td>13</td><td><code>RunSecs ← MOD(RunTime, 60)</code></td></tr><tr><td>16</td><td><code>Runners[Index] ← RunName</code></td></tr></tbody></table>
@@ -197,30 +237,51 @@ ENDWHILE</pre>
   <p><b>(b)(ii)</b> It replaces line 11 (INPUT RunTime), before RunMins is calculated on line 12.</p>
   <div class="watch">An IF instead of a loop checks only once, so the student loses the "error message and ask again" and "below 1" marks.</div></div>
 
-  <div class="xq"><h3>Q4 Account search <span class="badge">4 + 1</span></h3>
+  <div class="xq"><h3>Q4 Account search: (a) 4 errors, (b) name the algorithm <span class="badge">4 + 1</span></h3>
   <table><tbody>
   <tr><td>03</td><td><code>DECLARE AccountID : STRING</code> (the ID contains letters)</td></tr><tr><td>05</td><td><code>INPUT AccountID</code></td></tr>
   <tr><td>07</td><td><code>IF AccountID = Accounts[Row, 1]</code></td></tr><tr><td>09</td><td><code>OUTPUT "The customer's name is ", Accounts[Row, 2]</code></td></tr></tbody></table>
   <p><b>(b)</b> <span class="ans">Linear search</span></p></div>
 
-  <div class="xq"><h3>Q5 Average <span class="badge">4</span></h3>
-  <table><tbody>
-  <tr><td>03</td><td><code>DECLARE Average : REAL</code></td></tr><tr><td>09</td><td><code>WHILE Number &lt;&gt; -1 AND Counter &lt;= 100 DO</code></td></tr>
-  <tr><td>11</td><td><code>Total ← Total + Number</code></td></tr><tr><td>16</td><td><code>Average ← Total / Counter</code></td></tr></tbody></table>
-  <div class="watch">Line 08: Number is never declared. It's a good spot, but it isn't one of the four. Line 15 (<code>Counter ← Counter - 1</code>) is correct because Counter starts at 1. Test data: inputs 4, 7, 8, then −1 should output 6.33.</div></div>
+  <div class="xq"><h3>Q5 Highest, total and average: (a) 5 errors, (b) round the average, (c) smallest number <span class="badge">5 + 2 + 4</span></h3>
+  <table><thead><tr><th>Line</th><th>Correction</th></tr></thead><tbody>
+  <tr><td>02</td><td><code>DECLARE Highest : INTEGER</code></td></tr><tr><td>05</td><td><code>Highest ← 0</code></td></tr>
+  <tr><td>09</td><td><code>Total ← Total + Numbers[Count]</code></td></tr><tr><td>10</td><td><code>IF Numbers[Count] &gt; Highest</code></td></tr>
+  <tr><td>17</td><td><code>OUTPUT "The average is ", Total / 1000</code></td></tr></tbody></table>
+  <p><b>Test run:</b> 1000 numbers from 1 to 999 (highest 999, total 499106). Each error left in gives a different symptom:</p>
+  <ul><li>Line 02: the runner reports "Highest is declared as STRING but was given the number 1500".</li><li>Line 05: the highest stays 1500.</li><li>Line 09: the total is 500500 (1 + 2 + … + 1000).</li><li>Line 10: the highest is 0.</li><li>Line 17: "Average … used before it exists".</li></ul>
+  <p><b>(b)</b> [2] <code>OUTPUT ROUND(Total / 1000, 2)</code>. MP1: ROUND on the average · MP2: 2 d.p. with OUTPUT. Tested with totals 503217 → 503.22 and 498765 → 498.77.</p>
+  <p><b>(c)</b> [4] MP1 declare a variable for the smallest · MP2 initialise it high / to the first input · MP3 a new IF after the INPUT compares with Smallest · MP4 if smaller, replace it · MP5 output it after the loop (max 4).</p></div>
 
+  <div class="xq"><h3>Q6 Sorting names: (a) 5 errors, (b) output the array, (c) a problem with the sort <span class="badge">5 + 4 + 2</span></h3>
+  <table><thead><tr><th>Line</th><th>Correction</th></tr></thead><tbody>
+  <tr><td>03</td><td><code>DECLARE Row : INTEGER</code></td></tr><tr><td>09</td><td><code>Swap ← TRUE</code></td></tr>
+  <tr><td>10</td><td><code>FOR Row ← 1 TO 199</code></td></tr><tr><td>16</td><td><code>Names[Row, 2] ← Names[Row + 1, 2]</code></td></tr><tr><td>21</td><td><code>NEXT Row</code></td></tr></tbody></table>
+  <div class="watch">The flag works "backwards" here: Swap = TRUE means <i>no swaps yet</i>. Lines 07 and 19 (<code>Swap ← FALSE</code>) are correct, and students often "fix" them. If line 09 is left unchanged, the loop never ends. The run shows the loop-guard error.</div>
+  <p><b>Test run:</b> 200 names with repeated last names. The page checks that column 1 is in order <i>and</i> that every first name is still beside its own last name. The output shows rows 1–8. If line 10 is left unfixed, "Lee" stays in row 1. The runner now also reports <code>NEXT Column</code> ≠ <code>FOR Row</code>, and a STRING used as a FOR counter.</p>
+  <p><b>(b)</b> [4] Outer loop 1 TO 200 · inner loop 1 TO 2 · outputs both elements of a row before the next name · loop counters for all indices.</p>
+  <pre class="code">FOR Row ← 1 TO 200
+   FOR Column ← 1 TO 2
+      OUTPUT Names[Row, Column]
+   NEXT Column
+NEXT Row</pre>
+  <p class="phase-left">Auto-marked on 200 real names, forwards and reversed. Swapped loops (column outside) lose the "row by row" mark, and the Coach explains why. A single loop with <code>Names[Row, 1], Names[Row, 2]</code> scores 2/4: it isn't nested iteration.</p>
+  <p><b>(c)</b> [2] The sort only compares column 1 / the last names (1) · so people with the same last name may not be in order: they stay in the order they were entered, and the first names aren't sorted (1). <i>The test run shows this: rows 2–8 are all "Ali", with the first names unsorted.</i></p></div>
+  <div class="xq"><h3>Q7 Choose the test data <span class="badge">6</span></h3>
+  <p>The program accepts data with <b>more than 9 characters</b>. One mark per box:</p>
+  <table><thead><tr><th>Test data</th><th>Type</th><th>Purpose</th></tr></thead><tbody>
+  <tr><td>ABC</td><td class="ans">Abnormal</td><td class="ans">to make sure the program rejects data that is too short</td></tr>
+  <tr><td class="ans">Password1 (9) // Password22 (10)</td><td>Boundary</td><td class="ans">rejects data that is only just too short // accepts data that is only just the correct length</td></tr>
+  <tr><td class="ans">CambridgeInternational</td><td class="ans">Normal</td><td>accepts data that is an appropriate length</td></tr></tbody></table>
+  <p class="phase-left">The page counts the characters for the student. The boundary purpose is marked against the length they chose: 9 → rejected, 10 → accepted. Normal data of exactly 10 characters is flagged as boundary, not normal.</p></div>
   <div class="diff"><div><b>Support</b>Q1(a), Q2(a) and Q4. Let them keep the section 2 checklist open, and tell them how many errors are of each type.</div><div><b>Stretch</b>Q3(b) with a REPEAT…UNTIL as well as a WHILE. Then: "Rewrite Q4 so it stops when found and outputs 'not found'."</div></div>
 </section>
 
-<section class="card phase" id="p6">
-  <div class="sec-head"><div class="num">6</div><h2>Exit ticket and reflect</h2><span class="time">55–60 min</span></div>
-  <table><tbody><tr><td>1</td><td class="ans">Line number and corrected statement</td></tr><tr><td>2</td><td class="ans">STRING</td></tr><tr><td>3</td><td class="ans">A very low value</td></tr><tr><td>4</td><td class="ans">MOD(RunTime, 60)</td></tr><tr><td>5</td><td class="ans">WHILE Number &lt;&gt; -1 DO</td></tr><tr><td>6</td><td class="ans">Inside the outer loop, before the inner loop</td></tr><tr><td>7</td><td class="ans">FOR Index ← 1 TO 7</td></tr><tr><td>8</td><td class="ans">Meaningful identifiers and comments</td></tr></tbody></table>
-  <p>Students copy a summary with every exam mark (out of 35), their question bank marks (out of 23), the exit ticket and their confidence ratings.</p>
-</section>
+
 
 <section class="card" id="bank">
-  <h2>Question bank answers (section 6 · 23 marks · extension / homework)</h2>
-  <p>Six more find-and-fix questions that revisit earlier topics. Each is tested on several sets of examiner data.</p>
+  <div class="sec-head"><div class="num">6</div><h2>More practice: the question bank</h2><span class="time">Extension / homework · 27 marks</span></div>
+  <p>Seven more find-and-fix questions that revisit earlier topics: bubble sort, string handling, functions with CASE, 2D arrays, DIV/MOD, linear search and averages. Each is tested on several sets of examiner data.</p>
   <div class="xq"><h3>P1 Bubble sort, descending <span class="badge">4</span></h3><table><tbody>
    <tr><td>05</td><td><code>Swapped ← FALSE</code> (TRUE never ends: the runner reports the loop guard)</td></tr><tr><td>06</td><td><code>FOR Index ← 1 TO 7</code></td></tr>
    <tr><td>07</td><td><code>IF Scores[Index] &lt; Scores[Index + 1]</code></td></tr><tr><td>11</td><td><code>Scores[Index + 1] ← Temp</code></td></tr></tbody></table>
@@ -243,6 +304,45 @@ ENDWHILE</pre>
    <tr><td>06</td><td><code>Found ← FALSE</code></td></tr><tr><td>07</td><td><code>Index ← 1</code></td></tr>
    <tr><td>08</td><td><code>WHILE Found = FALSE AND Index &lt;= 50 DO</code></td></tr><tr><td>18</td><td><code>OUTPUT "Found at position ", Index</code></td></tr></tbody></table>
    <p class="phase-left">Tests: P137 → 37 · P101 → 1 · P150 → 50 · X999 → Not found</p></div>
+  <div class="xq"><h3>P7 Average of positive numbers <span class="badge">4</span></h3>
+  <table><tbody>
+  <tr><td>03</td><td><code>DECLARE Average : REAL</code></td></tr><tr><td>09</td><td><code>WHILE Number &lt;&gt; -1 AND Counter &lt;= 100 DO</code></td></tr>
+  <tr><td>11</td><td><code>Total ← Total + Number</code></td></tr><tr><td>16</td><td><code>Average ← Total / Counter</code></td></tr></tbody></table>
+  <div class="watch">Line 08: Number is never declared. It's a good spot, but it isn't one of the four. Line 15 (<code>Counter ← Counter - 1</code>) is correct because Counter starts at 1. Test data: inputs 4, 7, 8, then −1 should output 6.33.</div></div>
+</section>
+
+<section class="card" id="pp23">
+  <div class="sec-head"><div class="num">7</div><h2>Past paper practice: validation, readability and check digits</h2><span class="time">Practice / homework · 23 marks</span></div>
+  <p>Four more past-paper questions (4–7), marked with the official mark scheme.</p>
+  <div class="xq"><h3>Q4 Validation and verification <span class="badge">3 + 1 + 3</span></h3>
+  <p><b>(a)</b> [3] Range check (&gt; 0 and &lt; 1000) · presence check (won't continue until a value is entered) · type/character check (a number is entered) · length check (no more than 3 digits).</p>
+  <p><b>(b)(i)</b> [1] To <b>verify</b> the data / to make sure no changes are made to the data on entry. "Validate" does not get the mark.</p>
+  <p><b>(b)(ii)</b> [3] Iteration · two inputs · checks the two inputs are the same · uses Measurement. Tested with 12/13 then 15/15, 7/7, and 250/205 then 250/250.</p>
+  <pre class="code">REPEAT
+   OUTPUT "Please enter measurement "
+   INPUT Measurement
+   OUTPUT "Please re-enter measurement "
+   INPUT MeasurementCheck
+UNTIL Measurement = MeasurementCheck</pre>
+  <div class="watch">Re-entering only the second value inside the loop fails the test where the <i>first</i> entry was the mistake. The Coach explains this.</div></div>
+  <div class="xq"><h3>Q5 File-handling operations <span class="badge">withdrawn</span></h3><p>Cambridge withdrew this question, so it is not marked. The page gives the five file operations (close, create, open, read, write) as a note only.</p></div>
+  <div class="xq"><h3>Q6 Features for understanding <span class="badge">6</span></h3><p>Meaningful identifiers (e.g. <code>Total</code> for a running total) · comments (e.g. <code>// all values are zeroed before the next calculation</code>) · procedures and functions (e.g. <code>CalculateInterest(Deposit, Rate)</code>). One mark for each feature and one for its example.</p></div>
+  <div class="xq"><h3>Q7 Check digit <span class="badge">3 + 3 + 1 + 3</span></h3>
+  <p><b>(a)</b> Totalling <span class="ans">07</span> · count-controlled loop <span class="ans">04/12 or 16/18</span> · post-condition loop <span class="ans">02/20</span></p>
+  <p><b>(b)</b> Line 07: <code>Total ← Total + Number[Counter] * Counter</code> · line 08: <code>IF Number[Counter] = -1</code> (or <code>&lt; 0</code>) · line 16: <code>FOR Counter ← 1 TO 5</code>.</p>
+  <p class="phase-left">Test run: digits 1 2 3 4 → 1 2 3 4 0 (Total 30), and 5 0 7 2 → 5 0 7 2 4 (Total 34). The second test shows why <code>= 0</code> is wrong: a 0 digit stops the program. Line 16 left unfixed gives "Index 0 is outside the bounds".</p>
+  <p><b>(c)(i)</b> [1] Around lines 05–06, immediately after the input of each digit.<br><b>(c)(ii)</b> [3] Loop · &lt; 10 · ≥ 0 (or &gt; 0) · whole number · checks −1 (max 3). Tested with 10, −5, −1, 2.5 and 9.</p>
+  <pre class="code">REPEAT
+   OUTPUT "Enter a digit "
+   INPUT Number[Counter]
+UNTIL Number[Counter] = ROUND(Number[Counter], 0) AND (Number[Counter] = -1 OR (Number[Counter] &gt;= 0 AND Number[Counter] &lt;= 9))</pre></div>
+</section>
+
+<section class="card phase" id="p6">
+  <div class="sec-head"><div class="num">8</div><h2>Exit ticket and reflect</h2><span class="time">55–60 min</span></div>
+  <table><tbody><tr><td>1</td><td class="ans">Line number and corrected statement</td></tr><tr><td>2</td><td class="ans">STRING</td></tr><tr><td>3</td><td class="ans">A very low value</td></tr><tr><td>4</td><td class="ans">MOD(RunTime, 60)</td></tr><tr><td>5</td><td class="ans">WHILE Number &lt;&gt; -1 DO</td></tr><tr><td>6</td><td class="ans">Inside the outer loop, before the inner loop</td></tr><tr><td>7</td><td class="ans">FOR Index ← 1 TO 7</td></tr><tr><td>8</td><td class="ans">Meaningful identifiers and comments</td></tr></tbody></table>
+  <p>Students copy a summary with every exam mark (out of 59), their question bank marks (out of 27), their past paper Q4–Q7 marks (out of 23), the exit ticket, their confidence ratings, their best starter score and their strength profile.</p>
+  <p>The Exit section also shows each student's <b>📊 strength profile</b>: 11 skills, each labelled Strong, Developing or Focus.</p>
 </section>
 
 <section class="card" id="extra">
@@ -254,12 +354,13 @@ ENDWHILE</pre>
   <tr><td>DIV / MOD mixed up</td><td>DIV = whole minutes; MOD = seconds left over.</td></tr>
   <tr><td>Highest/lowest starting values</td><td>Highest starts low; Lowest starts high, or at the first value once it has been input.</td></tr></tbody></table>
   <h2 style="margin-top:20px">Homework (15 min)</h2>
-  <p>Finish any exam question you didn't complete, and do the <b>question bank</b> (section 6, 23 marks). Then write your own 10-line algorithm with <b>three</b> deliberate errors of different types, plus a mark scheme, for a partner to solve next lesson.</p>
+  <p>Finish any exam question you didn't complete, and do the <b>question bank</b> (section 6, 27 marks). Then write your own 10-line algorithm with <b>three</b> deliberate errors of different types, plus a mark scheme, for a partner to solve next lesson.</p>
 </section>
 </main>
 
+<footer class="credit">Developed by <b>Teacher Theo</b> · IGCSE Computer Science 0478</footer>
 <script>
-const phases=[{id:'p1',name:'Starter: What kind of error?',m:4,type:'Card sort',grp:'Individual',c:'#0ea5e9'},
+const phases=[{id:'p1',name:'Starter: Bug triage',m:4,type:'Timed game',grp:'Individual',c:'#0ea5e9'},
 {id:'p2',name:'Checklist + worked example',m:7,type:'Direct instruction + run',grp:'Whole class',c:'#6366f1'},
 {id:'p3',name:'A: Bug hunt',m:6,type:'Debugging',grp:'Pairs',c:'#8b5cf6'},
 {id:'p4',name:'B: Would it get the mark?',m:4,type:'Judge answers',grp:'Pairs',c:'#a855f7'},
